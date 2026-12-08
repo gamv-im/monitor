@@ -39,11 +39,36 @@ content="width=device-width, initial-scale=1.0">
 }
 
 #tablaAlertas {
-    min-width: 1300px;
+    min-width: 1550px;
 }
 
 #tablaAlertas td {
     font-size: 13px;
+}
+
+#tablaAlertas th {
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+}
+
+#tablaAlertas th:hover {
+    background: #dbeafe;
+}
+
+#tablaAlertas th::after {
+    content: " ↕";
+    color: #94a3b8;
+}
+
+#tablaAlertas th[data-orden="asc"]::after {
+    content: " ▲";
+    color: #2563eb;
+}
+
+#tablaAlertas th[data-orden="desc"]::after {
+    content: " ▼";
+    color: #2563eb;
 }
 
 .estado-alerta {
@@ -72,53 +97,23 @@ content="width=device-width, initial-scale=1.0">
 <aside class="sidebar">
 
 <h2>GAMV MONITOR</h2>
-
 <p>Centro de Control</p>
 
 <nav>
 
-<a href="index.html">
-🏠 Dashboard
-</a>
-
-<a href="inventario.html">
-🖨️ Inventario
-</a>
-
-<a href="alertas.html" class="activo">
-⚠️ Alertas
-</a>
-
-<a href="instalaciones.html">
-🔧 Instalaciones
-</a>
-
-<a href="informes.html">
-📊 Informes
-</a>
-
-<a href="estadisticas.html">
-📈 Estadísticas
-</a>
+<a href="index.html">🏠 Dashboard</a>
+<a href="inventario.html">🖨️ Inventario</a>
+<a href="alertas.html" class="activo">⚠️ Alertas</a>
+<a href="instalaciones.html">🔧 Instalaciones</a>
+<a href="informes.html">📊 Informes</a>
+<a href="estadisticas.html">📈 Estadísticas</a>
 
 </nav>
 
 <h3>PROYECTOS</h3>
 
 <nav>
-
-        <a href="alertas.html?proyecto=FORUS-CD">
-            🏢 FORUS CD
-        </a>
-        
-        <a href="alertas.html?proyecto=IM-PDR">
-            🏢 IM PDR
-        </a>
-        
-        <a href="alertas.html?proyecto=IM-UAH">
-            🏢 IM UAH
-        </a>
-        
+<a href="alertas.html?proyecto=FORUS-CD">🏢 FORUS CD</a><a href="alertas.html?proyecto=IM-PDR">🏢 IM PDR</a><a href="alertas.html?proyecto=IM-UAH">🏢 IM UAH</a>
 </nav>
 
 </aside>
@@ -126,51 +121,32 @@ content="width=device-width, initial-scale=1.0">
 <main class="contenido">
 
 <header>
-
 <div>
-
 <h1>Alertas y Eventos</h1>
-
-<p>
-Alertas centralizadas de todos los proyectos
-</p>
-
+<p>Alertas centralizadas de todos los proyectos</p>
 </div>
-
 </header>
 
 <section class="kpis">
 
 <div class="kpi">
-
 <h3>Total registradas</h3>
-
 <strong>233</strong>
-
 </div>
 
 <div class="kpi">
-
 <h3>Alertas críticas</h3>
-
 <strong>28</strong>
-
 </div>
 
 <div class="kpi">
-
 <h3>Advertencias</h3>
-
 <strong>29</strong>
-
 </div>
 
 <div class="kpi">
-
 <h3>Resueltas</h3>
-
 <strong>176</strong>
-
 </div>
 
 </section>
@@ -182,29 +158,14 @@ Alertas centralizadas de todos los proyectos
 <div class="filtros">
 
 <select id="filtroProyecto">
-
 <option value="">Todos los proyectos</option><option value="FORUS-CD">FORUS CD</option><option value="IM-PDR">IM PDR</option><option value="IM-UAH">IM UAH</option>
-
 </select>
 
 <select id="filtroEstado">
-
-<option value="">
-Todos los estados
-</option>
-
-<option value="ALERTA">
-ALERTA
-</option>
-
-<option value="ADVERTENCIA">
-ADVERTENCIA
-</option>
-
-<option value="RESUELTA">
-RESUELTA
-</option>
-
+<option value="">Todos los estados</option>
+<option value="ALERTA">ALERTA</option>
+<option value="ADVERTENCIA">ADVERTENCIA</option>
+<option value="RESUELTA">RESUELTA</option>
 </select>
 
 <input
@@ -225,6786 +186,4450 @@ Registros encontrados:
 <table id="tablaAlertas">
 
 <thead>
-
 <tr>
-
-<th>Proyecto</th>
-<th>ID</th>
-<th>Estado</th>
-<th>Equipo</th>
-<th>Serie</th>
-<th>Modelo</th>
-<th>Consumible</th>
-<th>PN</th>
-<th>Valor</th>
-<th>Fecha creación</th>
-<th>Fecha resolución</th>
-
+<th data-tipo="texto">Proyecto</th>
+<th data-tipo="texto">ID</th>
+<th data-tipo="texto">Estado</th>
+<th data-tipo="texto">Equipo</th>
+<th data-tipo="texto">Serie</th>
+<th data-tipo="texto">Modelo</th>
+<th data-tipo="texto">Consumible</th>
+<th data-tipo="texto">PN</th>
+<th data-tipo="numero">Valor</th>
+<th data-tipo="numero">Autonomía mínima</th>
+<th data-tipo="fecha">Fecha creación</th>
+<th data-tipo="fecha">Fecha resolución</th>
 </tr>
-
 </thead>
 
 <tbody>
 
-
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0098</td>
-
             <td>ALERTA</td>
-
             <td>PCO-ADMIN-BN</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931412.html" target="_blank" rel="noopener noreferrer">3719931412</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>05-12-2026 09:03:51</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0097</td>
-
             <td>ADVERTENCIA</td>
-
             <td>STC-COBRANZAS2</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719066118.html" target="_blank" rel="noopener noreferrer">3719066118</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>16%</td>
-
+            <td>Sin datos</td>
             <td>04-12-2026 12:03:54</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0096</td>
-
             <td>ADVERTENCIA</td>
-
             <td>OSSA-P6-VENTAS1</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719433846.html" target="_blank" rel="noopener noreferrer">3719433846</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>16%</td>
-
+            <td>Sin datos</td>
             <td>04-12-2026 11:33:45</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0133</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Derecho - Clinica Juridica</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399951738.html" target="_blank" rel="noopener noreferrer">3399951738</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>04-12-2026 11:32:56</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0132</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Modulo1</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940605341.html" target="_blank" rel="noopener noreferrer">3940605341</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>10%</td>
-
+            <td>Sin datos</td>
             <td>04-12-2026 09:01:55</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0095</td>
-
             <td>ALERTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 17:33:41</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0131</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PMI ( Plan de Mejoramiento Int.)</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617056.html" target="_blank" rel="noopener noreferrer">3940617056</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 17:02:29</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0094</td>
-
             <td>ALERTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 12:33:42</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0130</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 11:32:08</td>
-
             <td>03-12-2026 18:32:04</td>
-
         </tr>
         
+
         <tr
             data-proyecto="FORUS-CD"
             data-estado="RESUELTA"
         >
-
             <td>FORUS CD</td>
-
             <td>FORUS-CD_0002</td>
-
             <td>RESUELTA</td>
-
             <td>Xerox Anden VersaLink B415 MFP (00:B6:48)</td>
-
             <td><a href="https://gamv-im.github.io/forus-cd/FORUS-CD-5330196051.html" target="_blank" rel="noopener noreferrer">5330196051</a></td>
-
             <td>Xerox VersaLink B415</td>
-
             <td>Toner Black</td>
-
             <td>006R04731</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 11:19:00</td>
-
             <td>04-12-2026 12:00:28</td>
-
         </tr>
         
+
         <tr
             data-proyecto="FORUS-CD"
             data-estado="ALERTA"
         >
-
             <td>FORUS CD</td>
-
             <td>FORUS-CD_0001</td>
-
             <td>ALERTA</td>
-
             <td>Xerox OFIS JOHANNA B625 MFP (FF:45:FC)</td>
-
             <td><a href="https://gamv-im.github.io/forus-cd/FORUS-CD-5321614983.html" target="_blank" rel="noopener noreferrer">5321614983</a></td>
-
             <td>Xerox VersaLink B625</td>
-
             <td>Toner Black</td>
-
             <td>006R04674</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>03-12-2026 10:31:14</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0129</td>
-
             <td>ALERTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>9%</td>
-
+            <td>Sin datos</td>
             <td>02-12-2026 13:31:45</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0093</td>
-
             <td>ADVERTENCIA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024604.html" target="_blank" rel="noopener noreferrer">3356024604</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>19%</td>
-
+            <td>Sin datos</td>
             <td>02-12-2026 12:03:47</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0128</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-12-2026 12:02:34</td>
-
             <td>02-12-2026 18:01:50</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0127</td>
-
             <td>ADVERTENCIA</td>
-
             <td>DARA 1er piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617064.html" target="_blank" rel="noopener noreferrer">3940617064</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>18%</td>
-
+            <td>Sin datos</td>
             <td>01-12-2026 17:02:37</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0092</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV2-BODEGA</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719048748.html" target="_blank" rel="noopener noreferrer">3719048748</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>18%</td>
-
+            <td>Sin datos</td>
             <td>01-12-2026 12:03:29</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0091</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV-REC-GerCinerario</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881183.html" target="_blank" rel="noopener noreferrer">3997881183</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>17%</td>
-
+            <td>Sin datos</td>
             <td>01-12-2026 08:03:55</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0090</td>
-
             <td>ADVERTENCIA</td>
-
             <td>SUECIA_P10_OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3593608289.html" target="_blank" rel="noopener noreferrer">3593608289</a></td>
-
             <td>Xerox VersaLink C415 Color</td>
-
             <td>Toner Black</td>
-
             <td>006R04693</td>
-
             <td>15%</td>
-
+            <td>Sin datos</td>
             <td>30-11-2026 10:04:22</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0089</td>
-
             <td>ADVERTENCIA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881035.html" target="_blank" rel="noopener noreferrer">3997881035</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>13%</td>
-
+            <td>Sin datos</td>
             <td>27-11-2026 18:03:50</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0126</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Sec_Educa</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942937600.html" target="_blank" rel="noopener noreferrer">3942937600</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>10%</td>
-
+            <td>Sin datos</td>
             <td>27-11-2026 16:01:46</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0088</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>5%</td>
-
+            <td>Sin datos</td>
             <td>26-11-2026 17:33:36</td>
-
             <td>01-12-2026 15:33:50</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0087</td>
-
             <td>ADVERTENCIA</td>
-
             <td>LTO-GG</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024850.html" target="_blank" rel="noopener noreferrer">3356024850</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>18%</td>
-
+            <td>Sin datos</td>
             <td>26-11-2026 16:03:46</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0125</td>
-
             <td>ALERTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>26-11-2026 15:03:10</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0086</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>26-11-2026 11:34:28</td>
-
             <td>01-12-2026 15:33:50</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0085</td>
-
             <td>ALERTA</td>
-
             <td>PAV-REC-GerCinerario</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881183.html" target="_blank" rel="noopener noreferrer">3997881183</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>26-11-2026 09:33:43</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0084</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 17:04:27</td>
-
             <td>04-12-2026 17:03:37</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0124</td>
-
             <td>ALERTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 15:31:47</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0123</td>
-
             <td>ALERTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03733</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 13:02:03</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0122</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 12:31:51</td>
-
             <td>30-11-2026 12:02:05</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0083</td>
-
             <td>ADVERTENCIA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881035.html" target="_blank" rel="noopener noreferrer">3997881035</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 12:03:42</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0120</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 10:02:06</td>
-
             <td>03-12-2026 16:02:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0121</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>3%</td>
-
+            <td>Sin datos</td>
             <td>25-11-2026 10:02:06</td>
-
             <td>25-11-2026 19:33:05</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0119</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>19%</td>
-
+            <td>Sin datos</td>
             <td>24-11-2026 18:31:59</td>
-
             <td>25-11-2026 10:31:56</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0115</td>
-
             <td>ALERTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>24-11-2026 09:32:54</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0116</td>
-
             <td>RESUELTA</td>
-
             <td>10.- Doc. Educa</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616491.html" target="_blank" rel="noopener noreferrer">3940616491</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>24-11-2026 09:32:54</td>
-
             <td>26-11-2026 17:02:05</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0117</td>
-
             <td>RESUELTA</td>
-
             <td>LASER_UAH</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3669690826.html" target="_blank" rel="noopener noreferrer">3669690826</a></td>
-
             <td>Xerox AltaLink B8075</td>
-
             <td>Toner Black</td>
-
             <td>006R01604</td>
-
             <td>3%</td>
-
+            <td>Sin datos</td>
             <td>24-11-2026 09:32:54</td>
-
             <td>30-11-2026 09:01:44</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0118</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>24-11-2026 09:32:54</td>
-
             <td>24-11-2026 13:32:11</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0082</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-P1-SupMantencion</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719928560.html" target="_blank" rel="noopener noreferrer">3719928560</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>23-11-2026 08:03:59</td>
-
             <td>23-11-2026 15:33:49</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0081</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-P1-SupMantencion</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719928560.html" target="_blank" rel="noopener noreferrer">3719928560</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-11-2026 13:33:40</td>
-
             <td>22-11-2026 08:04:09</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0080</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>20-11-2026 15:03:48</td>
-
             <td>04-12-2026 11:03:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0114</td>
-
             <td>RESUELTA</td>
-
             <td>01.- Ciencias Politica</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616270.html" target="_blank" rel="noopener noreferrer">3940616270</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-11-2026 16:02:47</td>
-
             <td>24-11-2026 09:32:54</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0079</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PCO-ADMIN-COL</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881116.html" target="_blank" rel="noopener noreferrer">3997881116</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>12%</td>
-
+            <td>Sin datos</td>
             <td>19-11-2026 15:34:03</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0113</td>
-
             <td>ALERTA</td>
-
             <td>DARA 2do piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399945967.html" target="_blank" rel="noopener noreferrer">3399945967</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-11-2026 15:02:39</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0112</td>
-
             <td>ALERTA</td>
-
             <td>09.- Sub Economia</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616432.html" target="_blank" rel="noopener noreferrer">3940616432</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>6%</td>
-
+            <td>Sin datos</td>
             <td>19-11-2026 14:32:04</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0111</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Facultad de Psicologia 2do piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940619199.html" target="_blank" rel="noopener noreferrer">3940619199</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>8%</td>
-
+            <td>Sin datos</td>
             <td>18-11-2026 14:03:03</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0109</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>18-11-2026 13:02:01</td>
-
             <td>19-11-2026 14:32:04</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0110</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>18-11-2026 13:02:01</td>
-
             <td>25-11-2026 12:31:51</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0108</td>
-
             <td>RESUELTA</td>
-
             <td>PMI ( Plan de Mejoramiento Int.)</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617056.html" target="_blank" rel="noopener noreferrer">3940617056</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>18-11-2026 09:02:08</td>
-
             <td>02-12-2026 17:01:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0078</td>
-
             <td>ALERTA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024604.html" target="_blank" rel="noopener noreferrer">3356024604</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>17-11-2026 17:03:57</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0107</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>17-11-2026 15:02:45</td>
-
             <td>20-11-2026 15:01:52</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0106</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>17-11-2026 14:31:54</td>
-
             <td>19-11-2026 15:02:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0105</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>17-11-2026 13:32:09</td>
-
             <td>17-11-2026 19:02:05</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0104</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>17-11-2026 11:32:02</td>
-
             <td>17-11-2026 15:02:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0103</td>
-
             <td>RESUELTA</td>
-
             <td>Derecho - Clinica Juridica</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399951738.html" target="_blank" rel="noopener noreferrer">3399951738</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>16-11-2026 16:32:11</td>
-
             <td>18-11-2026 13:31:58</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0102</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>16-11-2026 13:31:48</td>
-
             <td>16-11-2026 15:02:07</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0077</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442500.html" target="_blank" rel="noopener noreferrer">3719442500</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>15-11-2026 11:33:56</td>
-
             <td>18-11-2026 10:33:44</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0076</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442500.html" target="_blank" rel="noopener noreferrer">3719442500</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>15-11-2026 10:03:48</td>
-
             <td>15-11-2026 11:03:51</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0075</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442500.html" target="_blank" rel="noopener noreferrer">3719442500</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>14-11-2026 15:33:54</td>
-
             <td>15-11-2026 09:33:51</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0074</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442500.html" target="_blank" rel="noopener noreferrer">3719442500</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>13-11-2026 17:33:46</td>
-
             <td>13-11-2026 18:03:51</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0073</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-V555-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719047679.html" target="_blank" rel="noopener noreferrer">3719047679</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>13-11-2026 17:03:53</td>
-
             <td>16-11-2026 12:03:58</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0072</td>
-
             <td>RESUELTA</td>
-
             <td>ALA-P1-Personal</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3714669060.html" target="_blank" rel="noopener noreferrer">3714669060</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>15%</td>
-
+            <td>Sin datos</td>
             <td>13-11-2026 13:33:50</td>
-
             <td>13-11-2026 16:33:47</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0101</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>13-11-2026 13:32:02</td>
-
             <td>16-11-2026 09:01:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0071</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-V555-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719047679.html" target="_blank" rel="noopener noreferrer">3719047679</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>13-11-2026 10:03:38</td>
-
             <td>13-11-2026 11:33:31</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0070</td>
-
             <td>ADVERTENCIA</td>
-
             <td>LTO-P1-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719433471.html" target="_blank" rel="noopener noreferrer">3719433471</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>15%</td>
-
+            <td>Sin datos</td>
             <td>12-11-2026 16:04:07</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0100</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-11-2026 16:02:41</td>
-
             <td>16-11-2026 09:01:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0069</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-V555-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719047679.html" target="_blank" rel="noopener noreferrer">3719047679</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-11-2026 15:03:52</td>
-
             <td>12-11-2026 15:34:01</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0099</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-11-2026 13:02:29</td>
-
             <td>13-11-2026 13:32:02</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0068</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>11-11-2026 16:04:31</td>
-
             <td>18-11-2026 09:43:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0067</td>
-
             <td>RESUELTA</td>
-
             <td>ALA-P1-AtcAlameda</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719928578.html" target="_blank" rel="noopener noreferrer">3719928578</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>11-11-2026 14:03:47</td>
-
             <td>12-11-2026 17:04:19</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0066</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>11-11-2026 13:34:03</td>
-
             <td>19-11-2026 12:33:55</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0065</td>
-
             <td>RESUELTA</td>
-
             <td>ALA-P1-AtcAlameda</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719928578.html" target="_blank" rel="noopener noreferrer">3719928578</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>11-11-2026 11:03:54</td>
-
             <td>11-11-2026 11:33:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0097</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>13%</td>
-
+            <td>Sin datos</td>
             <td>10-11-2026 17:32:00</td>
-
             <td>11-11-2026 10:32:29</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0098</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>10-11-2026 17:32:00</td>
-
             <td>13-11-2026 17:32:27</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0064</td>
-
             <td>ALERTA</td>
-
             <td>PCO-P1-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719410978.html" target="_blank" rel="noopener noreferrer">3719410978</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>10-11-2026 14:03:37</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0096</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>10-11-2026 12:01:59</td>
-
             <td>12-11-2026 09:02:18</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0095</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo1</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636379.html" target="_blank" rel="noopener noreferrer">3940636379</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>10-11-2026 11:31:45</td>
-
             <td>11-11-2026 10:03:33</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0063</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>19%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 17:03:59</td>
-
             <td>10-11-2026 19:33:53</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0094</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 15:31:50</td>
-
             <td>10-11-2026 10:02:11</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0093</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 14:33:02</td>
-
             <td>10-11-2026 12:01:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0061</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>10%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 11:03:45</td>
-
             <td>20-11-2026 15:33:58</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0062</td>
-
             <td>RESUELTA</td>
-
             <td>Ossa-P7-Gerencia</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3355977748.html" target="_blank" rel="noopener noreferrer">3355977748</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 11:03:45</td>
-
             <td>30-11-2026 12:33:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0060</td>
-
             <td>ALERTA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881035.html" target="_blank" rel="noopener noreferrer">3997881035</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>09-11-2026 10:06:00</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0092</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03733</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>06-11-2026 17:01:44</td>
-
             <td>13-11-2026 18:31:47</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0091</td>
-
             <td>RESUELTA</td>
-
             <td>LASER_UAH</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3669690826.html" target="_blank" rel="noopener noreferrer">3669690826</a></td>
-
             <td>Xerox AltaLink B8075</td>
-
             <td>Toner Black</td>
-
             <td>006R01604</td>
-
             <td>5%</td>
-
+            <td>Sin datos</td>
             <td>06-11-2026 12:32:04</td>
-
             <td>10-11-2026 12:32:26</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0090</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03733</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>05-11-2026 18:01:41</td>
-
             <td>05-11-2026 18:31:43</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0089</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>05-11-2026 12:32:35</td>
-
             <td>11-11-2026 10:32:29</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0059</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>04-11-2026 11:03:59</td>
-
             <td>11-11-2026 16:33:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0058</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>04-11-2026 09:33:47</td>
-
             <td>09-11-2026 09:33:55</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0088</td>
-
             <td>RESUELTA</td>
-
             <td>Sec_Educa</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942937600.html" target="_blank" rel="noopener noreferrer">3942937600</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>04-11-2026 09:01:50</td>
-
             <td>18-11-2026 09:32:20</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0057</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>03-11-2026 15:33:53</td>
-
             <td>10-11-2026 11:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0087</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>03-11-2026 15:02:18</td>
-
             <td>10-11-2026 10:02:11</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0086</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>03-11-2026 14:32:44</td>
-
             <td>03-11-2026 19:31:56</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0085</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>8%</td>
-
+            <td>Sin datos</td>
             <td>03-11-2026 14:02:26</td>
-
             <td>03-11-2026 15:02:18</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0084</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>03-11-2026 10:03:35</td>
-
             <td>05-11-2026 18:01:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0083</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>9%</td>
-
+            <td>Sin datos</td>
             <td>02-11-2026 18:02:15</td>
-
             <td>05-11-2026 18:01:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0056</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881035.html" target="_blank" rel="noopener noreferrer">3997881035</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>02-11-2026 17:03:51</td>
-
             <td>04-12-2026 10:28:08</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0082</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>02-11-2026 14:33:48</td>
-
             <td>02-11-2026 19:34:03</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0081</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-11-2026 13:32:29</td>
-
             <td>04-11-2026 17:32:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0080</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>30-10-2026 15:02:33</td>
-
             <td>04-11-2026 17:02:02</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0079</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>30-10-2026 14:02:34</td>
-
             <td>30-10-2026 18:32:09</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0078</td>
-
             <td>ALERTA</td>
-
             <td>Facultad Economia 1er piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399943565.html" target="_blank" rel="noopener noreferrer">3399943565</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>28-10-2026 13:02:24</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0077</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>28-10-2026 12:03:12</td>
-
             <td>28-10-2026 20:02:35</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0076</td>
-
             <td>RESUELTA</td>
-
             <td>Derecho - Clinica Juridica</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399951738.html" target="_blank" rel="noopener noreferrer">3399951738</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>27-10-2026 15:32:39</td>
-
             <td>13-11-2026 16:01:48</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0075</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Facultad de Filosofia y Humanida</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616998.html" target="_blank" rel="noopener noreferrer">3940616998</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>11%</td>
-
+            <td>Sin datos</td>
             <td>27-10-2026 13:03:31</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0055</td>
-
             <td>RESUELTA</td>
-
             <td>OSSA-P6-VENTAS1</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719433846.html" target="_blank" rel="noopener noreferrer">3719433846</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>27-10-2026 10:33:41</td>
-
             <td>27-10-2026 11:03:38</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0054</td>
-
             <td>RESUELTA</td>
-
             <td>OSSA-P6-VENTAS1</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719433846.html" target="_blank" rel="noopener noreferrer">3719433846</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>26-10-2026 16:34:05</td>
-
             <td>26-10-2026 18:03:34</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0074</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>26-10-2026 15:33:58</td>
-
             <td>27-10-2026 12:33:31</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0053</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>26-10-2026 13:33:49</td>
-
             <td>13-11-2026 12:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0052</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>26-10-2026 12:33:53</td>
-
             <td>02-11-2026 09:33:33</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0073</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>26-10-2026 11:32:28</td>
-
             <td>02-11-2026 12:33:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0072</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Vice de Investigacion y Postgrad</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617021.html" target="_blank" rel="noopener noreferrer">3940617021</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>5%</td>
-
+            <td>Sin datos</td>
             <td>23-10-2026 16:32:16</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0051</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV-BOD-Jbod</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931498.html" target="_blank" rel="noopener noreferrer">3719931498</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>12%</td>
-
+            <td>Sin datos</td>
             <td>23-10-2026 12:03:31</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0050</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931412.html" target="_blank" rel="noopener noreferrer">3719931412</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>23-10-2026 07:33:47</td>
-
             <td>27-10-2026 12:33:38</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0049</td>
-
             <td>RESUELTA</td>
-
             <td>OSSA-P6-VENTAS1</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719433846.html" target="_blank" rel="noopener noreferrer">3719433846</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>22-10-2026 16:04:08</td>
-
             <td>23-10-2026 16:33:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0071</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>22-10-2026 15:04:06</td>
-
             <td>26-10-2026 11:32:28</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0070</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo1</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3390576217.html" target="_blank" rel="noopener noreferrer">3390576217</a></td>
-
             <td>Xerox VersaLink B7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03396</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>22-10-2026 10:31:32</td>
-
             <td>27-10-2026 10:02:18</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0048</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 18:03:27</td>
-
             <td>02-11-2026 09:33:33</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0047</td>
-
             <td>RESUELTA</td>
-
             <td>STC-COBRANZAS2</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719066118.html" target="_blank" rel="noopener noreferrer">3719066118</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 15:33:42</td>
-
             <td>22-10-2026 12:34:00</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0045</td>
-
             <td>RESUELTA</td>
-
             <td>STC-COBRANZAS2</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719066118.html" target="_blank" rel="noopener noreferrer">3719066118</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 13:03:44</td>
-
             <td>21-10-2026 14:03:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0046</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931412.html" target="_blank" rel="noopener noreferrer">3719931412</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 13:03:44</td>
-
             <td>21-10-2026 14:33:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0044</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-REC-GerCinerario</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881183.html" target="_blank" rel="noopener noreferrer">3997881183</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 09:33:16</td>
-
             <td>28-10-2026 15:03:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0043</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931412.html" target="_blank" rel="noopener noreferrer">3719931412</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-10-2026 07:33:48</td>
-
             <td>21-10-2026 08:03:42</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0069</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>10%</td>
-
+            <td>Sin datos</td>
             <td>19-10-2026 18:02:05</td>
-
             <td>22-10-2026 11:32:16</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0042</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-10-2026 13:03:34</td>
-
             <td>28-10-2026 10:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0041</td>
-
             <td>RESUELTA</td>
-
             <td>PCO-P1-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719410978.html" target="_blank" rel="noopener noreferrer">3719410978</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-10-2026 09:33:38</td>
-
             <td>20-10-2026 10:33:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0040</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>16-10-2026 16:33:34</td>
-
             <td>30-10-2026 17:03:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0068</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>5%</td>
-
+            <td>Sin datos</td>
             <td>16-10-2026 15:33:30</td>
-
             <td>19-10-2026 16:04:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0067</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>16-10-2026 12:03:59</td>
-
             <td>16-10-2026 15:03:19</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0039</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719931412.html" target="_blank" rel="noopener noreferrer">3719931412</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>14-10-2026 07:33:38</td>
-
             <td>19-10-2026 10:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0066</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>13-10-2026 12:02:43</td>
-
             <td>19-10-2026 10:02:44</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0065</td>
-
             <td>RESUELTA</td>
-
             <td>LASER_UAH</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3669690826.html" target="_blank" rel="noopener noreferrer">3669690826</a></td>
-
             <td>Xerox AltaLink B8075</td>
-
             <td>Toner Black</td>
-
             <td>006R01604</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>13-10-2026 09:33:23</td>
-
             <td>13-10-2026 15:33:38</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0038</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-CIN-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719066878.html" target="_blank" rel="noopener noreferrer">3719066878</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>09-10-2026 13:03:26</td>
-
             <td>10-10-2026 10:33:33</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0064</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>9%</td>
-
+            <td>Sin datos</td>
             <td>08-10-2026 10:32:15</td>
-
             <td>09-10-2026 10:32:06</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0063</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>08-10-2026 09:02:01</td>
-
             <td>15-10-2026 09:32:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0062</td>
-
             <td>ALERTA</td>
-
             <td>Facultad de Filosofia y Humanida</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616998.html" target="_blank" rel="noopener noreferrer">3940616998</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>07-10-2026 17:32:13</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0061</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>07-10-2026 16:32:13</td>
-
             <td>08-10-2026 10:32:15</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0037</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>3%</td>
-
+            <td>Sin datos</td>
             <td>07-10-2026 11:03:27</td>
-
             <td>16-10-2026 11:33:26</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0036</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>07-10-2026 09:33:31</td>
-
             <td>16-10-2026 11:33:26</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0035</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 18:13:35</td>
-
             <td>07-10-2026 17:03:43</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0034</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-ApoyoVentas</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356011553.html" target="_blank" rel="noopener noreferrer">3356011553</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 16:33:25</td>
-
             <td>07-10-2026 17:03:43</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0060</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 14:02:08</td>
-
             <td>07-10-2026 10:03:11</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0033</td>
-
             <td>RESUELTA</td>
-
             <td>STC-COBRANZAS2</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719066118.html" target="_blank" rel="noopener noreferrer">3719066118</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 13:03:36</td>
-
             <td>06-10-2026 14:03:48</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0032</td>
-
             <td>ADVERTENCIA</td>
-
             <td>OSSA-JV-JF</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442497.html" target="_blank" rel="noopener noreferrer">3719442497</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>17%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 12:04:31</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0059</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>06-10-2026 09:32:24</td>
-
             <td>13-10-2026 14:33:35</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0058</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>05-10-2026 18:31:58</td>
-
             <td>07-10-2026 17:32:13</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0057</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>05-10-2026 18:02:19</td>
-
             <td>13-10-2026 11:32:21</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0056</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 16:32:27</td>
-
             <td>05-10-2026 12:02:01</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0055</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>12%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 16:02:08</td>
-
             <td>05-10-2026 09:32:44</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0054</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03733</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 15:32:03</td>
-
             <td>13-10-2026 15:02:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0053</td>
-
             <td>RESUELTA</td>
-
             <td>01.- Ciencias Politica</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616270.html" target="_blank" rel="noopener noreferrer">3940616270</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 14:02:18</td>
-
             <td>06-10-2026 12:32:27</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0031</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 11:33:27</td>
-
             <td>13-10-2026 16:33:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0030</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-P1-SupMantencion</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719928560.html" target="_blank" rel="noopener noreferrer">3719928560</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 09:03:29</td>
-
             <td>02-10-2026 15:03:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0052</td>
-
             <td>RESUELTA</td>
-
             <td>03.- CIDE</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394991685.html" target="_blank" rel="noopener noreferrer">3394991685</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>02-10-2026 08:02:18</td>
-
             <td>06-10-2026 09:32:24</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0029</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024604.html" target="_blank" rel="noopener noreferrer">3356024604</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>01-10-2026 18:33:32</td>
-
             <td>09-11-2026 12:33:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0028</td>
-
             <td>RESUELTA</td>
-
             <td>LTO-GG</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024850.html" target="_blank" rel="noopener noreferrer">3356024850</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>01-10-2026 16:33:41</td>
-
             <td>03-12-2026 10:03:43</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0027</td>
-
             <td>RESUELTA</td>
-
             <td>SUECIA_P10_OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3593608289.html" target="_blank" rel="noopener noreferrer">3593608289</a></td>
-
             <td>Xerox VersaLink C415 Color</td>
-
             <td>Toner Magenta</td>
-
             <td>006R04695</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>01-10-2026 12:03:20</td>
-
             <td>02-10-2026 15:33:28</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0051</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>01-10-2026 12:02:35</td>
-
             <td>07-10-2026 17:32:13</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0050</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 17:32:41</td>
-
             <td>30-09-2026 19:31:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0049</td>
-
             <td>RESUELTA</td>
-
             <td>Facultad Economia 1er piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399943565.html" target="_blank" rel="noopener noreferrer">3399943565</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 17:02:19</td>
-
             <td>27-10-2026 13:32:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0048</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 16:02:05</td>
-
             <td>05-10-2026 12:02:01</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0047</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>13%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 15:02:09</td>
-
             <td>30-09-2026 18:32:07</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0046</td>
-
             <td>ALERTA</td>
-
             <td>Centro Uni. Ignaciano 2do piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399952335.html" target="_blank" rel="noopener noreferrer">3399952335</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>3%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 12:01:54</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0026</td>
-
             <td>RESUELTA</td>
-
             <td>Ossa-P7-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3355977748.html" target="_blank" rel="noopener noreferrer">3355977748</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>30-09-2026 11:33:27</td>
-
             <td>04-11-2026 12:03:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0045</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>29-09-2026 16:32:31</td>
-
             <td>29-09-2026 17:32:26</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0025</td>
-
             <td>RESUELTA</td>
-
             <td>ALA-P1-Personal</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3714669060.html" target="_blank" rel="noopener noreferrer">3714669060</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>29-09-2026 15:33:46</td>
-
             <td>07-10-2026 14:03:34</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0024</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>29-09-2026 11:03:36</td>
-
             <td>06-10-2026 15:33:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0044</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo1</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3390576217.html" target="_blank" rel="noopener noreferrer">3390576217</a></td>
-
             <td>Xerox VersaLink B7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03396</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>28-09-2026 16:32:14</td>
-
             <td>30-09-2026 11:31:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0043</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>25-09-2026 15:01:54</td>
-
             <td>25-09-2026 17:01:46</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0042</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-09-2026 14:31:58</td>
-
             <td>29-09-2026 10:32:43</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0041</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-09-2026 11:31:56</td>
-
             <td>02-10-2026 15:02:08</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0040</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>25-09-2026 10:31:50</td>
-
             <td>25-09-2026 14:31:58</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0023</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 16:03:35</td>
-
             <td>02-10-2026 15:33:28</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0038</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo1</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3390576217.html" target="_blank" rel="noopener noreferrer">3390576217</a></td>
-
             <td>Xerox VersaLink B7025</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>3%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 12:31:47</td>
-
             <td>01-10-2026 10:02:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0039</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Drum Yellow</td>
-
             <td>113R00780</td>
-
             <td>14%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 12:31:47</td>
-
             <td>25-09-2026 16:31:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0037</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo5</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617030.html" target="_blank" rel="noopener noreferrer">3940617030</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>11%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 12:01:56</td>
-
             <td>24-09-2026 12:31:47</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0022</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 11:33:27</td>
-
             <td>05-10-2026 16:33:30</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0036</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>24-09-2026 10:31:53</td>
-
             <td>30-09-2026 17:32:41</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0035</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>23-09-2026 16:01:36</td>
-
             <td>29-09-2026 17:32:26</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0034</td>
-
             <td>RESUELTA</td>
-
             <td>LASER_UAH</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3669690826.html" target="_blank" rel="noopener noreferrer">3669690826</a></td>
-
             <td>Xerox AltaLink B8075</td>
-
             <td>Toner Black</td>
-
             <td>006R01604</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>23-09-2026 10:01:08</td>
-
             <td>24-09-2026 15:31:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0033</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>15%</td>
-
+            <td>Sin datos</td>
             <td>22-09-2026 16:01:06</td>
-
             <td>22-09-2026 17:00:55</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0032</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo2</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942939786.html" target="_blank" rel="noopener noreferrer">3942939786</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>13%</td>
-
+            <td>Sin datos</td>
             <td>22-09-2026 12:00:52</td>
-
             <td>22-09-2026 16:01:06</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0031</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo 3</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940636271.html" target="_blank" rel="noopener noreferrer">3940636271</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03945</td>
-
             <td>8%</td>
-
+            <td>Sin datos</td>
             <td>21-09-2026 17:00:41</td>
-
             <td>21-09-2026 17:36:00</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0021</td>
-
             <td>ALERTA</td>
-
             <td>PAV-Bod-RRHH</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024680.html" target="_blank" rel="noopener noreferrer">3356024680</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>21-09-2026 14:01:40</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0030</td>
-
             <td>RESUELTA</td>
-
             <td>Facultad de Psicologia</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399945398.html" target="_blank" rel="noopener noreferrer">3399945398</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-09-2026 12:00:50</td>
-
             <td>02-10-2026 11:02:35</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0020</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>21-09-2026 11:13:19</td>
-
             <td>28-09-2026 15:33:29</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0019</td>
-
             <td>RESUELTA</td>
-
             <td>STC-CTRL-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636529.html" target="_blank" rel="noopener noreferrer">3356636529</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>21-09-2026 08:03:37</td>
-
             <td>21-09-2026 23:42:49</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0018</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV-BOD-Capataz</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719411303.html" target="_blank" rel="noopener noreferrer">3719411303</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>12%</td>
-
+            <td>Sin datos</td>
             <td>20-09-2026 14:03:51</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0001</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink B405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719067157.html" target="_blank" rel="noopener noreferrer">3719067157</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Drum Black</td>
-
             <td>101R00554</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>30-09-2026 11:33:27</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0002</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV2-BODEGA</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719048748.html" target="_blank" rel="noopener noreferrer">3719048748</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Drum Black</td>
-
             <td>101R00554</td>
-
             <td>11%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0003</td>
-
             <td>RESUELTA</td>
-
             <td>STC-OPERACIONES</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719442977.html" target="_blank" rel="noopener noreferrer">3719442977</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Drum Black</td>
-
             <td>101R00554</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>03-11-2026 12:03:47</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0004</td>
-
             <td>RESUELTA</td>
-
             <td>VersaLink C405</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3355977748.html" target="_blank" rel="noopener noreferrer">3355977748</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>20-10-2026 12:03:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0005</td>
-
             <td>RESUELTA</td>
-
             <td>OSSA-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719047687.html" target="_blank" rel="noopener noreferrer">3719047687</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>26-10-2026 12:04:16</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0006</td>
-
             <td>ADVERTENCIA</td>
-
             <td>OSSA-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719047687.html" target="_blank" rel="noopener noreferrer">3719047687</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Drum Black</td>
-
             <td>101R00554</td>
-
             <td>6%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0007</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-REC-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3714685111.html" target="_blank" rel="noopener noreferrer">3714685111</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>23-09-2026 16:03:29</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0008</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV-REC-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719067017.html" target="_blank" rel="noopener noreferrer">3719067017</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>17%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0009</td>
-
             <td>ADVERTENCIA</td>
-
             <td>PAV-BOD-Capataz</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719411303.html" target="_blank" rel="noopener noreferrer">3719411303</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Drum Black</td>
-
             <td>101R00554</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0010</td>
-
             <td>RESUELTA</td>
-
             <td>PAV-Bod-RRHH</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356024680.html" target="_blank" rel="noopener noreferrer">3356024680</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>7%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>06-11-2026 13:33:42</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0011</td>
-
             <td>RESUELTA</td>
-
             <td>PCO-Administracion</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719065510.html" target="_blank" rel="noopener noreferrer">3719065510</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>03-11-2026 12:03:47</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0012</td>
-
             <td>RESUELTA</td>
-
             <td>PCO-P1-AdmGeneral</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881116.html" target="_blank" rel="noopener noreferrer">3997881116</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Black</td>
-
             <td>106R03536</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>19-10-2026 10:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0013</td>
-
             <td>RESUELTA</td>
-
             <td>PCO-P1-AdmGeneral</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881116.html" target="_blank" rel="noopener noreferrer">3997881116</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>11-11-2026 15:33:50</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0014</td>
-
             <td>RESUELTA</td>
-
             <td>PCO-P1-ATC</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3719410978.html" target="_blank" rel="noopener noreferrer">3719410978</a></td>
-
             <td>Xerox VersaLink B405</td>
-
             <td>Toner Black</td>
-
             <td>106R03585</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>07-10-2026 10:03:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0015</td>
-
             <td>ALERTA</td>
-
             <td>HDA-FINANZAS</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636812.html" target="_blank" rel="noopener noreferrer">3356636812</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03537</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="ALERTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0016</td>
-
             <td>ALERTA</td>
-
             <td>HDA-FINANZAS</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3356636812.html" target="_blank" rel="noopener noreferrer">3356636812</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03538</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-PDR"
             data-estado="RESUELTA"
         >
-
             <td>IM PDR</td>
-
             <td>PDR_0017</td>
-
             <td>RESUELTA</td>
-
             <td>Ala-p2-Asesores</td>
-
             <td><a href="https://gamv-im.github.io/im-pdr/PDR-3997881043.html" target="_blank" rel="noopener noreferrer">3997881043</a></td>
-
             <td>Xerox VersaLink C405</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03539</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>19-09-2026 04:11:28</td>
-
             <td>23-09-2026 18:33:32</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0029</td>
-
             <td>RESUELTA</td>
-
             <td>Modulo6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394178631.html" target="_blank" rel="noopener noreferrer">3394178631</a></td>
-
             <td>Xerox VersaLink B600</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 18:18:58</td>
-
             <td>22-09-2026 13:00:56</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0028</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 16:21:07</td>
-
             <td>14-09-2026 16:32:20</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0027</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 15:43:34</td>
-
             <td>14-09-2026 15:47:02</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0026</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>100%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 15:02:59</td>
-
             <td>14-09-2026 15:10:51</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0025</td>
-
             <td>ADVERTENCIA</td>
-
             <td>Direccion de Admision Patio</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399952017.html" target="_blank" rel="noopener noreferrer">3399952017</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>11%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 14:46:45</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0024</td>
-
             <td>RESUELTA</td>
-
             <td>Facultad de Literatura</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399945436.html" target="_blank" rel="noopener noreferrer">3399945436</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 13:59:39</td>
-
             <td>01-10-2026 17:02:06</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0023</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Magenta</td>
-
             <td>106R03735</td>
-
             <td>84%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 12:10:13</td>
-
             <td>14-09-2026 13:59:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0020</td>
-
             <td>RESUELTA</td>
-
             <td>DIPER</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3384970914.html" target="_blank" rel="noopener noreferrer">3384970914</a></td>
-
             <td>Xerox Phaser 3330</td>
-
             <td>Drum Black</td>
-
             <td>101R00555</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 11:33:25</td>
-
             <td>26-10-2026 11:02:40</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0021</td>
-
             <td>ALERTA</td>
-
             <td>CentroDeportivoDAE</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3384970779.html" target="_blank" rel="noopener noreferrer">3384970779</a></td>
-
             <td>Xerox Phaser 3330</td>
-
             <td>Toner Black</td>
-
             <td>106R03625</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 11:33:25</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0022</td>
-
             <td>ADVERTENCIA</td>
-
             <td>XRX9C934E754E90</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3384970809.html" target="_blank" rel="noopener noreferrer">3384970809</a></td>
-
             <td>Xerox Phaser 3330</td>
-
             <td>Drum Black</td>
-
             <td>101R00555</td>
-
             <td>12%</td>
-
+            <td>Sin datos</td>
             <td>14-09-2026 11:33:25</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0018</td>
-
             <td>RESUELTA</td>
-
             <td>DOP</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399946181.html" target="_blank" rel="noopener noreferrer">3399946181</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 13:08:36</td>
-
             <td>18-11-2026 10:32:46</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0019</td>
-
             <td>RESUELTA</td>
-
             <td>Facultad de Geografia</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399946009.html" target="_blank" rel="noopener noreferrer">3399946009</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 13:08:36</td>
-
             <td>01-10-2026 17:02:06</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0003</td>
-
             <td>ALERTA</td>
-
             <td>02.- Rectoria</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3394991545.html" target="_blank" rel="noopener noreferrer">3394991545</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03946</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0004</td>
-
             <td>ALERTA</td>
-
             <td>Direccion de Biblioteca</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940618222.html" target="_blank" rel="noopener noreferrer">3940618222</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>2%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ADVERTENCIA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0005</td>
-
             <td>ADVERTENCIA</td>
-
             <td>11.- Pastoral</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616505.html" target="_blank" rel="noopener noreferrer">3940616505</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03946</td>
-
             <td>10%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0006</td>
-
             <td>RESUELTA</td>
-
             <td>Facultad de Trabajo Social</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616548.html" target="_blank" rel="noopener noreferrer">3940616548</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03946</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>30-09-2026 10:32:20</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0007</td>
-
             <td>ALERTA</td>
-
             <td>FilHum</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940618842.html" target="_blank" rel="noopener noreferrer">3940618842</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0008</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Black</td>
-
             <td>106R03733</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>15-09-2026 21:55:34</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0009</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Yellow</td>
-
             <td>106R03734</td>
-
             <td>100%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>14-09-2026 14:46:45</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0010</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Toner Cyan</td>
-
             <td>106R03736</td>
-
             <td>96%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>14-09-2026 13:59:39</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0011</td>
-
             <td>RESUELTA</td>
-
             <td>Central de Apuntes</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3391871700.html" target="_blank" rel="noopener noreferrer">3391871700</a></td>
-
             <td>Xerox VersaLink C7025</td>
-
             <td>Drum Black</td>
-
             <td>113R00780</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>25-09-2026 16:31:57</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0012</td>
-
             <td>RESUELTA</td>
-
             <td>DERECHO</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399946262.html" target="_blank" rel="noopener noreferrer">3399946262</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>27-10-2026 14:33:01</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0013</td>
-
             <td>RESUELTA</td>
-
             <td>Vice de Investigacion y Postgrad</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940617021.html" target="_blank" rel="noopener noreferrer">3940617021</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03946</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>10-11-2026 12:01:59</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0014</td>
-
             <td>ALERTA</td>
-
             <td>Centro Uni. Ignaciano 2do piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399952335.html" target="_blank" rel="noopener noreferrer">3399952335</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Drum Black</td>
-
             <td>113R00779</td>
-
             <td>4%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0015</td>
-
             <td>RESUELTA</td>
-
             <td>Antropologia</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616513.html" target="_blank" rel="noopener noreferrer">3940616513</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Toner Black</td>
-
             <td>106R03946</td>
-
             <td>0%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>21-09-2026 13:00:34</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0016</td>
-
             <td>RESUELTA</td>
-
             <td>Antropologia</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3940616513.html" target="_blank" rel="noopener noreferrer">3940616513</a></td>
-
             <td>Xerox VersaLink B605</td>
-
             <td>Drum Black</td>
-
             <td>101R00582</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>27-10-2026 11:04:11</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="RESUELTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0017</td>
-
             <td>RESUELTA</td>
-
             <td>Sec_Educa</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3942937600.html" target="_blank" rel="noopener noreferrer">3942937600</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>1%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 12:56:09</td>
-
             <td>21-09-2026 10:00:50</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0002</td>
-
             <td>ALERTA</td>
-
             <td>Campus_B_piso6</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3384969746.html" target="_blank" rel="noopener noreferrer">3384969746</a></td>
-
             <td>Xerox Phaser 3330</td>
-
             <td>Toner Black</td>
-
             <td>106R03625</td>
-
             <td>5%</td>
-
+            <td>Sin datos</td>
             <td>12-09-2026 10:06:12</td>
-
             <td>-</td>
-
         </tr>
         
+
         <tr
             data-proyecto="IM-UAH"
             data-estado="ALERTA"
         >
-
             <td>IM UAH</td>
-
             <td>UAH_0001</td>
-
             <td>ALERTA</td>
-
             <td>Campus B 1er piso</td>
-
             <td><a href="https://gamv-im.github.io/im-uah/UAH-3399951754.html" target="_blank" rel="noopener noreferrer">3399951754</a></td>
-
             <td>Xerox VersaLink B7030</td>
-
             <td>Toner Black</td>
-
             <td>106R03392</td>
-
             <td>6%</td>
-
+            <td>Sin datos</td>
             <td>11-09-2026 15:53:02</td>
-
             <td>-</td>
-
         </tr>
         
-
 </tbody>
 
 </table>
@@ -7018,13 +4643,15 @@ Generado por GAMV Monitor Central
 </footer>
 
 </main>
-
 </div>
 
 <script>
 
-const buscar =
-    document.getElementById("buscar");
+// ==========================================
+// FILTROS
+// ==========================================
+
+const buscar = document.getElementById("buscar");
 
 const filtroProyecto =
     document.getElementById("filtroProyecto");
@@ -7032,30 +4659,28 @@ const filtroProyecto =
 const filtroEstado =
     document.getElementById("filtroEstado");
 
-const filas =
-    document.querySelectorAll(
-        "#tablaAlertas tbody tr"
-    );
+const tabla =
+    document.getElementById("tablaAlertas");
 
-function filtrar() {
+const tbody =
+    tabla.querySelector("tbody");
 
-    const texto =
-        buscar.value.toLowerCase().trim();
+const totalVisible =
+    document.getElementById("totalVisible");
 
-    const proyecto =
-        filtroProyecto.value;
 
-    const estado =
-        filtroEstado.value;
+function filtrarTabla() {
+
+    const texto = buscar.value.toLowerCase().trim();
+    const proyecto = filtroProyecto.value;
+    const estado = filtroEstado.value;
 
     let visibles = 0;
 
-    filas.forEach(fila => {
+    tbody.querySelectorAll("tr").forEach(fila => {
 
         const coincideTexto =
-            fila.textContent
-                .toLowerCase()
-                .includes(texto);
+            fila.textContent.toLowerCase().includes(texto);
 
         const coincideProyecto =
             !proyecto ||
@@ -7070,144 +4695,214 @@ function filtrar() {
             coincideProyecto &&
             coincideEstado;
 
-        fila.style.display =
-            mostrar ? "" : "none";
+        fila.style.display = mostrar ? "" : "none";
 
         if (mostrar) {
             visibles++;
         }
-
     });
 
-    document.getElementById(
-        "totalVisible"
-    ).textContent = visibles;
+    totalVisible.textContent = visibles;
 }
 
-buscar.addEventListener(
-    "input",
-    filtrar
-);
+
+buscar.addEventListener("input", filtrarTabla);
 
 filtroProyecto.addEventListener(
     "change",
-    filtrar
+    filtrarTabla
 );
 
 filtroEstado.addEventListener(
     "change",
-    filtrar
+    filtrarTabla
 );
 
-const parametros =
-    new URLSearchParams(
-        window.location.search
-    );
 
-const proyectoInicial =
-    parametros.get("proyecto");
+// ==========================================
+// FILTRO INICIAL POR URL
+// ==========================================
+
+const parametros = new URLSearchParams(
+    window.location.search
+);
+
+const proyectoInicial = parametros.get("proyecto");
 
 if (proyectoInicial) {
     filtroProyecto.value = proyectoInicial;
 }
 
-filtrar();
 
-// ORDENAMIENTO DE ALERTAS
+// ==========================================
+// ORDENAMIENTO
+// ==========================================
 
-const tablaOrdenAlertas =
-    document.getElementById("tablaAlertas");
+const encabezados =
+    tabla.querySelectorAll("thead th");
 
-const encabezadosAlertas =
-    tablaOrdenAlertas.querySelectorAll("thead th");
+let columnaActual = -1;
+let ascendente = true;
 
-let columnaAlertas = -1;
-let ascendenteAlertas = true;
 
-encabezadosAlertas.forEach((th, indice) => {
+function convertirValor(texto, tipo) {
 
-    th.style.cursor = "pointer";
+    texto = texto.trim();
+
+    if (
+        !texto ||
+        texto === "-" ||
+        texto.toLowerCase() === "sin datos"
+    ) {
+        return null;
+    }
+
+    if (tipo === "numero") {
+
+        let limpio = texto
+            .replace(/%/g, "")
+            .replace(/días?/gi, "")
+            .replace(/\s/g, "")
+            .trim();
+
+        if (/^\d{1,3}(\.\d{3})+$/.test(limpio)) {
+            limpio = limpio.replace(/\./g, "");
+        }
+
+        const numero = Number(
+            limpio.replace(",", ".")
+        );
+
+        return Number.isFinite(numero)
+            ? numero
+            : null;
+    }
+
+    if (tipo === "fecha") {
+
+        // Formato DD-MM-AAAA HH:MM:SS
+        const coincidencia = texto.match(
+            /^(\d{2})-(\d{2})-(\d{4})(?:\s+(\d{2}):(\d{2}):(\d{2}))?$/
+        );
+
+        if (coincidencia) {
+
+            const [
+                ,
+                dia,
+                mes,
+                anio,
+                hora = "00",
+                minuto = "00",
+                segundo = "00"
+            ] = coincidencia;
+
+            return Date.UTC(
+                Number(anio),
+                Number(mes) - 1,
+                Number(dia),
+                Number(hora),
+                Number(minuto),
+                Number(segundo)
+            );
+        }
+
+        return null;
+    }
+
+    return texto.toLowerCase();
+}
+
+
+function ordenarTabla(columna, tipo) {
+
+    if (columnaActual === columna) {
+        ascendente = !ascendente;
+    } else {
+        columnaActual = columna;
+        ascendente = true;
+    }
+
+    const filas = Array.from(
+        tbody.querySelectorAll("tr")
+    );
+
+    filas.sort((a, b) => {
+
+        const valorA = convertirValor(
+            a.cells[columna].textContent,
+            tipo
+        );
+
+        const valorB = convertirValor(
+            b.cells[columna].textContent,
+            tipo
+        );
+
+        // Los valores sin datos siempre al final.
+        if (valorA === null && valorB === null) {
+            return 0;
+        }
+
+        if (valorA === null) return 1;
+        if (valorB === null) return -1;
+
+        let comparacion;
+
+        if (
+            typeof valorA === "number" &&
+            typeof valorB === "number"
+        ) {
+            comparacion = valorA - valorB;
+        } else {
+            comparacion = String(valorA).localeCompare(
+                String(valorB),
+                "es",
+                {numeric: true}
+            );
+        }
+
+        return ascendente
+            ? comparacion
+            : -comparacion;
+    });
+
+    tbody.replaceChildren(...filas);
+
+    encabezados.forEach(th => {
+        th.removeAttribute("data-orden");
+    });
+
+    encabezados[columna].setAttribute(
+        "data-orden",
+        ascendente ? "asc" : "desc"
+    );
+
+    filtrarTabla();
+}
+
+
+encabezados.forEach((th, indice) => {
 
     th.addEventListener("click", () => {
 
-        if (columnaAlertas === indice) {
-            ascendenteAlertas = !ascendenteAlertas;
-        } else {
-            columnaAlertas = indice;
-            ascendenteAlertas = true;
-        }
+        ordenarTabla(
+            indice,
+            th.dataset.tipo
+        );
 
-        const tbody =
-            tablaOrdenAlertas.querySelector("tbody");
-
-        const filasOrdenadas =
-            Array.from(tbody.querySelectorAll("tr"));
-
-        filasOrdenadas.sort((a, b) => {
-
-            const valorA =
-                a.cells[indice].textContent.trim();
-
-            const valorB =
-                b.cells[indice].textContent.trim();
-
-            const convertir = valor => {
-
-                if (!valor || valor === "-") {
-                    return null;
-                }
-
-                // Porcentajes
-                if (valor.endsWith("%")) {
-                    return parseFloat(valor.replace("%", ""));
-                }
-
-                // Fechas DD-MM-AAAA HH:MM:SS
-                const fecha = valor.match(
-                    /^(\d{2})-(\d{2})-(\d{4})/
-                );
-
-                if (fecha) {
-                    return Date.parse(
-                        `${fecha[3]}-${fecha[2]}-${fecha[1]}`
-                    );
-                }
-
-                return valor.toLowerCase();
-            };
-
-            const x = convertir(valorA);
-            const y = convertir(valorB);
-
-            if (x === null) return 1;
-            if (y === null) return -1;
-
-            let resultado;
-
-            if (
-                typeof x === "number" &&
-                typeof y === "number"
-            ) {
-                resultado = x - y;
-            } else {
-                resultado = String(x).localeCompare(
-                    String(y),
-                    "es",
-                    {numeric: true}
-                );
-            }
-
-            return ascendenteAlertas
-                ? resultado
-                : -resultado;
-        });
-
-        tbody.replaceChildren(...filasOrdenadas);
     });
+
 });
+
+
+// ==========================================
+// INICIALIZACION
+// ==========================================
+
+filtrarTabla();
 
 </script>
 
 </body>
-
 </html>
