@@ -2763,6 +2763,101 @@ if (proyectoInicial) {
 }
 
 filtrar();
+
+// ORDENAMIENTO DE INSTALACIONES
+
+const tablaOrdenInstalaciones =
+    document.getElementById("tablaInstalaciones");
+
+const encabezadosInstalaciones =
+    tablaOrdenInstalaciones.querySelectorAll("thead th");
+
+let columnaInstalaciones = -1;
+let ascendenteInstalaciones = true;
+
+encabezadosInstalaciones.forEach((th, indice) => {
+
+    th.style.cursor = "pointer";
+
+    th.addEventListener("click", () => {
+
+        if (columnaInstalaciones === indice) {
+            ascendenteInstalaciones = !ascendenteInstalaciones;
+        } else {
+            columnaInstalaciones = indice;
+            ascendenteInstalaciones = true;
+        }
+
+        const tbody =
+            tablaOrdenInstalaciones.querySelector("tbody");
+
+        const filasOrdenadas =
+            Array.from(tbody.querySelectorAll("tr"));
+
+        filasOrdenadas.sort((a, b) => {
+
+            const valorA =
+                a.cells[indice].textContent.trim();
+
+            const valorB =
+                b.cells[indice].textContent.trim();
+
+            const convertir = valor => {
+
+                if (!valor || valor === "-") {
+                    return null;
+                }
+
+                if (valor.endsWith("%")) {
+                    return parseFloat(
+                        valor.replace("%", "").replace("+", "")
+                    );
+                }
+
+                const fecha = valor.match(
+                    /^(\d{2})-(\d{2})-(\d{4})/
+                );
+
+                if (fecha) {
+                    return Date.parse(
+                        `${fecha[3]}-${fecha[2]}-${fecha[1]}`
+                    );
+                }
+
+                return valor.toLowerCase();
+            };
+
+            const x = convertir(valorA);
+            const y = convertir(valorB);
+
+            if (x === null && y === null) return 0;
+            if (x === null) return 1;
+            if (y === null) return -1;
+
+            let resultado;
+
+            if (
+                typeof x === "number" &&
+                typeof y === "number"
+            ) {
+                resultado = x - y;
+            } else {
+                resultado = String(x).localeCompare(
+                    String(y),
+                    "es",
+                    {numeric: true}
+                );
+            }
+
+            return ascendenteInstalaciones
+                ? resultado
+                : -resultado;
+        });
+
+        tbody.replaceChildren(...filasOrdenadas);
+    });
+});
+
 </script>
 
 </body>
