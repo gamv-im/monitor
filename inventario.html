@@ -1,0 +1,4819 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Inventario | GAMV Monitor Central</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+
+.filtros {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.filtros input {
+    flex: 1;
+    min-width: 250px;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+#tablaInventario {
+    min-width: 1800px;
+}
+
+#tablaInventario th {
+    white-space: nowrap;
+}
+
+#tablaInventario td {
+    font-size: 13px;
+}
+
+.resumen-inventario {
+    margin-bottom: 20px;
+    color: #64748b;
+}
+
+/* BOTON SERIE */
+
+.btn-serie {
+    background: transparent;
+    border: none;
+    color: #2563eb;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-serie:hover {
+    text-decoration: underline;
+}
+
+/* VENTANA DE DETALLE */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.abierto {
+    display: flex;
+}
+
+.modal-contenido {
+    background: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 1050px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    color: #2563eb;
+    margin: 0;
+}
+
+.btn-cerrar {
+    background: #e5e7eb;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.modal-tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.modal-tabla th,
+.modal-tabla td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+}
+
+.modal-tabla th {
+    background: #f1f5f9;
+}
+
+.modal-acciones {
+    margin-top: 25px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn-ficha {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-ficha:hover {
+    background: #1d4ed8;
+}
+
+@media(max-width: 700px) {
+
+    .modal-contenido {
+        padding: 18px;
+    }
+
+    .modal-header {
+        flex-direction: column;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>GAMV MONITOR</h2>
+<p>Centro de Control</p>
+
+<nav>
+
+<a href="index.html">🏠 Dashboard</a>
+
+<a href="inventario.html" class="activo">
+🖨️ Inventario
+</a>
+
+<a href="alertas.html">⚠️ Alertas</a>
+
+<a href="instalaciones.html">🔧 Instalaciones</a>
+
+<a href="informes.html">📊 Informes</a>
+
+<a href="estadisticas.html">📈 Estadísticas</a>
+
+</nav>
+
+<h3>PROYECTOS</h3>
+
+<nav>
+<a href="inventario.html?proyecto=FORUS-CD">🏢 FORUS CD</a><a href="inventario.html?proyecto=IM-PDR">🏢 IM PDR</a><a href="inventario.html?proyecto=IM-UAH">🏢 IM UAH</a>
+</nav>
+
+</aside>
+
+<main class="contenido">
+
+<header>
+
+<div>
+<h1>Inventario General</h1>
+<p>Inventario centralizado de impresoras</p>
+</div>
+
+</header>
+
+<section class="panel">
+
+<div class="filtros">
+
+<select id="filtroProyecto">
+<option value="">Todos los proyectos</option><option value="FORUS-CD">FORUS CD</option><option value="IM-PDR">IM PDR</option><option value="IM-UAH">IM UAH</option>
+</select>
+
+<input
+    type="text"
+    id="buscar"
+    placeholder="Buscar nombre, serie, modelo o IP..."
+>
+
+</div>
+
+<div class="resumen-inventario">
+Equipos encontrados:
+<strong id="totalVisible">0</strong>
+</div>
+
+<div class="tabla-contenedor">
+
+<table id="tablaInventario">
+
+<thead>
+
+<tr>
+
+<th>Proyecto</th>
+<th>Nombre</th>
+<th>Serie</th>
+<th>Modelo</th>
+<th>IP</th>
+<th>B/N</th>
+<th>Color</th>
+<th>Total</th>
+<th>Promedio diario</th>
+<th>Tóner K</th>
+<th>Tóner C</th>
+<th>Tóner M</th>
+<th>Tóner Y</th>
+<th>Drum</th>
+<th>Autonomía mínima</th>
+<th>Estado</th>
+<th>Última lectura</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>ADMINISTRACION</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5321614991" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5321614991.html">5321614991</button></td>
+
+            <td>Xerox VersaLink B625</td>
+
+            <td>10.0.32.68</td>
+
+            <td>55.730</td>
+
+            <td>-</td>
+
+            <td>55.730</td>
+
+            <td>12.3</td>
+
+            <td>68%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:22</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>ANDEN</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5330196051" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5330196051.html">5330196051</button></td>
+
+            <td>Xerox VersaLink B415</td>
+
+            <td>10.0.32.58</td>
+
+            <td>37.934</td>
+
+            <td>-</td>
+
+            <td>37.934</td>
+
+            <td>22.3</td>
+
+            <td>100%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:21</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>DIVISION TECNICA</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5330196086" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5330196086.html">5330196086</button></td>
+
+            <td>Xerox VersaLink B415</td>
+
+            <td>10.0.32.56</td>
+
+            <td>9.263</td>
+
+            <td>-</td>
+
+            <td>9.263</td>
+
+            <td>0.0</td>
+
+            <td>100%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:18</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>JAULA TRASPASO</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5321614819" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5321614819.html">5321614819</button></td>
+
+            <td>Xerox VersaLink B625</td>
+
+            <td>10.0.32.57</td>
+
+            <td>18.137</td>
+
+            <td>-</td>
+
+            <td>18.137</td>
+
+            <td>0.0</td>
+
+            <td>59%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:19</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>NAVE 1 - DESPACHO</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3747918618" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-3747918618.html">3747918618</button></td>
+
+            <td>Xerox AltaLink B8170</td>
+
+            <td>10.0.32.91</td>
+
+            <td>54.814</td>
+
+            <td>-</td>
+
+            <td>54.814</td>
+
+            <td>22.9</td>
+
+            <td>97%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>NAVE 1 - GUIAS</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5321615009" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5321615009.html">5321615009</button></td>
+
+            <td>Xerox VersaLink B625</td>
+
+            <td>10.0.32.90</td>
+
+            <td>52.941</td>
+
+            <td>-</td>
+
+            <td>52.941</td>
+
+            <td>29.0</td>
+
+            <td>38%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:24</td>
+
+        </tr>
+        
+        <tr data-proyecto="FORUS-CD">
+
+            <td>FORUS CD</td>
+
+            <td>NAVE 1 - RECEPCION</td>
+
+            <td><button type="button" class="btn-serie" data-serie="5321614983" data-ficha="https://gamv-im.github.io/forus-cd/FORUS-CD-5321614983.html">5321614983</button></td>
+
+            <td>Xerox VersaLink B625</td>
+
+            <td>10.0.32.53</td>
+
+            <td>60.388</td>
+
+            <td>-</td>
+
+            <td>60.388</td>
+
+            <td>0.0</td>
+
+            <td>1%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T14:47:17</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>ALA-P1-AtcAlameda</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719928578" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719928578.html">3719928578</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.7.4</td>
+
+            <td>50.182</td>
+
+            <td>-</td>
+
+            <td>50.182</td>
+
+            <td>0.0</td>
+
+            <td>89%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>78%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:17</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>ALA-P1-Personal</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714669060" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3714669060.html">3714669060</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.7.220</td>
+
+            <td>192.880</td>
+
+            <td>-</td>
+
+            <td>192.880</td>
+
+            <td>Sin datos</td>
+
+            <td>68%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>48%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-07T17:03:04</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>Ala-p2-Asesores</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3997881043" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3997881043.html">3997881043</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.7.97</td>
+
+            <td>71.888</td>
+
+            <td>112.094</td>
+
+            <td>183.982</td>
+
+            <td>9.1</td>
+
+            <td>4%</td>
+            <td>86%</td>
+            <td>7%</td>
+            <td>22%</td>
+            <td>55%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:20</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>HDA-Cinerario</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3355985066" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3355985066.html">3355985066</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.6.75</td>
+
+            <td>12.720</td>
+
+            <td>25.482</td>
+
+            <td>38.202</td>
+
+            <td>0.0</td>
+
+            <td>66%</td>
+            <td>75%</td>
+            <td>36%</td>
+            <td>90%</td>
+            <td>37%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:10</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>HDA-FINANZAS</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356636812" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356636812.html">3356636812</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.6.13</td>
+
+            <td>35.060</td>
+
+            <td>39.120</td>
+
+            <td>74.180</td>
+
+            <td>0.0</td>
+
+            <td>56%</td>
+            <td>1%</td>
+            <td>47%</td>
+            <td>1%</td>
+            <td>76%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:00</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>HDA-Tesoreria</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3393648073" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3393648073.html">3393648073</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.6.14</td>
+
+            <td>167.720</td>
+
+            <td>-</td>
+
+            <td>167.720</td>
+
+            <td>0.0</td>
+
+            <td>22%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>62%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:07</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>LTO-ApoyoVentas</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356011553" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356011553.html">3356011553</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.10.34</td>
+
+            <td>60.360</td>
+
+            <td>135.615</td>
+
+            <td>195.975</td>
+
+            <td>0.0</td>
+
+            <td>43%</td>
+            <td>24%</td>
+            <td>93%</td>
+            <td>92%</td>
+            <td>70%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:23</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>LTO-GG</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356024850" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356024850.html">3356024850</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.2.220</td>
+
+            <td>28.922</td>
+
+            <td>73.414</td>
+
+            <td>102.336</td>
+
+            <td>0.0</td>
+
+            <td>45%</td>
+            <td>78%</td>
+            <td>97%</td>
+            <td>18%</td>
+            <td>35%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:58</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>LTO-P1-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719433471" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719433471.html">3719433471</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.2.236</td>
+
+            <td>100.509</td>
+
+            <td>-</td>
+
+            <td>100.509</td>
+
+            <td>0.0</td>
+
+            <td>15%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>50%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:04</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>OSSA-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719047687" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719047687.html">3719047687</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.12.200</td>
+
+            <td>81.837</td>
+
+            <td>-</td>
+
+            <td>81.837</td>
+
+            <td>0.0</td>
+
+            <td>82%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>6%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:49</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>OSSA-JV-JF</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719442497" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719442497.html">3719442497</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.11.210</td>
+
+            <td>80.513</td>
+
+            <td>-</td>
+
+            <td>80.513</td>
+
+            <td>0.0</td>
+
+            <td>17%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>60%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:42</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>OSSA-JV-MG</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719433811" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719433811.html">3719433811</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.11.200</td>
+
+            <td>120.511</td>
+
+            <td>-</td>
+
+            <td>120.511</td>
+
+            <td>0.0</td>
+
+            <td>27%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>83%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:36</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>OSSA-P6-VENTAS1</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719433846" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719433846.html">3719433846</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.11.202</td>
+
+            <td>139.515</td>
+
+            <td>-</td>
+
+            <td>139.515</td>
+
+            <td>0.0</td>
+
+            <td>16%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>28%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:39</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>Ossa-P7-Gerencia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3355977748" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3355977748.html">3355977748</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.11.7</td>
+
+            <td>84.651</td>
+
+            <td>115.889</td>
+
+            <td>200.540</td>
+
+            <td>0.0</td>
+
+            <td>68%</td>
+            <td>55%</td>
+            <td>34%</td>
+            <td>90%</td>
+            <td>71%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:44</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-BOD-Capataz</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719411303" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719411303.html">3719411303</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.183</td>
+
+            <td>181.359</td>
+
+            <td>-</td>
+
+            <td>181.359</td>
+
+            <td>Sin datos</td>
+
+            <td>12%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>7%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-23T13:01:47</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-BOD-Jbod</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719931498" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719931498.html">3719931498</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.203</td>
+
+            <td>36.070</td>
+
+            <td>-</td>
+
+            <td>36.070</td>
+
+            <td>0.0</td>
+
+            <td>12%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>79%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:18</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-Bod-RRHH</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356024680" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356024680.html">3356024680</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.3.185</td>
+
+            <td>13.141</td>
+
+            <td>51.894</td>
+
+            <td>65.035</td>
+
+            <td>0.0</td>
+
+            <td>1%</td>
+            <td>41%</td>
+            <td>66%</td>
+            <td>69%</td>
+            <td>82%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:12</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-CIN-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719066878" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719066878.html">3719066878</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.242</td>
+
+            <td>114.431</td>
+
+            <td>-</td>
+
+            <td>114.431</td>
+
+            <td>18.2</td>
+
+            <td>40%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>44%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:29</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-P1-SupMantencion</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719928560" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719928560.html">3719928560</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.223</td>
+
+            <td>42.958</td>
+
+            <td>-</td>
+
+            <td>42.958</td>
+
+            <td>62.3</td>
+
+            <td>89%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>29%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:22</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-P1-Velatorios</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719067084" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719067084.html">3719067084</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.110</td>
+
+            <td>27.008</td>
+
+            <td>-</td>
+
+            <td>27.008</td>
+
+            <td>9.1</td>
+
+            <td>23%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>33%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:10</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-REC-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714685111" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3714685111.html">3714685111</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.102</td>
+
+            <td>262.776</td>
+
+            <td>-</td>
+
+            <td>262.776</td>
+
+            <td>59.7</td>
+
+            <td>65%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>46%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:07</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-REC-Abastecimiento</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714682511" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3714682511.html">3714682511</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.227</td>
+
+            <td>160.055</td>
+
+            <td>-</td>
+
+            <td>160.055</td>
+
+            <td>Sin datos</td>
+
+            <td>97%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>62%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-23T11:31:53</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-REC-Asesores</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719067017" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719067017.html">3719067017</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.145</td>
+
+            <td>93.211</td>
+
+            <td>-</td>
+
+            <td>93.211</td>
+
+            <td>Sin datos</td>
+
+            <td>17%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-23T12:31:39</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-REC-GerCinerario</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3997881183" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3997881183.html">3997881183</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.3.236</td>
+
+            <td>55.004</td>
+
+            <td>4.756</td>
+
+            <td>59.760</td>
+
+            <td>124.5</td>
+
+            <td>1%</td>
+            <td>62%</td>
+            <td>17%</td>
+            <td>53%</td>
+            <td>1%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-REC-Sepultaciones</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719442969" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719442969.html">3719442969</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.228</td>
+
+            <td>24.131</td>
+
+            <td>-</td>
+
+            <td>24.131</td>
+
+            <td>Sin datos</td>
+
+            <td>30%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>51%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-23T12:02:02</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV-V555-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719047679" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719047679.html">3719047679</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.3.249</td>
+
+            <td>286.233</td>
+
+            <td>-</td>
+
+            <td>286.233</td>
+
+            <td>40.2</td>
+
+            <td>85%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>69%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:33</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV2-ADM-PAISAJ</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3351397283" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3351397283.html">3351397283</button></td>
+
+            <td>Xerox VersaLink B400</td>
+
+            <td>172.16.1.219</td>
+
+            <td>30.746</td>
+
+            <td>-</td>
+
+            <td>30.746</td>
+
+            <td>0.0</td>
+
+            <td>69%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>41%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:09</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PAV2-BODEGA</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719048748" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719048748.html">3719048748</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.1.217</td>
+
+            <td>53.384</td>
+
+            <td>-</td>
+
+            <td>53.384</td>
+
+            <td>14.3</td>
+
+            <td>18%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>11%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:05</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PCO-ADMIN-BN</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719931412" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719931412.html">3719931412</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.5.43</td>
+
+            <td>9.419</td>
+
+            <td>-</td>
+
+            <td>9.419</td>
+
+            <td>0.0</td>
+
+            <td>0%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>86%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:58</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PCO-ADMIN-COL</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3997881116" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3997881116.html">3997881116</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.5.2</td>
+
+            <td>21.967</td>
+
+            <td>10.250</td>
+
+            <td>32.217</td>
+
+            <td>147.9</td>
+
+            <td>21%</td>
+            <td>22%</td>
+            <td>92%</td>
+            <td>12%</td>
+            <td>47%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:37</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PCO-CAJA-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714678930" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3714678930.html">3714678930</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.5.37</td>
+
+            <td>162.529</td>
+
+            <td>-</td>
+
+            <td>162.529</td>
+
+            <td>Sin datos</td>
+
+            <td>90%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>95%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-21T10:02:39</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PCO-P1-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719410978" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719410978.html">3719410978</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.5.222</td>
+
+            <td>231.834</td>
+
+            <td>-</td>
+
+            <td>231.834</td>
+
+            <td>273.7</td>
+
+            <td>1%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>42%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:55</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PCO-P2-CINERARIO</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3997880713" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3997880713.html">3997880713</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.5.205</td>
+
+            <td>1.207</td>
+
+            <td>94</td>
+
+            <td>1.301</td>
+
+            <td>14.3</td>
+
+            <td>45%</td>
+            <td>92%</td>
+            <td>91%</td>
+            <td>91%</td>
+            <td>98%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:41</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PPH-BOD-Condolencias</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3351397321" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3351397321.html">3351397321</button></td>
+
+            <td>Xerox VersaLink B400</td>
+
+            <td>172.16.8.119</td>
+
+            <td>44.927</td>
+
+            <td>-</td>
+
+            <td>44.927</td>
+
+            <td>7.0</td>
+
+            <td>80%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>69%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-08T15:03:27</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>PPH-LP-ATC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714670530" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3714670530.html">3714670530</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.9.110</td>
+
+            <td>35.665</td>
+
+            <td>-</td>
+
+            <td>35.665</td>
+
+            <td>0.0</td>
+
+            <td>34%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>88%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:31</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>STC-COBRANZAS2</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719066118" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719066118.html">3719066118</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.1.220</td>
+
+            <td>287.414</td>
+
+            <td>-</td>
+
+            <td>287.414</td>
+
+            <td>159.6</td>
+
+            <td>16%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>34%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:12</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>STC-CTRL-OPERACIONES</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356636529" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356636529.html">3356636529</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.1.246</td>
+
+            <td>145.559</td>
+
+            <td>108.227</td>
+
+            <td>253.786</td>
+
+            <td>0.0</td>
+
+            <td>91%</td>
+            <td>36%</td>
+            <td>88%</td>
+            <td>96%</td>
+            <td>49%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:19</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>STC-GV-ESCALERA</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3390579747" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3390579747.html">3390579747</button></td>
+
+            <td>Xerox VersaLink B7025</td>
+
+            <td>172.16.1.242</td>
+
+            <td>435.465</td>
+
+            <td>-</td>
+
+            <td>435.465</td>
+
+            <td>Sin datos</td>
+
+            <td>51%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>87%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-09-21T14:00:36</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>STC-OPERACIONES</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719442977" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719442977.html">3719442977</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.1.240</td>
+
+            <td>124.039</td>
+
+            <td>-</td>
+
+            <td>124.039</td>
+
+            <td>0.0</td>
+
+            <td>43%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>77%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:15</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>STC-P2-VENTAS</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719065510" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719065510.html">3719065510</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.0.22</td>
+
+            <td>325.079</td>
+
+            <td>-</td>
+
+            <td>325.079</td>
+
+            <td>Sin datos</td>
+
+            <td>75%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>61%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-11-24T17:30:47</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>SUECIA_P10_OPERACIONES</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3593608289" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3593608289.html">3593608289</button></td>
+
+            <td>Xerox VersaLink C415 Color</td>
+
+            <td>172.16.10.44</td>
+
+            <td>8.219</td>
+
+            <td>3.096</td>
+
+            <td>11.315</td>
+
+            <td>0.0</td>
+
+            <td>15%</td>
+            <td>87%</td>
+            <td>75%</td>
+            <td>84%</td>
+            <td>100%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:30</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink B405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719067157" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719067157.html">3719067157</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.1.207</td>
+
+            <td>100.158</td>
+
+            <td>-</td>
+
+            <td>100.158</td>
+
+            <td>28.5</td>
+
+            <td>55%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>71%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:03</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink B405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719931404" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719931404.html">3719931404</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.5.217</td>
+
+            <td>273</td>
+
+            <td>-</td>
+
+            <td>273</td>
+
+            <td>6.5</td>
+
+            <td>90%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>100%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:47</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink B405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719411281" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719411281.html">3719411281</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.8.125</td>
+
+            <td>158.954</td>
+
+            <td>-</td>
+
+            <td>158.954</td>
+
+            <td>54.5</td>
+
+            <td>58%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>70%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink B405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3719442500" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3719442500.html">3719442500</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.8.145</td>
+
+            <td>57.382</td>
+
+            <td>-</td>
+
+            <td>57.382</td>
+
+            <td>73.9</td>
+
+            <td>86%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>74%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:33:29</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink C405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356024604" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3356024604.html">3356024604</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.2.216</td>
+
+            <td>41.658</td>
+
+            <td>49.981</td>
+
+            <td>91.639</td>
+
+            <td>0.0</td>
+
+            <td>1%</td>
+            <td>95%</td>
+            <td>79%</td>
+            <td>19%</td>
+            <td>48%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:53</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-PDR">
+
+            <td>IM PDR</td>
+
+            <td>VersaLink C405</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3997881035" data-ficha="https://gamv-im.github.io/im-pdr/PDR-3997881035.html">3997881035</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.5.220</td>
+
+            <td>880</td>
+
+            <td>2.909</td>
+
+            <td>3.789</td>
+
+            <td>0.0</td>
+
+            <td>14%</td>
+            <td>-</td>
+            <td>4%</td>
+            <td>13%</td>
+            <td>94%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:32:51</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>01.- Ciencias Politica</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616270" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616270.html">3940616270</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.55</td>
+
+            <td>519.767</td>
+
+            <td>-</td>
+
+            <td>519.767</td>
+
+            <td>0.0</td>
+
+            <td>80%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>24%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:45</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>02.- Rectoria</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3394991545" data-ficha="https://gamv-im.github.io/im-uah/UAH-3394991545.html">3394991545</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.32</td>
+
+            <td>97.349</td>
+
+            <td>-</td>
+
+            <td>97.349</td>
+
+            <td>19.5</td>
+
+            <td>1%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>36%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:10</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>03.- CIDE</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3394991685" data-ficha="https://gamv-im.github.io/im-uah/UAH-3394991685.html">3394991685</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.34</td>
+
+            <td>339.970</td>
+
+            <td>-</td>
+
+            <td>339.970</td>
+
+            <td>0.0</td>
+
+            <td>58%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>35%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:12</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>04.- Periodismo</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3394992100" data-ficha="https://gamv-im.github.io/im-uah/UAH-3394992100.html">3394992100</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.44</td>
+
+            <td>78.335</td>
+
+            <td>-</td>
+
+            <td>78.335</td>
+
+            <td>0.0</td>
+
+            <td>50%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>72%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:31</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>05.- CUI</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3394992134" data-ficha="https://gamv-im.github.io/im-uah/UAH-3394992134.html">3394992134</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.26</td>
+
+            <td>81.510</td>
+
+            <td>-</td>
+
+            <td>81.510</td>
+
+            <td>0.0</td>
+
+            <td>73%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:45</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>06.- Psicologia Subterraneo</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616190" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616190.html">3940616190</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.71</td>
+
+            <td>22.017</td>
+
+            <td>-</td>
+
+            <td>22.017</td>
+
+            <td>0.0</td>
+
+            <td>50%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>64%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:08</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>07.- SNIG</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616416" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616416.html">3940616416</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.74</td>
+
+            <td>11.852</td>
+
+            <td>-</td>
+
+            <td>11.852</td>
+
+            <td>0.0</td>
+
+            <td>86%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>81%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:16</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>08.- DAE</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616424" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616424.html">3940616424</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.25</td>
+
+            <td>222.916</td>
+
+            <td>-</td>
+
+            <td>222.916</td>
+
+            <td>0.0</td>
+
+            <td>38%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>31%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:43</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>09.- Sub Economia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616432" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616432.html">3940616432</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.67</td>
+
+            <td>120.841</td>
+
+            <td>-</td>
+
+            <td>120.841</td>
+
+            <td>0.0</td>
+
+            <td>6%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>61%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:59</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>10.- Doc. Educa</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616491" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616491.html">3940616491</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.37</td>
+
+            <td>163.448</td>
+
+            <td>-</td>
+
+            <td>163.448</td>
+
+            <td>0.0</td>
+
+            <td>97%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>39%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:17</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>11.- Pastoral</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616505" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616505.html">3940616505</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.35</td>
+
+            <td>34.848</td>
+
+            <td>-</td>
+
+            <td>34.848</td>
+
+            <td>0.0</td>
+
+            <td>10%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>42%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:14</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Antropologia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616513" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616513.html">3940616513</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.77</td>
+
+            <td>672.575</td>
+
+            <td>-</td>
+
+            <td>672.575</td>
+
+            <td>0.0</td>
+
+            <td>41%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>81%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:20</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Asuntos Estudiantiles Recepcion</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616556" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616556.html">3940616556</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.27</td>
+
+            <td>25.586</td>
+
+            <td>-</td>
+
+            <td>25.586</td>
+
+            <td>0.0</td>
+
+            <td>55%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>58%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:55</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Campus B 1er piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399951754" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399951754.html">3399951754</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.81.149</td>
+
+            <td>103.291</td>
+
+            <td>-</td>
+
+            <td>103.291</td>
+
+            <td>0.0</td>
+
+            <td>6%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>81%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:35</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Central de Apuntes</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3391871700" data-ficha="https://gamv-im.github.io/im-uah/UAH-3391871700.html">3391871700</button></td>
+
+            <td>Xerox VersaLink C7025</td>
+
+            <td>172.16.79.50</td>
+
+            <td>71.305</td>
+
+            <td>342.153</td>
+
+            <td>413.458</td>
+
+            <td>0.0</td>
+
+            <td>4%</td>
+            <td>36%</td>
+            <td>62%</td>
+            <td>96%</td>
+            <td>82%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:36</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Centro Uni. Ignaciano 2do piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399952335" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399952335.html">3399952335</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.68</td>
+
+            <td>77.155</td>
+
+            <td>-</td>
+
+            <td>77.155</td>
+
+            <td>0.0</td>
+
+            <td>3%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>4%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:02</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>CentroDeportivoDAE</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3384970779" data-ficha="https://gamv-im.github.io/im-uah/UAH-3384970779.html">3384970779</button></td>
+
+            <td>Xerox Phaser 3330</td>
+
+            <td>172.16.79.90</td>
+
+            <td>21.379</td>
+
+            <td>-</td>
+
+            <td>21.379</td>
+
+            <td>0.0</td>
+
+            <td>1%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>32%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:28</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Cienfuego 33</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3351674686" data-ficha="https://gamv-im.github.io/im-uah/UAH-3351674686.html">3351674686</button></td>
+
+            <td>Xerox WorkCentre 3655S v1</td>
+
+            <td>172.16.79.96</td>
+
+            <td>56.098</td>
+
+            <td>-</td>
+
+            <td>56.098</td>
+
+            <td>0.0</td>
+
+            <td>28%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:30</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Cinfuegos 5</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940618842" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940618842.html">3940618842</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.41</td>
+
+            <td>60.600</td>
+
+            <td>-</td>
+
+            <td>60.600</td>
+
+            <td>0.0</td>
+
+            <td>33%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:26</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DARA</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399952378" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399952378.html">3399952378</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.30</td>
+
+            <td>53.999</td>
+
+            <td>-</td>
+
+            <td>53.999</td>
+
+            <td>0.0</td>
+
+            <td>43%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>23%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:05</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DARA 1er piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940617064" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940617064.html">3940617064</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.29</td>
+
+            <td>207.794</td>
+
+            <td>-</td>
+
+            <td>207.794</td>
+
+            <td>0.0</td>
+
+            <td>18%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>72%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:04</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DARA 2do piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399945967" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399945967.html">3399945967</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.24</td>
+
+            <td>39.936</td>
+
+            <td>-</td>
+
+            <td>39.936</td>
+
+            <td>0.0</td>
+
+            <td>24%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>1%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:42</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DARA-ADMISION</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3353215298" data-ficha="https://gamv-im.github.io/im-uah/UAH-3353215298.html">3353215298</button></td>
+
+            <td>Xerox WorkCentre 3655X v1</td>
+
+            <td>172.16.79.56</td>
+
+            <td>122.963</td>
+
+            <td>-</td>
+
+            <td>122.963</td>
+
+            <td>0.0</td>
+
+            <td>59%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:48</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DARA_COLOR</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3770720973" data-ficha="https://gamv-im.github.io/im-uah/UAH-3770720973.html">3770720973</button></td>
+
+            <td>Xerox VersaLink C9000</td>
+
+            <td>172.16.79.28</td>
+
+            <td>112.991</td>
+
+            <td>19.221</td>
+
+            <td>132.212</td>
+
+            <td>0.0</td>
+
+            <td>37%</td>
+            <td>52%</td>
+            <td>68%</td>
+            <td>71%</td>
+            <td>76%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:56</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DERECHO</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399946262" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399946262.html">3399946262</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.54</td>
+
+            <td>776.832</td>
+
+            <td>-</td>
+
+            <td>776.832</td>
+
+            <td>0.0</td>
+
+            <td>75%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>52%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:42</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DIPER</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3384970914" data-ficha="https://gamv-im.github.io/im-uah/UAH-3384970914.html">3384970914</button></td>
+
+            <td>Xerox Phaser 3330</td>
+
+            <td>172.16.79.146</td>
+
+            <td>28.668</td>
+
+            <td>-</td>
+
+            <td>28.668</td>
+
+            <td>0.0</td>
+
+            <td>57%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>99%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:31</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DIRECCION DE GESTION Y DESARROLLO</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3353184511" data-ficha="https://gamv-im.github.io/im-uah/UAH-3353184511.html">3353184511</button></td>
+
+            <td>Xerox WorkCentre 3655S v1</td>
+
+            <td>172.16.79.100</td>
+
+            <td>44.123</td>
+
+            <td>-</td>
+
+            <td>44.123</td>
+
+            <td>0.0</td>
+
+            <td>77%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:23</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DOP</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399946181" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399946181.html">3399946181</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.46</td>
+
+            <td>141.567</td>
+
+            <td>-</td>
+
+            <td>141.567</td>
+
+            <td>0.0</td>
+
+            <td>95%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>86%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:35</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Decanato Facso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399950731" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399950731.html">3399950731</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.76</td>
+
+            <td>108.674</td>
+
+            <td>-</td>
+
+            <td>108.674</td>
+
+            <td>0.0</td>
+
+            <td>71%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>59%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:18</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Derecho - Clinica Juridica</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399951738" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399951738.html">3399951738</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.52</td>
+
+            <td>782.236</td>
+
+            <td>-</td>
+
+            <td>782.236</td>
+
+            <td>0.0</td>
+
+            <td>79%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>14%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:40</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Admision Patio</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399952017" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399952017.html">3399952017</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.53</td>
+
+            <td>97.055</td>
+
+            <td>-</td>
+
+            <td>97.055</td>
+
+            <td>Sin datos</td>
+
+            <td>11%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>94%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-06T08:30:22</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Aprendizaje Institu</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940619229" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940619229.html">3940619229</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.64</td>
+
+            <td>37.373</td>
+
+            <td>-</td>
+
+            <td>37.373</td>
+
+            <td>0.0</td>
+
+            <td>29%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>71%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:56</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Biblioteca</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940618222" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940618222.html">3940618222</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.33</td>
+
+            <td>58.978</td>
+
+            <td>-</td>
+
+            <td>58.978</td>
+
+            <td>0.0</td>
+
+            <td>40%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>2%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:11</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Comunicaciones</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616696" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616696.html">3940616696</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.69</td>
+
+            <td>25.395</td>
+
+            <td>-</td>
+
+            <td>25.395</td>
+
+            <td>0.0</td>
+
+            <td>46%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>58%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:03</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Docencia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399951533" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399951533.html">3399951533</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.63</td>
+
+            <td>154.057</td>
+
+            <td>-</td>
+
+            <td>154.057</td>
+
+            <td>0.0</td>
+
+            <td>46%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>86%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:55</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Direccion de Extension 2do piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3356010522" data-ficha="https://gamv-im.github.io/im-uah/UAH-3356010522.html">3356010522</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.79.73</td>
+
+            <td>61.850</td>
+
+            <td>292.313</td>
+
+            <td>354.163</td>
+
+            <td>0.0</td>
+
+            <td>58%</td>
+            <td>60%</td>
+            <td>50%</td>
+            <td>31%</td>
+            <td>52%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:12</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>DirecciÃ³n de Finanzas</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3223580865" data-ficha="https://gamv-im.github.io/im-uah/UAH-3223580865.html">3223580865</button></td>
+
+            <td>Xerox Phaser 3320</td>
+
+            <td>172.16.79.148</td>
+
+            <td>20.425</td>
+
+            <td>-</td>
+
+            <td>20.425</td>
+
+            <td>0.0</td>
+
+            <td>60%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:32</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad Economia 1er piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399943565" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399943565.html">3399943565</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.66</td>
+
+            <td>267.561</td>
+
+            <td>-</td>
+
+            <td>267.561</td>
+
+            <td>0.0</td>
+
+            <td>1%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>19%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-08T01:30:34</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad Educacion</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3714669752" data-ficha="https://gamv-im.github.io/im-uah/UAH-3714669752.html">3714669752</button></td>
+
+            <td>Xerox VersaLink B405</td>
+
+            <td>172.16.79.36</td>
+
+            <td>163.253</td>
+
+            <td>-</td>
+
+            <td>163.253</td>
+
+            <td>0.0</td>
+
+            <td>51%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>24%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:15</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Ciencias Sociales</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399945975" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399945975.html">3399945975</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.45</td>
+
+            <td>269.824</td>
+
+            <td>-</td>
+
+            <td>269.824</td>
+
+            <td>0.0</td>
+
+            <td>21%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>84%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:33</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Economia 2do piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940618249" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940618249.html">3940618249</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.65</td>
+
+            <td>88.849</td>
+
+            <td>-</td>
+
+            <td>88.849</td>
+
+            <td>0.0</td>
+
+            <td>68%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>24%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:57</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Filosofia y Humanida</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616998" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616998.html">3940616998</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.42</td>
+
+            <td>181.045</td>
+
+            <td>-</td>
+
+            <td>181.045</td>
+
+            <td>0.0</td>
+
+            <td>11%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>4%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:28</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Geografia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399946009" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399946009.html">3399946009</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.72</td>
+
+            <td>101.472</td>
+
+            <td>-</td>
+
+            <td>101.472</td>
+
+            <td>0.0</td>
+
+            <td>84%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>75%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:10</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Ingenieria</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399952459" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399952459.html">3399952459</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.59</td>
+
+            <td>101.911</td>
+
+            <td>-</td>
+
+            <td>101.911</td>
+
+            <td>0.0</td>
+
+            <td>88%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>53%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:51</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Literatura</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399945436" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399945436.html">3399945436</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.40</td>
+
+            <td>139.924</td>
+
+            <td>-</td>
+
+            <td>139.924</td>
+
+            <td>0.0</td>
+
+            <td>87%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>31%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Musica</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399944995" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399944995.html">3399944995</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.38</td>
+
+            <td>54.391</td>
+
+            <td>-</td>
+
+            <td>54.391</td>
+
+            <td>0.0</td>
+
+            <td>72%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>25%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:20</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Psicologia</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399945398" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399945398.html">3399945398</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.70</td>
+
+            <td>309.100</td>
+
+            <td>-</td>
+
+            <td>309.100</td>
+
+            <td>0.0</td>
+
+            <td>50%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>47%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:07</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Psicologia 2do piso</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940619199" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940619199.html">3940619199</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.78</td>
+
+            <td>121.592</td>
+
+            <td>-</td>
+
+            <td>121.592</td>
+
+            <td>0.0</td>
+
+            <td>57%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>8%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:22</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Facultad de Trabajo Social</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616548" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616548.html">3940616548</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.39</td>
+
+            <td>240.535</td>
+
+            <td>-</td>
+
+            <td>240.535</td>
+
+            <td>0.0</td>
+
+            <td>74%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>35%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:22</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Finanzas, Alameda 1845 piso 3</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3399945932" data-ficha="https://gamv-im.github.io/im-uah/UAH-3399945932.html">3399945932</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.21</td>
+
+            <td>29.704</td>
+
+            <td>-</td>
+
+            <td>29.704</td>
+
+            <td>0.0</td>
+
+            <td>50%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>53%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:38</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>LASER_UAH</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3669690826" data-ficha="https://gamv-im.github.io/im-uah/UAH-3669690826.html">3669690826</button></td>
+
+            <td>Xerox AltaLink B8075</td>
+
+            <td>172.16.79.51</td>
+
+            <td>1.500.675</td>
+
+            <td>-</td>
+
+            <td>1.500.675</td>
+
+            <td>0.0</td>
+
+            <td>69%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-08T14:30:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo 3</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940636271" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940636271.html">3940636271</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.86</td>
+
+            <td>446.347</td>
+
+            <td>-</td>
+
+            <td>446.347</td>
+
+            <td>0.0</td>
+
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:27</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo 4</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3351396805" data-ficha="https://gamv-im.github.io/im-uah/UAH-3351396805.html">3351396805</button></td>
+
+            <td>Xerox VersaLink B400</td>
+
+            <td>172.16.81.64</td>
+
+            <td>383.749</td>
+
+            <td>-</td>
+
+            <td>383.749</td>
+
+            <td>0.0</td>
+
+            <td>45%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>88%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:41</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo1</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3390576217" data-ficha="https://gamv-im.github.io/im-uah/UAH-3390576217.html">3390576217</button></td>
+
+            <td>Xerox VersaLink B7025</td>
+
+            <td>172.16.79.124</td>
+
+            <td>1.192.333</td>
+
+            <td>-</td>
+
+            <td>1.192.333</td>
+
+            <td>Sin datos</td>
+
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>38%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-11-05T09:29:33</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo1</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940636379" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940636379.html">3940636379</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.124</td>
+
+            <td>470.117</td>
+
+            <td>-</td>
+
+            <td>470.117</td>
+
+            <td>Sin datos</td>
+
+            <td>62%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>86%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-11-13T15:29:14</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo1</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940605341" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940605341.html">3940605341</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.124</td>
+
+            <td>127.985</td>
+
+            <td>-</td>
+
+            <td>127.985</td>
+
+            <td>0.0</td>
+
+            <td>10%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>28%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:29</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo2</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3942939786" data-ficha="https://gamv-im.github.io/im-uah/UAH-3942939786.html">3942939786</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.82</td>
+
+            <td>637.595</td>
+
+            <td>-</td>
+
+            <td>637.595</td>
+
+            <td>0.0</td>
+
+            <td>77%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>67%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:25</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo5</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940617030" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940617030.html">3940617030</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.199</td>
+
+            <td>1.154.944</td>
+
+            <td>-</td>
+
+            <td>1.154.944</td>
+
+            <td>0.0</td>
+
+            <td>24%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:33</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Modulo6</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3394178631" data-ficha="https://gamv-im.github.io/im-uah/UAH-3394178631.html">3394178631</button></td>
+
+            <td>Xerox VersaLink B600</td>
+
+            <td>172.16.79.200</td>
+
+            <td>1.426.875</td>
+
+            <td>-</td>
+
+            <td>1.426.875</td>
+
+            <td>0.0</td>
+
+            <td>55%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:37</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>PMI ( Plan de Mejoramiento Int.)</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940617056" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940617056.html">3940617056</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.23</td>
+
+            <td>114.710</td>
+
+            <td>-</td>
+
+            <td>114.710</td>
+
+            <td>0.0</td>
+
+            <td>14%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>22%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:41</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Rectoria Color</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3358981312" data-ficha="https://gamv-im.github.io/im-uah/UAH-3358981312.html">3358981312</button></td>
+
+            <td>Xerox VersaLink C405</td>
+
+            <td>172.16.79.31</td>
+
+            <td>3.919</td>
+
+            <td>10.263</td>
+
+            <td>14.182</td>
+
+            <td>0.0</td>
+
+            <td>38%</td>
+            <td>79%</td>
+            <td>77%</td>
+            <td>77%</td>
+            <td>77%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:07</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Sec_Educa</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3942937600" data-ficha="https://gamv-im.github.io/im-uah/UAH-3942937600.html">3942937600</button></td>
+
+            <td>Xerox VersaLink B7030</td>
+
+            <td>172.16.79.79</td>
+
+            <td>471.090</td>
+
+            <td>-</td>
+
+            <td>471.090</td>
+
+            <td>0.0</td>
+
+            <td>64%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>10%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:24</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>TicsDesarrollo</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3384970868" data-ficha="https://gamv-im.github.io/im-uah/UAH-3384970868.html">3384970868</button></td>
+
+            <td>Xerox Phaser 3330</td>
+
+            <td>172.16.79.75</td>
+
+            <td>3.148</td>
+
+            <td>-</td>
+
+            <td>3.148</td>
+
+            <td>Sin datos</td>
+
+            <td>84%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>88%</td>
+
+            <td>Sin datos</td>
+
+            <td>offline</td>
+
+            <td>2026-12-02T14:01:04</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Vice de Investigacion y Postgrad</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940617021" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940617021.html">3940617021</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.62</td>
+
+            <td>176.339</td>
+
+            <td>-</td>
+
+            <td>176.339</td>
+
+            <td>0.0</td>
+
+            <td>90%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>5%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:53</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>Vicerectoria de Adm y Finanzas</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940616670" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940616670.html">3940616670</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.20</td>
+
+            <td>140.361</td>
+
+            <td>-</td>
+
+            <td>140.361</td>
+
+            <td>0.0</td>
+
+            <td>34%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>72%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:29:35</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>XRX9C934E754E90</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3384970809" data-ficha="https://gamv-im.github.io/im-uah/UAH-3384970809.html">3384970809</button></td>
+
+            <td>Xerox Phaser 3330</td>
+
+            <td>172.16.79.99</td>
+
+            <td>26.695</td>
+
+            <td>-</td>
+
+            <td>26.695</td>
+
+            <td>0.0</td>
+
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:32</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>XRX9C934E754EAC</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3384969746" data-ficha="https://gamv-im.github.io/im-uah/UAH-3384969746.html">3384969746</button></td>
+
+            <td>Xerox Phaser 3330</td>
+
+            <td>172.16.81.30</td>
+
+            <td>9.140</td>
+
+            <td>-</td>
+
+            <td>9.140</td>
+
+            <td>0.0</td>
+
+            <td>5%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>75%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:39</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>biblioteca P3</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3353169172" data-ficha="https://gamv-im.github.io/im-uah/UAH-3353169172.html">3353169172</button></td>
+
+            <td>Xerox WorkCentre 3655X v1</td>
+
+            <td>172.16.79.97</td>
+
+            <td>118.952</td>
+
+            <td>-</td>
+
+            <td>118.952</td>
+
+            <td>0.0</td>
+
+            <td>54%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:31:31</td>
+
+        </tr>
+        
+        <tr data-proyecto="IM-UAH">
+
+            <td>IM UAH</td>
+
+            <td>instituto de Teologia y Estudios</td>
+
+            <td><button type="button" class="btn-serie" data-serie="3940618834" data-ficha="https://gamv-im.github.io/im-uah/UAH-3940618834.html">3940618834</button></td>
+
+            <td>Xerox VersaLink B605</td>
+
+            <td>172.16.79.43</td>
+
+            <td>81.731</td>
+
+            <td>-</td>
+
+            <td>81.731</td>
+
+            <td>0.0</td>
+
+            <td>34%</td>
+            <td>-</td>
+            <td>-</td>
+            <td>-</td>
+            <td>67%</td>
+
+            <td>Sin datos</td>
+
+            <td>online</td>
+
+            <td>2026-12-08T15:30:30</td>
+
+        </tr>
+        
+</tbody>
+
+</table>
+
+</div>
+
+</section>
+
+<footer>
+Generado por GAMV Monitor Central
+</footer>
+
+</main>
+
+</div>
+
+
+<!-- ======================================
+     VENTANA DE DETALLE
+====================================== -->
+
+<div class="modal" id="modalConsumibles">
+
+<div class="modal-contenido"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="modalTitulo">
+
+<div class="modal-header">
+
+<div>
+
+<h2 id="modalTitulo">
+Detalle de suministros
+</h2>
+
+<p id="modalInfo"></p>
+
+<p id="modalFecha"></p>
+
+</div>
+
+<button class="btn-cerrar"
+        id="cerrarModal"
+        type="button">
+✕ Cerrar
+</button>
+
+</div>
+
+<div class="tabla-contenedor">
+
+<table class="modal-tabla">
+
+<thead>
+<tr>
+<th>Suministro</th>
+<th>PN</th>
+<th>Restante</th>
+<th>Consumo diario</th>
+<th>Autonomía</th>
+<th>Fecha agotamiento</th>
+<th>Estado</th>
+</tr>
+</thead>
+
+<tbody id="tablaConsumibles"></tbody>
+
+</table>
+
+</div>
+
+<div class="modal-acciones">
+
+<a id="abrirFicha"
+   class="btn-ficha"
+   href="#"
+   target="_blank"
+   rel="noopener noreferrer">
+
+Abrir ficha original
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+// ==========================================
+// DATOS DE PROYECCIONES
+// ==========================================
+
+const datosProyecciones = {"3356636529": {"serie": "3356636529", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:19", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 91.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 96.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 88.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 36.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 49.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "5330196086": {"serie": "5330196086", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B415", "fecha_lectura": "2026-12-08T14:47:18", "consumibles": [{"nombre": "Toner Black", "pn": "006R04731", "porcentaje_actual": 100.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "5321614991": {"serie": "5321614991", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B625", "fecha_lectura": "2026-12-08T14:47:22", "consumibles": [{"nombre": "Toner Black", "pn": "006R04674", "porcentaje_actual": 68.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "5321614819": {"serie": "5321614819", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B625", "fecha_lectura": "2026-12-08T14:47:19", "consumibles": [{"nombre": "Toner Black", "pn": "006R04674", "porcentaje_actual": 59.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "5321614983": {"serie": "5321614983", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B625", "fecha_lectura": "2026-12-08T14:47:17", "consumibles": [{"nombre": "Toner Black", "pn": "006R04674", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "5321615009": {"serie": "5321615009", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B625", "fecha_lectura": "2026-12-08T14:47:24", "consumibles": [{"nombre": "Toner Black", "pn": "006R04674", "porcentaje_actual": 38.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3747918618": {"serie": "3747918618", "proyecto": "FORUS-CD", "modelo": "Xerox AltaLink B8170", "fecha_lectura": "2026-12-08T14:47:25", "consumibles": [{"nombre": "Toner Black", "pn": "006R01770", "porcentaje_actual": 97.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "5330196051": {"serie": "5330196051", "proyecto": "FORUS-CD", "modelo": "Xerox VersaLink B415", "fecha_lectura": "2026-12-08T14:47:21", "consumibles": [{"nombre": "Toner Black", "pn": "006R04731", "porcentaje_actual": 100.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3719067157": {"serie": "3719067157", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:03", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 55.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 71.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719048748": {"serie": "3719048748", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:05", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 18.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 11.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3351397283": {"serie": "3351397283", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B400", "fecha_lectura": "2026-12-08T15:31:09", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 69.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 41.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719442977": {"serie": "3719442977", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:15", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 43.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3356011553": {"serie": "3356011553", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:23", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 43.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 92.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 93.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 70.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719066118": {"serie": "3719066118", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:12", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 16.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 34.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3390579747": {"serie": "3390579747", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B7025", "fecha_lectura": "2026-09-21T14:00:36", "consumibles": [{"nombre": "Toner Black", "pn": "106R03396", "porcentaje_actual": 51.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 87.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3593608289": {"serie": "3593608289", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C415 Color", "fecha_lectura": "2026-12-08T15:31:30", "consumibles": [{"nombre": "Toner Black", "pn": "006R04693", "porcentaje_actual": 15.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "006R04694", "porcentaje_actual": 84.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "006R04695", "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "006R04696", "porcentaje_actual": 87.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "008R13335", "porcentaje_actual": 100.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719442497": {"serie": "3719442497", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:42", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 17.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 60.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719047687": {"serie": "3719047687", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:49", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 82.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 6.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719433846": {"serie": "3719433846", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:39", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 16.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 28.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3356024604": {"serie": "3356024604", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:53", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 19.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 79.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 95.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 48.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3355977748": {"serie": "3355977748", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:44", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 68.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 90.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 34.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 55.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 71.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719067017": {"serie": "3719067017", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-09-23T12:31:39", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 17.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3719433471": {"serie": "3719433471", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:04", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 15.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714685111": {"serie": "3714685111", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:07", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 65.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 46.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719067084": {"serie": "3719067084", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:10", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 23.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 33.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719411303": {"serie": "3719411303", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-09-23T13:01:47", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 12.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 7.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3719931498": {"serie": "3719931498", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:18", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 12.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 79.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3356024680": {"serie": "3356024680", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:32:12", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 69.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 66.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 41.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 82.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3356024850": {"serie": "3356024850", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:58", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 45.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 18.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 97.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 78.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 35.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719928560": {"serie": "3719928560", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:22", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 89.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 29.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714682511": {"serie": "3714682511", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-09-23T11:31:53", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 97.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3719047679": {"serie": "3719047679", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:33", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 85.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 69.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719442969": {"serie": "3719442969", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-09-23T12:02:02", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 30.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 51.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3719066878": {"serie": "3719066878", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:29", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 40.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 44.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3997881183": {"serie": "3997881183", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:32:25", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 53.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 17.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719065510": {"serie": "3719065510", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-11-24T17:30:47", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 61.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3997880713": {"serie": "3997880713", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:32:41", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 45.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 91.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 91.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 92.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 98.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719931404": {"serie": "3719931404", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:47", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 90.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 100.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3997881035": {"serie": "3997881035", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:32:51", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 14.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 13.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 4.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 94.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3997881116": {"serie": "3997881116", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:32:37", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 21.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 12.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 92.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 22.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 47.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719410978": {"serie": "3719410978", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:55", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 42.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714678930": {"serie": "3714678930", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-09-21T10:02:39", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 90.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 95.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3719931412": {"serie": "3719931412", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:32:58", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 0.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3393648073": {"serie": "3393648073", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:33:07", "consumibles": [{"nombre": "Toner Black", "pn": "106R03946", "porcentaje_actual": 22.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3355985066": {"serie": "3355985066", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:33:10", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 66.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 90.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 36.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 37.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3356636812": {"serie": "3356636812", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:33:00", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 56.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 47.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 76.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714669060": {"serie": "3714669060", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-07T17:03:04", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 68.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 48.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3719928578": {"serie": "3719928578", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:33:17", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 89.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 78.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719442500": {"serie": "3719442500", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:33:29", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 74.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719411281": {"serie": "3719411281", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:33:25", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 58.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 70.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714670530": {"serie": "3714670530", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:33:31", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 34.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 88.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3997881043": {"serie": "3997881043", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:33:20", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 4.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 22.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 7.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 55.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3351397321": {"serie": "3351397321", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B400", "fecha_lectura": "2026-12-08T15:03:27", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 80.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 69.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3351396805": {"serie": "3351396805", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B400", "fecha_lectura": "2026-12-08T15:31:41", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 45.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 88.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3384969746": {"serie": "3384969746", "proyecto": "IM-UAH", "modelo": "Xerox Phaser 3330", "fecha_lectura": "2026-12-08T15:31:39", "consumibles": [{"nombre": "Toner Black", "pn": "106R03625", "porcentaje_actual": 5.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": null, "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3719433811": {"serie": "3719433811", "proyecto": "IM-PDR", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:31:36", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 27.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 83.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399951754": {"serie": "3399951754", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:35", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 6.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 81.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3390576217": {"serie": "3390576217", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7025", "fecha_lectura": "2026-11-05T09:29:33", "consumibles": [{"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 38.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3353184511": {"serie": "3353184511", "proyecto": "IM-UAH", "modelo": "Xerox WorkCentre 3655S v1", "fecha_lectura": "2026-12-08T15:29:23", "consumibles": [{"nombre": "Toner Black", "pn": "unknown", "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3223580865": {"serie": "3223580865", "proyecto": "IM-UAH", "modelo": "Xerox Phaser 3320", "fecha_lectura": "2026-12-08T15:29:32", "consumibles": [{"nombre": "Toner Black", "pn": "106R02306", "porcentaje_actual": 60.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3384970914": {"serie": "3384970914", "proyecto": "IM-UAH", "modelo": "Xerox Phaser 3330", "fecha_lectura": "2026-12-08T15:29:31", "consumibles": [{"nombre": "Toner Black", "pn": "106R03625", "porcentaje_actual": 57.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": null, "porcentaje_actual": 99.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3391871700": {"serie": "3391871700", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink C7025", "fecha_lectura": "2026-12-08T15:30:36", "consumibles": [{"nombre": "Toner Black", "pn": "106R03733", "porcentaje_actual": 4.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03734", "porcentaje_actual": 96.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03735", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03736", "porcentaje_actual": 36.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00780", "porcentaje_actual": 36.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Yellow", "pn": "113R00780", "porcentaje_actual": 67.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Magenta", "pn": "113R00780", "porcentaje_actual": 63.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Cyan", "pn": "113R00780", "porcentaje_actual": 82.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616670": {"serie": "3940616670", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:35", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 34.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 72.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399945932": {"serie": "3399945932", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:29:38", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 53.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940617056": {"serie": "3940617056", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:41", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 14.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 22.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616424": {"serie": "3940616424", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:43", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 38.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 31.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399945967": {"serie": "3399945967", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:29:42", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3394992134": {"serie": "3394992134", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:45", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 73.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.08, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616556": {"serie": "3940616556", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:55", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 55.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 58.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3770720973": {"serie": "3770720973", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink C9000", "fecha_lectura": "2026-12-08T15:29:56", "consumibles": [{"nombre": "Toner Black", "pn": "106R04085", "porcentaje_actual": 37.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R04084", "porcentaje_actual": 71.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R04083", "porcentaje_actual": 68.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R04082", "porcentaje_actual": 52.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00602", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Yellow", "pn": "101R00602", "porcentaje_actual": 43.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Magenta", "pn": "101R00602", "porcentaje_actual": 66.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Cyan", "pn": "101R00602", "porcentaje_actual": 76.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940617064": {"serie": "3940617064", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:04", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 18.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 72.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399952378": {"serie": "3399952378", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:05", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 43.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 23.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3394991545": {"serie": "3394991545", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:10", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 36.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3358981312": {"serie": "3358981312", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:30:07", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 38.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 79.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940618222": {"serie": "3940618222", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:11", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 40.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 2.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3714669752": {"serie": "3714669752", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B405", "fecha_lectura": "2026-12-08T15:30:15", "consumibles": [{"nombre": "Toner Black", "pn": "106R03585", "porcentaje_actual": 51.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00554", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3394991685": {"serie": "3394991685", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:12", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 58.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 35.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616505": {"serie": "3940616505", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:14", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 10.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 42.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616491": {"serie": "3940616491", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:17", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 97.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 39.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616548": {"serie": "3940616548", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:22", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 74.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 35.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399944995": {"serie": "3399944995", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:20", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 72.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 25.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940618842": {"serie": "3940618842", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:26", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 33.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399945436": {"serie": "3399945436", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:25", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 87.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 31.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616998": {"serie": "3940616998", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:28", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 11.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 4.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940618834": {"serie": "3940618834", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:30", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 34.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 67.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3394992100": {"serie": "3394992100", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:31", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 72.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399945975": {"serie": "3399945975", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:33", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 21.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 84.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3669690826": {"serie": "3669690826", "proyecto": "IM-UAH", "modelo": "Xerox AltaLink B8075", "fecha_lectura": "2026-12-08T14:30:25", "consumibles": [{"nombre": "Toner Black", "pn": null, "porcentaje_actual": 69.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3399946181": {"serie": "3399946181", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:35", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 95.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399951738": {"serie": "3399951738", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:40", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 79.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 14.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399952017": {"serie": "3399952017", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-06T08:30:22", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 11.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 94.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3399946262": {"serie": "3399946262", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:42", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 52.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616270": {"serie": "3940616270", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:45", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 80.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3353215298": {"serie": "3353215298", "proyecto": "IM-UAH", "modelo": "Xerox WorkCentre 3655X v1", "fecha_lectura": "2026-12-08T15:30:48", "consumibles": [{"nombre": "Toner Black", "pn": null, "porcentaje_actual": 59.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940617021": {"serie": "3940617021", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:53", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 90.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 5.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399952459": {"serie": "3399952459", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:51", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 88.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 53.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399951533": {"serie": "3399951533", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:30:55", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 46.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940618249": {"serie": "3940618249", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:57", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 68.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940619229": {"serie": "3940619229", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:56", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 29.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 71.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399943565": {"serie": "3399943565", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T01:30:34", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 19.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Sin datos suficientes"}], "autonomia_minima_dias": null}, "3399952335": {"serie": "3399952335", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:02", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 3.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 4.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616696": {"serie": "3940616696", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:31:03", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 46.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 58.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616432": {"serie": "3940616432", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:30:59", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 6.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 61.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399945398": {"serie": "3399945398", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:07", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 47.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616190": {"serie": "3940616190", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:31:08", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 64.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399946009": {"serie": "3399946009", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:10", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 84.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 75.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616416": {"serie": "3940616416", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:31:16", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 81.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3384970868": {"serie": "3384970868", "proyecto": "IM-UAH", "modelo": "Xerox Phaser 3330", "fecha_lectura": "2026-12-02T14:01:04", "consumibles": [{"nombre": "Toner Black", "pn": "106R03625", "porcentaje_actual": 84.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": null, "porcentaje_actual": 88.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3356010522": {"serie": "3356010522", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink C405", "fecha_lectura": "2026-12-08T15:31:12", "consumibles": [{"nombre": "Toner Black", "pn": "106R03536", "porcentaje_actual": 58.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Yellow", "pn": "106R03537", "porcentaje_actual": 31.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Magenta", "pn": "106R03539", "porcentaje_actual": 50.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Toner Cyan", "pn": "106R03538", "porcentaje_actual": 60.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Kit", "pn": null, "porcentaje_actual": 52.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3399950731": {"serie": "3399950731", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:18", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 71.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 59.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940619199": {"serie": "3940619199", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:31:22", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 57.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 8.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940616513": {"serie": "3940616513", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:31:20", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 41.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 81.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3942939786": {"serie": "3942939786", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:25", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 77.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 67.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3942937600": {"serie": "3942937600", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B7030", "fecha_lectura": "2026-12-08T15:31:24", "consumibles": [{"nombre": "Toner Black", "pn": "106R03392", "porcentaje_actual": 64.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "113R00779", "porcentaje_actual": 10.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3351674686": {"serie": "3351674686", "proyecto": "IM-UAH", "modelo": "Xerox WorkCentre 3655S v1", "fecha_lectura": "2026-12-08T15:31:30", "consumibles": [{"nombre": "Toner Black", "pn": "unknown", "porcentaje_actual": 28.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3353169172": {"serie": "3353169172", "proyecto": "IM-UAH", "modelo": "Xerox WorkCentre 3655X v1", "fecha_lectura": "2026-12-08T15:31:31", "consumibles": [{"nombre": "Toner Black", "pn": null, "porcentaje_actual": 54.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3384970779": {"serie": "3384970779", "proyecto": "IM-UAH", "modelo": "Xerox Phaser 3330", "fecha_lectura": "2026-12-08T15:31:28", "consumibles": [{"nombre": "Toner Black", "pn": "106R03625", "porcentaje_actual": 1.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": null, "porcentaje_actual": 32.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940617030": {"serie": "3940617030", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:33", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 24.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3940636379": {"serie": "3940636379", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-11-13T15:29:14", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 62.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 86.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 0, "dias_analizados": null, "estado": "Lectura desactualizada"}], "autonomia_minima_dias": null}, "3940605341": {"serie": "3940605341", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B605", "fecha_lectura": "2026-12-08T15:29:29", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 10.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}, {"nombre": "Drum Black", "pn": "101R00582", "porcentaje_actual": 28.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}, "3394178631": {"serie": "3394178631", "proyecto": "IM-UAH", "modelo": "Xerox VersaLink B600", "fecha_lectura": "2026-12-08T15:29:37", "consumibles": [{"nombre": "Toner Black", "pn": "106R03945", "porcentaje_actual": 55.0, "consumo_diario": null, "duracion_estimada_dias": null, "fecha_agotamiento": null, "lecturas_utilizadas": 2, "dias_analizados": 0.02, "estado": "Período insuficiente"}], "autonomia_minima_dias": null}};
+
+const modal = document.getElementById("modalConsumibles");
+
+const tablaConsumibles =
+    document.getElementById("tablaConsumibles");
+
+const cerrarModal =
+    document.getElementById("cerrarModal");
+
+
+// ==========================================
+// FORMATEAR VALORES
+// ==========================================
+
+function mostrarNumero(valor, unidad = "") {
+
+    if (
+        valor === null ||
+        valor === undefined ||
+        !Number.isFinite(valor)
+    ) {
+        return "Sin datos";
+    }
+
+    return valor.toLocaleString("es-CL", {
+        maximumFractionDigits: 2
+    }) + unidad;
+}
+
+
+function mostrarFecha(valor) {
+
+    if (!valor) {
+        return "Sin datos";
+    }
+
+    return valor.replace("T", " ").slice(0, 19);
+}
+
+
+// ==========================================
+// CREAR CELDAS
+// ==========================================
+
+function agregarCelda(fila, valor) {
+
+    const celda = document.createElement("td");
+
+    celda.textContent = valor;
+
+    fila.appendChild(celda);
+}
+
+
+// ==========================================
+// ABRIR DETALLE
+// ==========================================
+
+function abrirDetalle(serie, fichaUrl) {
+
+    const equipo = datosProyecciones[serie];
+
+    document.getElementById("modalTitulo").textContent =
+        "Detalle de suministros";
+
+    document.getElementById("modalInfo").textContent =
+        "Serie: " + serie +
+        " | Modelo: " + (equipo?.modelo || "No disponible");
+
+    document.getElementById("modalFecha").textContent =
+        "Última lectura: " +
+        mostrarFecha(equipo?.fecha_lectura);
+
+    tablaConsumibles.replaceChildren();
+
+    const enlace = document.getElementById("abrirFicha");
+
+    if (fichaUrl) {
+        enlace.href = fichaUrl;
+        enlace.style.display = "inline-block";
+    } else {
+        enlace.removeAttribute("href");
+        enlace.style.display = "none";
+    }
+
+    if (!equipo || !equipo.consumibles?.length) {
+
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+
+        celda.colSpan = 7;
+        celda.textContent =
+            "No existen datos de consumibles para esta máquina.";
+
+        fila.appendChild(celda);
+        tablaConsumibles.appendChild(fila);
+
+    } else {
+
+        equipo.consumibles.forEach(suministro => {
+
+            const fila = document.createElement("tr");
+
+            agregarCelda(
+                fila,
+                suministro.nombre || "-"
+            );
+
+            agregarCelda(
+                fila,
+                suministro.pn || "-"
+            );
+
+            agregarCelda(
+                fila,
+                mostrarNumero(
+                    suministro.porcentaje_actual,
+                    "%"
+                )
+            );
+
+            agregarCelda(
+                fila,
+                mostrarNumero(
+                    suministro.consumo_diario,
+                    "%/día"
+                )
+            );
+
+            agregarCelda(
+                fila,
+                mostrarNumero(
+                    suministro.duracion_estimada_dias,
+                    " días"
+                )
+            );
+
+            agregarCelda(
+                fila,
+                mostrarFecha(
+                    suministro.fecha_agotamiento
+                )
+            );
+
+            agregarCelda(
+                fila,
+                suministro.estado || "Sin datos"
+            );
+
+            tablaConsumibles.appendChild(fila);
+
+        });
+    }
+
+    modal.classList.add("abierto");
+}
+
+
+// ==========================================
+// CERRAR VENTANA
+// ==========================================
+
+cerrarModal.addEventListener("click", () => {
+    modal.classList.remove("abierto");
+});
+
+modal.addEventListener("click", evento => {
+    if (evento.target === modal) {
+        modal.classList.remove("abierto");
+    }
+});
+
+document.addEventListener("keydown", evento => {
+    if (evento.key === "Escape") {
+        modal.classList.remove("abierto");
+    }
+});
+
+
+// ==========================================
+// BOTONES DE SERIE
+// ==========================================
+
+document.querySelectorAll(".btn-serie").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        abrirDetalle(
+            boton.dataset.serie,
+            boton.dataset.ficha
+        );
+
+    });
+
+});
+
+
+// ==========================================
+// FILTROS DE INVENTARIO
+// ==========================================
+
+const buscar = document.getElementById("buscar");
+
+const filtroProyecto =
+    document.getElementById("filtroProyecto");
+
+const filas =
+    document.querySelectorAll(
+        "#tablaInventario tbody tr"
+    );
+
+const totalVisible =
+    document.getElementById("totalVisible");
+
+
+function filtrarTabla() {
+
+    const texto = buscar.value.toLowerCase().trim();
+    const proyecto = filtroProyecto.value;
+
+    let visibles = 0;
+
+    filas.forEach(fila => {
+
+        const coincideTexto =
+            fila.textContent.toLowerCase().includes(texto);
+
+        const coincideProyecto =
+            !proyecto ||
+            fila.dataset.proyecto === proyecto;
+
+        const mostrar =
+            coincideTexto && coincideProyecto;
+
+        fila.style.display = mostrar ? "" : "none";
+
+        if (mostrar) {
+            visibles++;
+        }
+    });
+
+    totalVisible.textContent = visibles;
+}
+
+
+buscar.addEventListener("input", filtrarTabla);
+
+filtroProyecto.addEventListener("change", filtrarTabla);
+
+
+const parametros =
+    new URLSearchParams(window.location.search);
+
+const proyectoInicial =
+    parametros.get("proyecto");
+
+if (proyectoInicial) {
+    filtroProyecto.value = proyectoInicial;
+}
+
+filtrarTabla();
+
+</script>
+
+</body>
+
+</html>

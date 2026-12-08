@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Estadísticas | GAMV Monitor</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    font-weight: 600;
+    color: #475569;
+}
+
+.campo input,
+.campo select {
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.acciones {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.boton {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: #1d4ed8;
+}
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.tarjeta {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.tarjeta span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.tarjeta strong {
+    font-size: 32px;
+    color: #2563eb;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-contenedor table {
+    min-width: 1050px;
+}
+
+.tabla-contenedor td {
+    font-size: 13px;
+}
+
+.mensaje {
+    padding: 14px;
+    background: #eff6ff;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.mensaje.error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.seccion {
+    margin-top: 25px;
+}
+
+.nota {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width: 1100px) {
+    .resumen {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width: 750px) {
+    .filtros,
+    .resumen {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+<h2>GAMV MONITOR</h2>
+<p>Centro de Control</p>
+
+<nav>
+<a href="index.html">🏠 Dashboard</a>
+<a href="inventario.html">🖨️ Inventario</a>
+<a href="alertas.html">⚠️ Alertas</a>
+<a href="instalaciones.html">🔧 Instalaciones</a>
+<a href="informes.html">📊 Informes</a>
+<a href="estadisticas.html" class="activo">
+📈 Estadísticas
+</a>
+</nav>
+
+<h3>PROYECTOS</h3>
+<nav><a href="estadisticas.html?proyecto=FORUS-CD">🏢 FORUS CD</a><a href="estadisticas.html?proyecto=IM-PDR">🏢 IM PDR</a><a href="estadisticas.html?proyecto=IM-UAH">🏢 IM UAH</a></nav>
+
+</aside>
+
+<main class="contenido">
+
+<header>
+<div>
+<h1>Estadísticas de Suministros</h1>
+<p>Uso de consumibles por máquina y número de parte</p>
+</div>
+</header>
+
+<section class="panel">
+
+<h2>Filtros de consulta</h2>
+
+<div class="filtros">
+
+<div class="campo">
+<label>Proyecto</label>
+<select id="proyecto">
+<option value="">Todos los proyectos</option><option value="FORUS-CD">FORUS CD</option><option value="IM-PDR">IM PDR</option><option value="IM-UAH">IM UAH</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Número de serie</label>
+<select id="serie">
+<option value="">Todas las máquinas</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Número de parte (PN)</label>
+<select id="pn">
+<option value="">Todos los PN</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Tipo de suministro</label>
+<select id="consumible">
+<option value="">Todos los suministros</option>
+</select>
+</div>
+
+<div class="campo">
+<label>Fecha inicial</label>
+<input type="date" id="fechaInicio">
+</div>
+
+<div class="campo">
+<label>Fecha final</label>
+<input type="date" id="fechaFin">
+</div>
+
+</div>
+
+<div class="acciones">
+<button class="boton" id="consultar">
+Consultar estadísticas
+</button>
+</div>
+
+<div class="mensaje" id="mensaje">
+Cargando datos...
+</div>
+
+</section>
+
+<section id="resultados" hidden>
+
+<div class="resumen">
+
+<div class="tarjeta">
+<span>Instalaciones detectadas</span>
+<strong id="total">0</strong>
+</div>
+
+<div class="tarjeta">
+<span>Tóneres</span>
+<strong id="toneres">0</strong>
+</div>
+
+<div class="tarjeta">
+<span>Drums</span>
+<strong id="drums">0</strong>
+</div>
+
+<div class="tarjeta">
+<span>Máquinas con registros</span>
+<strong id="maquinas">0</strong>
+</div>
+
+<div class="tarjeta">
+<span>PN diferentes</span>
+<strong id="partes">0</strong>
+</div>
+
+</div>
+
+<section class="panel seccion">
+
+<h2>Uso por máquina y número de parte</h2>
+
+<p class="nota">
+Cada fila agrupa los eventos detectados de una máquina
+para un número de parte específico.
+</p>
+
+<div class="tabla-contenedor">
+
+<table>
+<thead>
+<tr>
+<th>Proyecto</th>
+<th>Serie</th>
+<th>Equipo</th>
+<th>Modelo</th>
+<th>PN</th>
+<th>Suministro</th>
+<th>Instalaciones detectadas</th>
+</tr>
+</thead>
+
+<tbody id="tablaAgrupada"></tbody>
+</table>
+
+</div>
+
+</section>
+
+<section class="panel seccion">
+
+<h2>Resumen por número de parte</h2>
+
+<div class="tabla-contenedor">
+
+<table>
+<thead>
+<tr>
+<th>PN</th>
+<th>Suministro</th>
+<th>Eventos detectados</th>
+<th>Máquinas diferentes</th>
+</tr>
+</thead>
+
+<tbody id="tablaPN"></tbody>
+</table>
+
+</div>
+
+</section>
+
+<section class="panel seccion">
+
+<h2>Historial de instalaciones</h2>
+
+<div class="tabla-contenedor">
+
+<table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Proyecto</th>
+<th>Serie</th>
+<th>Equipo</th>
+<th>PN</th>
+<th>Suministro</th>
+<th>Antes</th>
+<th>Después</th>
+<th>Incremento</th>
+</tr>
+</thead>
+
+<tbody id="tablaHistorial"></tbody>
+</table>
+
+</div>
+
+</section>
+
+</section>
+
+<footer>
+Generado por GAMV Monitor Central
+</footer>
+
+</main>
+</div>
+
+<script>
+
+let datos = [];
+
+const proyecto = document.getElementById("proyecto");
+const serie = document.getElementById("serie");
+const pn = document.getElementById("pn");
+const consumible = document.getElementById("consumible");
+
+const fechaInicio = document.getElementById("fechaInicio");
+const fechaFin = document.getElementById("fechaFin");
+
+const mensaje = document.getElementById("mensaje");
+const resultados = document.getElementById("resultados");
+
+const formato = new Intl.NumberFormat("es-CL");
+
+
+function fechaLocal(fecha) {
+    const y = fecha.getFullYear();
+    const m = String(fecha.getMonth() + 1).padStart(2, "0");
+    const d = String(fecha.getDate()).padStart(2, "0");
+
+    return y + "-" + m + "-" + d;
+}
+
+
+function crearOpcion(valor, texto) {
+    const opcion = document.createElement("option");
+    opcion.value = valor;
+    opcion.textContent = texto;
+    return opcion;
+}
+
+
+function actualizarSelect(select, valores, etiqueta) {
+
+    const anterior = select.value;
+
+    select.replaceChildren();
+    select.appendChild(crearOpcion("", etiqueta));
+
+    valores.forEach(valor => {
+        select.appendChild(crearOpcion(valor, valor));
+    });
+
+    if (valores.includes(anterior)) {
+        select.value = anterior;
+    }
+}
+
+
+function actualizarFiltros() {
+
+    const registros = datos.filter(r =>
+        !proyecto.value || r.proyecto === proyecto.value
+    );
+
+    const series = [...new Set(
+        registros.map(r => r.serie)
+    )].sort();
+
+    actualizarSelect(
+        serie,
+        series,
+        "Todas las máquinas"
+    );
+
+    const filtradosSerie = registros.filter(r =>
+        !serie.value || r.serie === serie.value
+    );
+
+    const partes = [...new Set(
+        filtradosSerie.map(r => r.pn)
+    )].sort();
+
+    actualizarSelect(
+        pn,
+        partes,
+        "Todos los PN"
+    );
+
+    const tipos = [...new Set(
+        filtradosSerie.map(r => r.consumible)
+    )].sort();
+
+    actualizarSelect(
+        consumible,
+        tipos,
+        "Todos los suministros"
+    );
+}
+
+
+function celda(fila, valor) {
+    const td = document.createElement("td");
+    td.textContent = valor ?? "-";
+    fila.appendChild(td);
+}
+
+
+function porcentaje(valor) {
+    return Number.isFinite(valor)
+        ? valor + "%"
+        : "-";
+}
+
+
+function consultar() {
+
+    if (!fechaInicio.value || !fechaFin.value ||
+        fechaInicio.value > fechaFin.value) {
+
+        mensaje.textContent = "Seleccione fechas válidas.";
+        mensaje.className = "mensaje error";
+        resultados.hidden = true;
+        return;
+    }
+
+    const inicio = fechaInicio.value + "T00:00:00";
+    const fin = fechaFin.value + "T23:59:59.999";
+
+    const filtrados = datos.filter(r =>
+
+        (!proyecto.value ||
+         r.proyecto === proyecto.value) &&
+
+        (!serie.value ||
+         r.serie === serie.value) &&
+
+        (!pn.value ||
+         r.pn === pn.value) &&
+
+        (!consumible.value ||
+         r.consumible === consumible.value) &&
+
+        r.fecha >= inicio &&
+        r.fecha <= fin
+    );
+
+    const total = filtrados.length;
+
+    const toneres = filtrados.filter(r =>
+        r.consumible.toLowerCase().includes("toner")
+    ).length;
+
+    const drums = filtrados.filter(r =>
+        r.consumible.toLowerCase().includes("drum")
+    ).length;
+
+    const maquinas = new Set(
+        filtrados.map(r => r.serie)
+    ).size;
+
+    const partes = new Set(
+        filtrados.map(r => r.pn)
+    ).size;
+
+    document.getElementById("total").textContent =
+        formato.format(total);
+
+    document.getElementById("toneres").textContent =
+        formato.format(toneres);
+
+    document.getElementById("drums").textContent =
+        formato.format(drums);
+
+    document.getElementById("maquinas").textContent =
+        formato.format(maquinas);
+
+    document.getElementById("partes").textContent =
+        formato.format(partes);
+
+    generarAgrupacion(filtrados);
+    generarResumenPN(filtrados);
+    generarHistorial(filtrados);
+
+    resultados.hidden = false;
+
+    mensaje.className = "mensaje";
+    mensaje.textContent =
+        "Consulta realizada: " + total +
+        " eventos encontrados.";
+}
+
+
+function generarAgrupacion(registros) {
+
+    const agrupados = new Map();
+
+    registros.forEach(r => {
+
+        const clave = JSON.stringify([
+            r.proyecto,
+            r.serie,
+            r.pn,
+            r.consumible
+        ]);
+
+        if (!agrupados.has(clave)) {
+            agrupados.set(clave, {
+                ...r,
+                cantidad: 0
+            });
+        }
+
+        agrupados.get(clave).cantidad++;
+    });
+
+    const tbody = document.getElementById("tablaAgrupada");
+    tbody.replaceChildren();
+
+    [...agrupados.values()]
+        .sort((a, b) =>
+            b.cantidad - a.cantidad
+        )
+        .forEach(r => {
+
+            const fila = document.createElement("tr");
+
+            [
+                r.proyecto,
+                r.serie,
+                r.equipo,
+                r.modelo,
+                r.pn,
+                r.consumible,
+                formato.format(r.cantidad)
+            ].forEach(v => celda(fila, v));
+
+            tbody.appendChild(fila);
+        });
+}
+
+
+function generarResumenPN(registros) {
+
+    const agrupados = new Map();
+
+    registros.forEach(r => {
+
+        const clave = JSON.stringify([
+            r.pn,
+            r.consumible
+        ]);
+
+        if (!agrupados.has(clave)) {
+            agrupados.set(clave, {
+                pn: r.pn,
+                consumible: r.consumible,
+                cantidad: 0,
+                series: new Set()
+            });
+        }
+
+        const grupo = agrupados.get(clave);
+
+        grupo.cantidad++;
+        grupo.series.add(r.serie);
+    });
+
+    const tbody = document.getElementById("tablaPN");
+    tbody.replaceChildren();
+
+    [...agrupados.values()]
+        .sort((a, b) =>
+            b.cantidad - a.cantidad
+        )
+        .forEach(r => {
+
+            const fila = document.createElement("tr");
+
+            [
+                r.pn,
+                r.consumible,
+                formato.format(r.cantidad),
+                formato.format(r.series.size)
+            ].forEach(v => celda(fila, v));
+
+            tbody.appendChild(fila);
+        });
+}
+
+
+function generarHistorial(registros) {
+
+    const tbody = document.getElementById("tablaHistorial");
+    tbody.replaceChildren();
+
+    [...registros]
+        .sort((a, b) =>
+            b.fecha.localeCompare(a.fecha)
+        )
+        .forEach(r => {
+
+            const fila = document.createElement("tr");
+
+            [
+                r.fecha.replace("T", " "),
+                r.proyecto,
+                r.serie,
+                r.equipo,
+                r.pn,
+                r.consumible,
+                porcentaje(r.antes),
+                porcentaje(r.despues),
+                porcentaje(r.incremento)
+            ].forEach(v => celda(fila, v));
+
+            tbody.appendChild(fila);
+        });
+}
+
+
+async function iniciar() {
+
+    try {
+
+        const respuesta = await fetch(
+            "datos/suministros.json",
+            {cache: "no-store"}
+        );
+
+        if (!respuesta.ok) {
+            throw new Error("HTTP " + respuesta.status);
+        }
+
+        const contenido = await respuesta.json();
+
+        datos = contenido.registros || [];
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const proyectoInicial = parametros.get("proyecto");
+
+        if (proyectoInicial) {
+            proyecto.value = proyectoInicial;
+        }
+
+        actualizarFiltros();
+
+        const hoy = new Date();
+        const anterior = new Date(hoy);
+
+        anterior.setDate(anterior.getDate() - 30);
+
+        fechaInicio.value = fechaLocal(anterior);
+        fechaFin.value = fechaLocal(hoy);
+
+        mensaje.textContent =
+            "Datos cargados. Seleccione los filtros y consulte.";
+
+        consultar();
+
+    } catch (error) {
+
+        mensaje.className = "mensaje error";
+        mensaje.textContent =
+            "No se pudo cargar suministros.json: " +
+            error.message;
+    }
+}
+
+
+proyecto.addEventListener("change", actualizarFiltros);
+serie.addEventListener("change", actualizarFiltros);
+
+document.getElementById("consultar")
+    .addEventListener("click", consultar);
+
+iniciar();
+
+</script>
+
+</body>
+</html>
