@@ -1,8 +1,36 @@
 {
-  "fecha_generacion": "2026-12-09T13:07:12.276835",
+  "fecha_generacion": "2026-12-09T15:36:54.195934",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 174,
+  "total_registros": 176,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0105",
+      "proyecto": "IM-UAH",
+      "id": "INS_0105",
+      "serie": "3399943565",
+      "equipo": "Facultad Economia 1er piso",
+      "modelo": "Xerox VersaLink B7030",
+      "consumible": "Toner Black",
+      "pn": "106R03392",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-09T15:02:15"
+    },
+    {
+      "clave": "IM-UAH:INS_0104",
+      "proyecto": "IM-UAH",
+      "id": "INS_0104",
+      "serie": "3394178631",
+      "equipo": "Modulo6",
+      "modelo": "Xerox VersaLink B600",
+      "consumible": "Drum Black",
+      "pn": "101R00582",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-09T14:32:27"
+    },
     {
       "clave": "IM-UAH:INS_0103",
       "proyecto": "IM-UAH",
