@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-10T12:00:16.008339",
+  "fecha_generacion": "2026-12-10T13:52:21.776092",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 181,
+  "total_registros": 182,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0111",
+      "proyecto": "IM-UAH",
+      "id": "INS_0111",
+      "serie": "3940617056",
+      "equipo": "PMI ( Plan de Mejoramiento Int.)",
+      "modelo": "Xerox VersaLink B605",
+      "consumible": "Toner Black",
+      "pn": "106R03945",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-10T12:32:04"
+    },
     {
       "clave": "IM-UAH:INS_0107",
       "proyecto": "IM-UAH",
