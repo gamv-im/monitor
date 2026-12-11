@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-11T12:00:19.497839",
+  "fecha_generacion": "2026-12-11T13:00:24.869662",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 183,
+  "total_registros": 184,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0113",
+      "proyecto": "IM-UAH",
+      "id": "INS_0113",
+      "serie": "3384970779",
+      "equipo": "CentroDeportivoDAE",
+      "modelo": "Xerox Phaser 3330",
+      "consumible": "Toner Black",
+      "pn": "106R03625",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-11T12:02:26"
+    },
     {
       "clave": "IM-UAH:INS_0112",
       "proyecto": "IM-UAH",
