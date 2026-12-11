@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-11T08:00:47.700585",
+  "fecha_generacion": "2026-12-11T12:00:19.497839",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 182,
+  "total_registros": 183,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0112",
+      "proyecto": "IM-UAH",
+      "id": "INS_0112",
+      "serie": "3940636654",
+      "equipo": "VersaLink B605",
+      "modelo": "Xerox VersaLink B605",
+      "consumible": "Toner Black",
+      "pn": "106R03945",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-11T11:02:06"
+    },
     {
       "clave": "IM-UAH:INS_0111",
       "proyecto": "IM-UAH",
