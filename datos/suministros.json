@@ -1,8 +1,50 @@
 {
-  "fecha_generacion": "2026-12-15T10:00:41.376019",
+  "fecha_generacion": "2026-12-15T13:00:44.372198",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 185,
+  "total_registros": 188,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0074",
+      "proyecto": "IM-PDR",
+      "id": "INS_0074",
+      "serie": "3719410978",
+      "equipo": "PCO-P1-ATC",
+      "modelo": "Xerox VersaLink B405",
+      "consumible": "Toner Black",
+      "pn": "106R03585",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-15T11:03:56"
+    },
+    {
+      "clave": "IM-PDR:INS_0072",
+      "proyecto": "IM-PDR",
+      "id": "INS_0072",
+      "serie": "3997881043",
+      "equipo": "Ala-p2-Asesores",
+      "modelo": "Xerox VersaLink C405",
+      "consumible": "Toner Magenta",
+      "pn": "106R03539",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-15T10:33:59"
+    },
+    {
+      "clave": "IM-PDR:INS_0073",
+      "proyecto": "IM-PDR",
+      "id": "INS_0073",
+      "serie": "3356011553",
+      "equipo": "LTO-ApoyoVentas",
+      "modelo": "Xerox VersaLink C405",
+      "consumible": "Toner Cyan",
+      "pn": "106R03538",
+      "antes": 6.0,
+      "despues": 100.0,
+      "incremento": 94.0,
+      "fecha": "2026-12-15T10:33:59"
+    },
     {
       "clave": "IM-PDR:INS_0071",
       "proyecto": "IM-PDR",
