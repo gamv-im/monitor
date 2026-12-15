@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-15T13:00:44.372198",
+  "fecha_generacion": "2026-12-15T15:00:45.264766",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 188,
+  "total_registros": 189,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0075",
+      "proyecto": "IM-PDR",
+      "id": "INS_0075",
+      "serie": "3719066118",
+      "equipo": "STC-COBRANZAS2",
+      "modelo": "Xerox VersaLink B405",
+      "consumible": "Toner Black",
+      "pn": "106R03585",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-15T14:02:09"
+    },
     {
       "clave": "IM-PDR:INS_0074",
       "proyecto": "IM-PDR",
