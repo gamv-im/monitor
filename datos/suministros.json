@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-15T16:00:39.254382",
+  "fecha_generacion": "2026-12-16T15:30:41.796445",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 189,
+  "total_registros": 190,
   "registros": [
+    {
+      "clave": "FORUS-CD:INS_0002",
+      "proyecto": "FORUS-CD",
+      "id": "INS_0002",
+      "serie": "5321614983",
+      "equipo": "Xerox OFIS JOHANNA B625 MFP (FF:45:FC)",
+      "modelo": "Xerox VersaLink B625",
+      "consumible": "Toner Black",
+      "pn": "006R04674",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-16T10:34:50"
+    },
     {
       "clave": "IM-PDR:INS_0075",
       "proyecto": "IM-PDR",
