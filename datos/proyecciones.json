@@ -1,66 +1,66 @@
 {
-  "fecha_generacion": "2026-12-17T00:12:54.567504",
+  "fecha_generacion": "2026-12-17T01:00:22.977853",
   "dias_analisis": 30,
   "impresoras": {
     "3356636529": {
       "serie": "3356636529",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:01:38",
+      "fecha_lectura": "2026-12-17T00:31:34",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 45.0,
-          "consumo_diario": 5.492,
+          "consumo_diario": 5.479,
           "duracion_estimada_dias": 8.2,
-          "fecha_agotamiento": "2026-12-25T04:39:49.086957",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-25T05:39:02.043478",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 92.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 192.6,
-          "fecha_agotamiento": "2027-06-27T15:10:04",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 193.1,
+          "fecha_agotamiento": "2027-06-28T03:08:28",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 85.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 237.3,
-          "fecha_agotamiento": "2027-08-11T07:12:01.333333",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 237.9,
+          "fecha_agotamiento": "2027-08-11T21:50:04",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 33.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 92.1,
-          "fecha_agotamiento": "2027-03-19T03:05:40",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 92.4,
+          "fecha_agotamiento": "2027-03-19T09:04:52",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Kit",
           "pn": null,
           "porcentaje_actual": 45.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 94.2,
-          "fecha_agotamiento": "2027-03-21T05:20:45.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 94.5,
+          "fecha_agotamiento": "2027-03-21T11:27:26.500000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -241,7 +241,7 @@
       "serie": "3719048748",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:26",
+      "fecha_lectura": "2026-12-17T00:31:21",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -250,8 +250,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -261,8 +261,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -272,7 +272,7 @@
       "serie": "3351397283",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B400",
-      "fecha_lectura": "2026-12-17T00:01:29",
+      "fecha_lectura": "2026-12-17T00:31:25",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -281,8 +281,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -292,8 +292,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -303,70 +303,70 @@
       "serie": "3719442977",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:36",
+      "fecha_lectura": "2026-12-17T00:31:32",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 36.0,
-          "consumo_diario": 0.836,
-          "duracion_estimada_dias": 43.1,
-          "fecha_agotamiento": "2027-01-29T01:46:25.714286",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.834,
+          "duracion_estimada_dias": 43.2,
+          "fecha_agotamiento": "2027-01-29T04:50:18.285714",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 75.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 314.1,
-          "fecha_agotamiento": "2027-10-27T01:45:58.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 314.9,
+          "fecha_agotamiento": "2027-10-27T20:58:24.500000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 43.1
+      "autonomia_minima_dias": 43.2
     },
     "3356011553": {
       "serie": "3356011553",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:01:44",
+      "fecha_lectura": "2026-12-17T00:31:39",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 19.0,
-          "consumo_diario": 2.866,
+          "consumo_diario": 2.858,
           "duracion_estimada_dias": 6.6,
-          "fecha_agotamiento": "2026-12-23T15:09:31.416667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-23T16:03:07.458333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 65.0,
-          "consumo_diario": 3.224,
+          "consumo_diario": 3.216,
           "duracion_estimada_dias": 20.2,
-          "fecha_agotamiento": "2027-01-06T03:55:56.962963",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2027-01-06T05:37:53.259259",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 66.0,
-          "consumo_diario": 3.224,
+          "consumo_diario": 3.216,
           "duracion_estimada_dias": 20.5,
-          "fecha_agotamiento": "2027-01-06T11:22:37.777778",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2027-01-06T13:05:40.555556",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -376,8 +376,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 6,
-          "dias_analizados": 1.48,
+          "lecturas_utilizadas": 7,
+          "dias_analizados": 1.5,
           "estado": "Período insuficiente"
         },
         {
@@ -385,10 +385,10 @@
           "pn": null,
           "porcentaje_actual": 69.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 577.9,
-          "fecha_agotamiento": "2028-07-16T21:27:02",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 579.3,
+          "fecha_agotamiento": "2028-07-18T08:21:12",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -398,7 +398,7 @@
       "serie": "3719066118",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:33",
+      "fecha_lectura": "2026-12-17T00:31:28",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -407,23 +407,23 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 5,
-          "dias_analizados": 1.4,
+          "lecturas_utilizadas": 6,
+          "dias_analizados": 1.42,
           "estado": "Período insuficiente"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 31.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 86.5,
-          "fecha_agotamiento": "2027-03-13T13:05:41",
-          "lecturas_utilizadas": 79,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 86.8,
+          "fecha_agotamiento": "2027-03-13T18:44:44.333333",
+          "lecturas_utilizadas": 80,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 86.5
+      "autonomia_minima_dias": 86.8
     },
     "3390579747": {
       "serie": "3390579747",
@@ -460,17 +460,17 @@
       "serie": "3593608289",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C415 Color",
-      "fecha_lectura": "2026-12-17T00:01:48",
+      "fecha_lectura": "2026-12-17T00:31:45",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "006R04693",
           "porcentaje_actual": 0.0,
-          "consumo_diario": 1.791,
+          "consumo_diario": 1.787,
           "duracion_estimada_dias": 0.0,
-          "fecha_agotamiento": "2026-12-17T00:01:48",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-17T00:31:45",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -480,8 +480,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -489,10 +489,10 @@
           "pn": "006R04695",
           "porcentaje_actual": 74.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 619.8,
-          "fecha_agotamiento": "2028-08-27T18:24:00",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 621.3,
+          "fecha_agotamiento": "2028-08-29T07:50:15",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -500,10 +500,10 @@
           "pn": "006R04696",
           "porcentaje_actual": 86.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 720.3,
-          "fecha_agotamiento": "2028-12-06T06:27:36",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 722.1,
+          "fecha_agotamiento": "2028-12-08T01:53:15",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -513,8 +513,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -524,17 +524,17 @@
       "serie": "3719442497",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:00",
+      "fecha_lectura": "2026-12-17T00:31:57",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 14.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 39.1,
-          "fecha_agotamiento": "2027-01-25T02:03:14.666667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 39.2,
+          "fecha_agotamiento": "2027-01-25T04:52:57.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -542,30 +542,30 @@
           "pn": "101R00554",
           "porcentaje_actual": 59.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 494.1,
-          "fecha_agotamiento": "2028-04-24T03:17:44",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 495.4,
+          "fecha_agotamiento": "2028-04-25T09:14:44",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 39.1
+      "autonomia_minima_dias": 39.2
     },
     "3719047687": {
       "serie": "3719047687",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:09",
+      "fecha_lectura": "2026-12-17T00:32:04",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 80.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 335.0,
-          "fecha_agotamiento": "2027-11-17T00:12:49",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 335.8,
+          "fecha_agotamiento": "2027-11-17T20:39:24",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -575,49 +575,49 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 335.0
+      "autonomia_minima_dias": 335.8
     },
     "3719433846": {
       "serie": "3719433846",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:58",
+      "fecha_lectura": "2026-12-17T00:31:54",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 23.0,
-          "consumo_diario": 1.19,
-          "duracion_estimada_dias": 19.3,
-          "fecha_agotamiento": "2027-01-05T07:54:08.333333",
-          "lecturas_utilizadas": 17,
-          "dias_analizados": 2.52,
+          "consumo_diario": 1.18,
+          "duracion_estimada_dias": 19.5,
+          "fecha_agotamiento": "2027-01-05T12:13:33.666667",
+          "lecturas_utilizadas": 18,
+          "dias_analizados": 2.54,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 82.0,
-          "consumo_diario": 0.397,
-          "duracion_estimada_dias": 206.7,
-          "fecha_agotamiento": "2027-07-11T17:25:12",
-          "lecturas_utilizadas": 17,
-          "dias_analizados": 2.52,
+          "consumo_diario": 0.393,
+          "duracion_estimada_dias": 208.4,
+          "fecha_agotamiento": "2027-07-13T10:49:40",
+          "lecturas_utilizadas": 18,
+          "dias_analizados": 2.54,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 19.3
+      "autonomia_minima_dias": 19.5
     },
     "3356024604": {
       "serie": "3356024604",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:12",
+      "fecha_lectura": "2026-12-17T00:32:07",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -626,41 +626,41 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 13.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 18.1,
-          "fecha_agotamiento": "2027-01-04T03:32:44.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 18.2,
+          "fecha_agotamiento": "2027-01-04T05:07:28.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 76.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 212.2,
-          "fecha_agotamiento": "2027-07-17T04:08:32",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 212.7,
+          "fecha_agotamiento": "2027-07-17T17:16:20.333333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 89.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 124.2,
-          "fecha_agotamiento": "2027-04-20T05:35:54.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 124.5,
+          "fecha_agotamiento": "2027-04-20T13:29:35.333333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -668,63 +668,63 @@
           "pn": null,
           "porcentaje_actual": 47.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 393.6,
-          "fecha_agotamiento": "2028-01-14T15:13:57",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 394.6,
+          "fecha_agotamiento": "2028-01-15T15:09:57",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 18.1
+      "autonomia_minima_dias": 18.2
     },
     "3355977748": {
       "serie": "3355977748",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:02",
+      "fecha_lectura": "2026-12-17T00:31:59",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 59.0,
-          "consumo_diario": 1.075,
-          "duracion_estimada_dias": 54.9,
-          "fecha_agotamiento": "2027-02-09T21:43:40.333333",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 1.072,
+          "duracion_estimada_dias": 55.0,
+          "fecha_agotamiento": "2027-02-10T01:29:57.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 83.0,
-          "consumo_diario": 0.836,
-          "duracion_estimada_dias": 99.3,
-          "fecha_agotamiento": "2027-03-26T07:22:08.428571",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.834,
+          "duracion_estimada_dias": 99.6,
+          "fecha_agotamiento": "2027-03-26T13:47:12.714286",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 28.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 39.1,
-          "fecha_agotamiento": "2027-01-25T02:03:12",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 39.2,
+          "fecha_agotamiento": "2027-01-25T04:52:55",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 52.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 145.2,
-          "fecha_agotamiento": "2027-05-11T04:06:22",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 145.5,
+          "fecha_agotamiento": "2027-05-11T13:15:27",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -732,14 +732,14 @@
           "pn": null,
           "porcentaje_actual": 70.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 586.3,
-          "fecha_agotamiento": "2028-07-25T06:19:32",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 587.7,
+          "fecha_agotamiento": "2028-07-26T17:45:59",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 39.1
+      "autonomia_minima_dias": 39.2
     },
     "3719067017": {
       "serie": "3719067017",
@@ -765,17 +765,17 @@
       "serie": "3719433471",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:23",
+      "fecha_lectura": "2026-12-17T00:32:18",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 13.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 54.4,
-          "fecha_agotamiento": "2027-02-09T10:34:00.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 54.6,
+          "fecha_agotamiento": "2027-02-09T14:18:23",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -783,45 +783,45 @@
           "pn": "101R00554",
           "porcentaje_actual": 49.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 410.4,
-          "fecha_agotamiento": "2028-01-31T09:14:38",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 411.4,
+          "fecha_agotamiento": "2028-02-01T10:10:28",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 54.4
+      "autonomia_minima_dias": 54.6
     },
     "3714685111": {
       "serie": "3714685111",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:29",
+      "fecha_lectura": "2026-12-17T00:32:25",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 60.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 100.5,
-          "fecha_agotamiento": "2027-03-27T12:06:17",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 100.8,
+          "fecha_agotamiento": "2027-03-27T18:35:25",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 44.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 184.3,
-          "fecha_agotamiento": "2027-06-19T06:09:27",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 184.7,
+          "fecha_agotamiento": "2027-06-19T17:37:55",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 100.5
+      "autonomia_minima_dias": 100.8
     },
     "3719067084": {
       "serie": "3719067084",
@@ -889,17 +889,17 @@
       "serie": "3719931498",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:37",
+      "fecha_lectura": "2026-12-17T00:32:32",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 10.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 41.9,
-          "fecha_agotamiento": "2027-01-27T21:04:02",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 42.0,
+          "fecha_agotamiento": "2027-01-28T00:03:32",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -907,20 +907,20 @@
           "pn": "101R00554",
           "porcentaje_actual": 78.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 653.3,
-          "fecha_agotamiento": "2028-09-30T06:24:43",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 654.9,
+          "fecha_agotamiento": "2028-10-01T21:48:08",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 41.9
+      "autonomia_minima_dias": 42.0
     },
     "3356024680": {
       "serie": "3356024680",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:32",
+      "fecha_lectura": "2026-12-17T00:32:27",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -928,9 +928,9 @@
           "porcentaje_actual": 0.0,
           "consumo_diario": 0.119,
           "duracion_estimada_dias": 0.0,
-          "fecha_agotamiento": "2026-12-17T00:02:32",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-17T00:32:27",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -940,8 +940,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -951,8 +951,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -962,8 +962,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -973,8 +973,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -984,50 +984,50 @@
       "serie": "3356024850",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:17",
+      "fecha_lectura": "2026-12-17T00:32:13",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 39.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 54.4,
-          "fecha_agotamiento": "2027-02-09T10:33:48",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 54.6,
+          "fecha_agotamiento": "2027-02-09T14:18:18",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 9.0,
-          "consumo_diario": 1.075,
+          "consumo_diario": 1.072,
           "duracion_estimada_dias": 8.4,
-          "fecha_agotamiento": "2026-12-25T09:02:31",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-25T10:02:23",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 85.0,
-          "consumo_diario": 1.433,
-          "duracion_estimada_dias": 59.3,
-          "fecha_agotamiento": "2027-02-14T07:48:56.166667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 1.429,
+          "duracion_estimada_dias": 59.5,
+          "fecha_agotamiento": "2027-02-14T11:50:53.833333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 69.0,
-          "consumo_diario": 1.075,
-          "duracion_estimada_dias": 64.2,
-          "fecha_agotamiento": "2027-02-19T05:04:04.333333",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 1.072,
+          "duracion_estimada_dias": 64.4,
+          "fecha_agotamiento": "2027-02-19T09:23:29.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1037,8 +1037,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -1048,32 +1048,32 @@
       "serie": "3719928560",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:41",
+      "fecha_lectura": "2026-12-17T00:32:35",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 80.0,
-          "consumo_diario": 1.075,
-          "duracion_estimada_dias": 74.4,
-          "fecha_agotamiento": "2027-03-01T10:45:12.111111",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.38,
+          "consumo_diario": 1.072,
+          "duracion_estimada_dias": 74.6,
+          "fecha_agotamiento": "2027-03-01T15:40:52.777778",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 27.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 113.1,
-          "fecha_agotamiento": "2027-04-09T01:36:30.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 113.3,
+          "fecha_agotamiento": "2027-04-09T08:50:03.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 74.4
+      "autonomia_minima_dias": 74.6
     },
     "3714682511": {
       "serie": "3714682511",
@@ -1110,28 +1110,28 @@
       "serie": "3719047679",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:51",
+      "fecha_lectura": "2026-12-17T00:32:45",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 80.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 134.0,
-          "fecha_agotamiento": "2027-04-30T00:06:51",
-          "lecturas_utilizadas": 81,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 134.3,
+          "fecha_agotamiento": "2027-04-30T08:35:09",
+          "lecturas_utilizadas": 82,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 37.0,
-          "consumo_diario": 3.821,
+          "consumo_diario": 3.811,
           "duracion_estimada_dias": 9.7,
-          "fecha_agotamiento": "2026-12-26T16:27:30.843750",
-          "lecturas_utilizadas": 81,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-26T17:31:59.156250",
+          "lecturas_utilizadas": 82,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -1172,17 +1172,17 @@
       "serie": "3719066878",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:02:49",
+      "fecha_lectura": "2026-12-17T00:32:42",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 39.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 326.6,
-          "fecha_agotamiento": "2027-11-08T15:13:52",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 327.4,
+          "fecha_agotamiento": "2027-11-09T11:09:12",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1192,18 +1192,18 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 326.6
+      "autonomia_minima_dias": 327.4
     },
     "3997881183": {
       "serie": "3997881183",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:44",
+      "fecha_lectura": "2026-12-17T00:32:37",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -1212,8 +1212,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1221,32 +1221,32 @@
           "pn": "106R03537",
           "porcentaje_actual": 52.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 435.5,
-          "fecha_agotamiento": "2028-02-25T12:18:20",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 436.6,
+          "fecha_agotamiento": "2028-02-26T14:42:09",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 15.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 62.8,
-          "fecha_agotamiento": "2027-02-17T19:34:59",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 63.0,
+          "fecha_agotamiento": "2027-02-17T23:48:59.500000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 60.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 251.3,
-          "fecha_agotamiento": "2027-08-25T06:11:44",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 251.9,
+          "fecha_agotamiento": "2027-08-25T21:38:07",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1255,9 +1255,9 @@
           "porcentaje_actual": 0.0,
           "consumo_diario": 0.119,
           "duracion_estimada_dias": 0.0,
-          "fecha_agotamiento": "2026-12-17T00:02:44",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-17T00:32:37",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -1267,17 +1267,17 @@
       "serie": "3719065510",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:24",
+      "fecha_lectura": "2026-12-17T00:31:19",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 51.0,
-          "consumo_diario": 1.078,
-          "duracion_estimada_dias": 47.3,
-          "fecha_agotamiento": "2027-02-02T07:51:27.625000",
-          "lecturas_utilizadas": 67,
-          "dias_analizados": 22.27,
+          "consumo_diario": 1.077,
+          "duracion_estimada_dias": 47.4,
+          "fecha_agotamiento": "2027-02-02T09:24:57",
+          "lecturas_utilizadas": 68,
+          "dias_analizados": 22.29,
           "estado": "Estimación disponible"
         },
         {
@@ -1285,30 +1285,30 @@
           "pn": "101R00554",
           "porcentaje_actual": 55.0,
           "consumo_diario": 0.269,
-          "duracion_estimada_dias": 204.2,
-          "fecha_agotamiento": "2027-07-09T03:42:03.166667",
-          "lecturas_utilizadas": 67,
-          "dias_analizados": 22.27,
+          "duracion_estimada_dias": 204.3,
+          "fecha_agotamiento": "2027-07-09T08:46:12.333333",
+          "lecturas_utilizadas": 68,
+          "dias_analizados": 22.29,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 47.3
+      "autonomia_minima_dias": 47.4
     },
     "3997880713": {
       "serie": "3997880713",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:03:00",
+      "fecha_lectura": "2026-12-17T00:32:53",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 43.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 180.1,
-          "fecha_agotamiento": "2027-06-15T01:38:22.500000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 180.5,
+          "fecha_agotamiento": "2027-06-15T12:50:45",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1318,8 +1318,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1329,8 +1329,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1340,8 +1340,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1351,18 +1351,18 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 180.1
+      "autonomia_minima_dias": 180.5
     },
     "3719931404": {
       "serie": "3719931404",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:03:12",
+      "fecha_lectura": "2026-12-17T00:33:06",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -1371,8 +1371,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1382,8 +1382,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -1393,39 +1393,39 @@
       "serie": "3997881035",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:03:15",
+      "fecha_lectura": "2026-12-17T00:33:10",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 11.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 30.7,
-          "fecha_agotamiento": "2027-01-16T17:04:32",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 30.8,
+          "fecha_agotamiento": "2027-01-16T19:24:08.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 10.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 27.9,
-          "fecha_agotamiento": "2027-01-13T22:04:25",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 28.0,
+          "fecha_agotamiento": "2027-01-14T00:14:03.333333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 1.0,
-          "consumo_diario": 0.358,
+          "consumo_diario": 0.357,
           "duracion_estimada_dias": 2.8,
-          "fecha_agotamiento": "2026-12-19T19:03:22",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-19T19:43:15.333333",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1433,10 +1433,10 @@
           "pn": "106R03538",
           "porcentaje_actual": 99.0,
           "consumo_diario": 0.134,
-          "duracion_estimada_dias": 738.4,
-          "fecha_agotamiento": "2028-12-24T09:54:24",
-          "lecturas_utilizadas": 67,
-          "dias_analizados": 7.46,
+          "duracion_estimada_dias": 740.5,
+          "fecha_agotamiento": "2028-12-26T11:46:04",
+          "lecturas_utilizadas": 68,
+          "dias_analizados": 7.48,
           "estado": "Estimación disponible"
         },
         {
@@ -1446,8 +1446,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -1457,61 +1457,61 @@
       "serie": "3997881116",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:02:54",
+      "fecha_lectura": "2026-12-17T00:32:47",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 5.0,
-          "consumo_diario": 1.91,
+          "consumo_diario": 1.906,
           "duracion_estimada_dias": 2.6,
-          "fecha_agotamiento": "2026-12-19T14:51:44",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-19T15:30:57.312500",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 4.0,
-          "consumo_diario": 0.955,
+          "consumo_diario": 0.953,
           "duracion_estimada_dias": 4.2,
-          "fecha_agotamiento": "2026-12-21T04:33:02",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-21T05:17:51.500000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 89.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 248.5,
-          "fecha_agotamiento": "2027-08-22T11:10:48.666667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 249.1,
+          "fecha_agotamiento": "2027-08-23T02:27:14",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 16.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 22.3,
-          "fecha_agotamiento": "2027-01-08T08:03:36.666667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 22.4,
+          "fecha_agotamiento": "2027-01-08T09:53:11",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Kit",
           "pn": null,
           "porcentaje_actual": 45.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 188.4,
-          "fecha_agotamiento": "2027-06-23T10:38:54",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 188.9,
+          "fecha_agotamiento": "2027-06-23T22:21:09.500000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -1521,7 +1521,7 @@
       "serie": "3719410978",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:03:21",
+      "fecha_lectura": "2026-12-17T00:33:16",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -1530,23 +1530,23 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 6,
-          "dias_analizados": 1.48,
+          "lecturas_utilizadas": 7,
+          "dias_analizados": 1.5,
           "estado": "Período insuficiente"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 38.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 79.6,
-          "fecha_agotamiento": "2027-03-06T13:36:59.500000",
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 79.8,
+          "fecha_agotamiento": "2027-03-06T18:51:07",
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 79.6
+      "autonomia_minima_dias": 79.8
     },
     "3714678930": {
       "serie": "3714678930",
@@ -1614,17 +1614,17 @@
       "serie": "3393648073",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:03:24",
+      "fecha_lectura": "2026-12-17T00:33:20",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03946",
           "porcentaje_actual": 21.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 175.9,
-          "fecha_agotamiento": "2027-06-10T21:09:00",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 176.3,
+          "fecha_agotamiento": "2027-06-11T08:07:32",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1632,20 +1632,20 @@
           "pn": "101R00582",
           "porcentaje_actual": 61.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 510.9,
-          "fecha_agotamiento": "2028-05-10T21:19:40",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 512.2,
+          "fecha_agotamiento": "2028-05-12T04:15:32",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 175.9
+      "autonomia_minima_dias": 176.3
     },
     "3355985066": {
       "serie": "3355985066",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:03:26",
+      "fecha_lectura": "2026-12-17T00:33:22",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -1654,8 +1654,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1665,8 +1665,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1676,8 +1676,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1685,10 +1685,10 @@
           "pn": "106R03538",
           "porcentaje_actual": 74.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 619.8,
-          "fecha_agotamiento": "2028-08-27T18:21:56",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 621.3,
+          "fecha_agotamiento": "2028-08-29T07:46:56",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1698,12 +1698,12 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 619.8
+      "autonomia_minima_dias": 621.3
     },
     "3356636812": {
       "serie": "3356636812",
@@ -1804,17 +1804,17 @@
       "serie": "3719928578",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:03:31",
+      "fecha_lectura": "2026-12-17T00:33:27",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 84.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 140.7,
-          "fecha_agotamiento": "2027-05-06T16:55:43",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 141.1,
+          "fecha_agotamiento": "2027-05-07T01:48:31.800000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1822,45 +1822,45 @@
           "pn": "101R00554",
           "porcentaje_actual": 77.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 644.9,
-          "fecha_agotamiento": "2028-09-21T21:22:46",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 646.5,
+          "fecha_agotamiento": "2028-09-23T12:17:34",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 140.7
+      "autonomia_minima_dias": 141.1
     },
     "3719442500": {
       "serie": "3719442500",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:03:42",
+      "fecha_lectura": "2026-12-17T00:33:36",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 81.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 135.7,
-          "fecha_agotamiento": "2027-05-01T16:17:51.600000",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 136.0,
+          "fecha_agotamiento": "2027-05-02T00:52:08.400000",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 72.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 301.5,
-          "fecha_agotamiento": "2027-10-14T12:08:30",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 302.3,
+          "fecha_agotamiento": "2027-10-15T06:34:48",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 135.7
+      "autonomia_minima_dias": 136.0
     },
     "3719411281": {
       "serie": "3719411281",
@@ -1897,7 +1897,7 @@
       "serie": "3714670530",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:03:45",
+      "fecha_lectura": "2026-12-17T00:33:42",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -1906,8 +1906,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -1917,8 +1917,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -1928,28 +1928,28 @@
       "serie": "3997881043",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:03:35",
+      "fecha_lectura": "2026-12-17T00:33:29",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 1.0,
-          "consumo_diario": 0.358,
+          "consumo_diario": 0.357,
           "duracion_estimada_dias": 2.8,
-          "fecha_agotamiento": "2026-12-19T19:03:39.666667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-19T19:43:31.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 1.0,
-          "consumo_diario": 2.507,
+          "consumo_diario": 2.501,
           "duracion_estimada_dias": 0.4,
-          "fecha_agotamiento": "2026-12-17T09:37:52.809524",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-17T10:09:12.238095",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -1959,30 +1959,30 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 6,
-          "dias_analizados": 1.48,
+          "lecturas_utilizadas": 7,
+          "dias_analizados": 1.5,
           "estado": "Período insuficiente"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03538",
           "porcentaje_actual": 48.0,
-          "consumo_diario": 4.537,
+          "consumo_diario": 4.526,
           "duracion_estimada_dias": 10.6,
-          "fecha_agotamiento": "2026-12-27T13:57:33.736842",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-27T15:05:13.842105",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Kit",
           "pn": null,
           "porcentaje_actual": 52.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 145.2,
-          "fecha_agotamiento": "2027-05-11T04:07:37.666667",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 145.5,
+          "fecha_agotamiento": "2027-05-11T13:15:47.666667",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -2023,7 +2023,7 @@
       "serie": "3351396805",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B400",
-      "fecha_lectura": "2026-12-17T00:01:15",
+      "fecha_lectura": "2026-12-17T00:31:17",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -2032,8 +2032,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -2043,8 +2043,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -2054,17 +2054,17 @@
       "serie": "3384969746",
       "proyecto": "IM-UAH",
       "modelo": "Xerox Phaser 3330",
-      "fecha_lectura": "2026-12-17T00:01:14",
+      "fecha_lectura": "2026-12-17T00:31:16",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03625",
           "porcentaje_actual": 3.0,
-          "consumo_diario": 0.239,
+          "consumo_diario": 0.238,
           "duracion_estimada_dias": 12.6,
-          "fecha_agotamiento": "2026-12-29T13:31:05",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-29T14:46:10",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2074,8 +2074,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -2085,28 +2085,28 @@
       "serie": "3719433811",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B405",
-      "fecha_lectura": "2026-12-17T00:01:55",
+      "fecha_lectura": "2026-12-17T00:31:51",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03585",
           "porcentaje_actual": 11.0,
-          "consumo_diario": 1.91,
+          "consumo_diario": 1.906,
           "duracion_estimada_dias": 5.8,
-          "fecha_agotamiento": "2026-12-22T18:13:23.062500",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-22T19:03:53.812500",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00554",
           "porcentaje_actual": 26.0,
-          "consumo_diario": 6.806,
+          "consumo_diario": 6.789,
           "duracion_estimada_dias": 3.8,
-          "fecha_agotamiento": "2026-12-20T19:43:06.824561",
-          "lecturas_utilizadas": 90,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2026-12-20T20:26:42.052632",
+          "lecturas_utilizadas": 91,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -2116,17 +2116,17 @@
       "serie": "3399951754",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:01:12",
+      "fecha_lectura": "2026-12-17T00:31:14",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 5.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 41.9,
-          "fecha_agotamiento": "2027-01-27T21:00:47",
-          "lecturas_utilizadas": 84,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 42.0,
+          "fecha_agotamiento": "2027-01-28T00:00:59",
+          "lecturas_utilizadas": 85,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2134,14 +2134,14 @@
           "pn": "113R00779",
           "porcentaje_actual": 80.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 670.0,
-          "fecha_agotamiento": "2028-10-16T23:54:32",
-          "lecturas_utilizadas": 84,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 671.7,
+          "fecha_agotamiento": "2028-10-18T16:27:14",
+          "lecturas_utilizadas": 85,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 41.9
+      "autonomia_minima_dias": 42.0
     },
     "3390576217": {
       "serie": "3390576217",
@@ -2167,7 +2167,7 @@
       "serie": "3353184511",
       "proyecto": "IM-UAH",
       "modelo": "Xerox WorkCentre 3655S v1",
-      "fecha_lectura": "2026-12-16T23:59:22",
+      "fecha_lectura": "2026-12-17T00:29:19",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -2176,8 +2176,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -2187,37 +2187,37 @@
       "serie": "3223580865",
       "proyecto": "IM-UAH",
       "modelo": "Xerox Phaser 3320",
-      "fecha_lectura": "2026-12-16T23:59:26",
+      "fecha_lectura": "2026-12-17T00:29:24",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R02306",
           "porcentaje_actual": 59.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 494.1,
-          "fecha_agotamiento": "2028-04-24T02:53:32",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 495.3,
+          "fecha_agotamiento": "2028-04-25T08:51:32",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 494.1
+      "autonomia_minima_dias": 495.3
     },
     "3384970914": {
       "serie": "3384970914",
       "proyecto": "IM-UAH",
       "modelo": "Xerox Phaser 3330",
-      "fecha_lectura": "2026-12-16T23:59:24",
+      "fecha_lectura": "2026-12-17T00:29:22",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03625",
           "porcentaje_actual": 55.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 230.3,
-          "fecha_agotamiento": "2027-08-04T07:26:11.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 230.9,
+          "fecha_agotamiento": "2027-08-04T21:40:14.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2225,74 +2225,74 @@
           "pn": null,
           "porcentaje_actual": 98.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 820.7,
-          "fecha_agotamiento": "2029-03-16T17:47:58",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 822.8,
+          "fecha_agotamiento": "2029-03-18T19:14:40",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 230.3
+      "autonomia_minima_dias": 230.9
     },
     "3391871700": {
       "serie": "3391871700",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink C7025",
-      "fecha_lectura": "2026-12-17T00:00:18",
+      "fecha_lectura": "2026-12-17T00:30:16",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03733",
           "porcentaje_actual": 1.0,
-          "consumo_diario": 0.358,
+          "consumo_diario": 0.357,
           "duracion_estimada_dias": 2.8,
-          "fecha_agotamiento": "2026-12-19T19:00:16",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-19T19:40:13.333333",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03734",
           "porcentaje_actual": 66.0,
-          "consumo_diario": 3.582,
-          "duracion_estimada_dias": 18.4,
-          "fecha_agotamiento": "2027-01-04T10:12:04.800000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 3.573,
+          "duracion_estimada_dias": 18.5,
+          "fecha_agotamiento": "2027-01-04T11:47:58.400000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03735",
           "porcentaje_actual": 11.0,
-          "consumo_diario": 6.09,
+          "consumo_diario": 6.075,
           "duracion_estimada_dias": 1.8,
-          "fecha_agotamiento": "2026-12-18T19:21:27.294118",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-18T19:57:53.098039",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R03736",
           "porcentaje_actual": 5.0,
-          "consumo_diario": 3.702,
+          "consumo_diario": 3.692,
           "duracion_estimada_dias": 1.4,
-          "fecha_agotamiento": "2026-12-18T08:25:26.709677",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-18T09:00:14.709677",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00780",
           "porcentaje_actual": 63.0,
-          "consumo_diario": 14.68,
+          "consumo_diario": 14.559,
           "duracion_estimada_dias": 4.3,
-          "fecha_agotamiento": "2026-12-21T07:00:18.972973",
-          "lecturas_utilizadas": 17,
-          "dias_analizados": 2.52,
+          "fecha_agotamiento": "2026-12-21T08:21:18.432432",
+          "lecturas_utilizadas": 18,
+          "dias_analizados": 2.54,
           "estado": "Estimación disponible"
         },
         {
@@ -2302,30 +2302,30 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 5,
-          "dias_analizados": 1.4,
+          "lecturas_utilizadas": 6,
+          "dias_analizados": 1.42,
           "estado": "Período insuficiente"
         },
         {
           "nombre": "Drum Magenta",
           "pn": "113R00780",
           "porcentaje_actual": 59.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 123.5,
-          "fecha_agotamiento": "2027-04-19T12:43:49.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 123.8,
+          "fecha_agotamiento": "2027-04-19T20:35:48",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Cyan",
           "pn": "113R00780",
           "porcentaje_actual": 78.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 163.3,
-          "fecha_agotamiento": "2027-05-29T07:28:21",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 163.7,
+          "fecha_agotamiento": "2027-05-29T17:42:40",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -2335,17 +2335,17 @@
       "serie": "3940616670",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:28",
+      "fecha_lectura": "2026-12-17T00:29:26",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 33.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 276.4,
-          "fecha_agotamiento": "2027-09-19T08:55:37",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 277.1,
+          "fecha_agotamiento": "2027-09-20T01:54:29",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2355,18 +2355,18 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 276.4
+      "autonomia_minima_dias": 277.1
     },
     "3399945932": {
       "serie": "3399945932",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-16T23:59:31",
+      "fecha_lectura": "2026-12-17T00:29:31",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -2375,8 +2375,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 87,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 88,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -2386,8 +2386,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -2397,48 +2397,48 @@
       "serie": "3940617056",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:33",
+      "fecha_lectura": "2026-12-17T00:29:32",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 98.0,
-          "consumo_diario": 0.311,
-          "duracion_estimada_dias": 315.4,
-          "fecha_agotamiento": "2027-10-28T10:22:12",
-          "lecturas_utilizadas": 53,
-          "dias_analizados": 6.44,
+          "consumo_diario": 0.31,
+          "duracion_estimada_dias": 316.5,
+          "fecha_agotamiento": "2027-10-29T11:21:22",
+          "lecturas_utilizadas": 54,
+          "dias_analizados": 6.46,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 20.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 83.7,
-          "fecha_agotamiento": "2027-03-10T17:58:13",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 84.0,
+          "fecha_agotamiento": "2027-03-10T23:28:02",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 83.7
+      "autonomia_minima_dias": 84.0
     },
     "3940616424": {
       "serie": "3940616424",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:35",
+      "fecha_lectura": "2026-12-17T00:29:34",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 37.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 309.9,
-          "fecha_agotamiento": "2027-10-22T20:54:02",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 310.6,
+          "fecha_agotamiento": "2027-10-23T15:53:24",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2448,28 +2448,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 309.9
+      "autonomia_minima_dias": 310.6
     },
     "3399945967": {
       "serie": "3399945967",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-16T23:59:34",
+      "fecha_lectura": "2026-12-17T00:29:33",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 23.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 192.6,
-          "fecha_agotamiento": "2027-06-27T14:56:07",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 193.1,
+          "fecha_agotamiento": "2027-06-28T02:55:43",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2479,28 +2479,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 192.6
+      "autonomia_minima_dias": 193.1
     },
     "3394992134": {
       "serie": "3394992134",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:37",
+      "fecha_lectura": "2026-12-17T00:29:36",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 72.0,
-          "consumo_diario": 0.119,
-          "duracion_estimada_dias": 607.5,
-          "fecha_agotamiento": "2028-08-15T11:57:13",
-          "lecturas_utilizadas": 76,
-          "dias_analizados": 8.44,
+          "consumo_diario": 0.118,
+          "duracion_estimada_dias": 609.0,
+          "fecha_agotamiento": "2028-08-17T00:26:00",
+          "lecturas_utilizadas": 77,
+          "dias_analizados": 8.46,
           "estado": "Estimación disponible"
         },
         {
@@ -2510,28 +2510,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 75,
-          "dias_analizados": 8.44,
+          "lecturas_utilizadas": 76,
+          "dias_analizados": 8.46,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 607.5
+      "autonomia_minima_dias": 609.0
     },
     "3940616556": {
       "serie": "3940616556",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:39",
+      "fecha_lectura": "2026-12-17T00:29:37",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 54.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 452.2,
-          "fecha_agotamiento": "2028-03-13T05:53:21",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 453.4,
+          "fecha_agotamiento": "2028-03-14T09:21:31",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2541,61 +2541,61 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 452.2
+      "autonomia_minima_dias": 453.4
     },
     "3770720973": {
       "serie": "3770720973",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink C9000",
-      "fecha_lectura": "2026-12-16T23:59:41",
+      "fecha_lectura": "2026-12-17T00:29:38",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R04085",
           "porcentaje_actual": 34.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 94.9,
-          "fecha_agotamiento": "2027-03-21T21:58:33",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 95.2,
+          "fecha_agotamiento": "2027-03-22T04:07:56",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R04084",
           "porcentaje_actual": 69.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 288.9,
-          "fecha_agotamiento": "2027-10-01T22:26:14",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 289.7,
+          "fecha_agotamiento": "2027-10-02T16:09:27.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R04083",
           "porcentaje_actual": 64.0,
-          "consumo_diario": 0.478,
-          "duracion_estimada_dias": 134.0,
-          "fecha_agotamiento": "2027-04-29T23:58:05",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.476,
+          "duracion_estimada_dias": 134.3,
+          "fecha_agotamiento": "2027-04-30T08:27:14",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Cyan",
           "pn": "106R04082",
           "porcentaje_actual": 35.0,
-          "consumo_diario": 2.03,
-          "duracion_estimada_dias": 17.2,
-          "fecha_agotamiento": "2027-01-03T05:48:53.352941",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 2.025,
+          "duracion_estimada_dias": 17.3,
+          "fecha_agotamiento": "2027-01-03T07:20:30.058824",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2603,10 +2603,10 @@
           "pn": "101R00602",
           "porcentaje_actual": 61.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 510.9,
-          "fecha_agotamiento": "2028-05-10T20:53:35",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 512.1,
+          "fecha_agotamiento": "2028-05-12T03:50:29",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2614,10 +2614,10 @@
           "pn": "101R00602",
           "porcentaje_actual": 42.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 351.7,
-          "fecha_agotamiento": "2027-12-03T17:55:29",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 352.6,
+          "fecha_agotamiento": "2027-12-04T15:23:20",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2625,10 +2625,10 @@
           "pn": "101R00602",
           "porcentaje_actual": 65.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 544.4,
-          "fecha_agotamiento": "2028-06-13T08:53:11",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 545.7,
+          "fecha_agotamiento": "2028-06-14T17:49:53",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2636,30 +2636,30 @@
           "pn": "101R00602",
           "porcentaje_actual": 75.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 628.1,
-          "fecha_agotamiento": "2028-09-05T02:52:11",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 629.7,
+          "fecha_agotamiento": "2028-09-06T16:48:23",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 17.2
+      "autonomia_minima_dias": 17.3
     },
     "3940617064": {
       "serie": "3940617064",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:48",
+      "fecha_lectura": "2026-12-17T00:29:45",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 17.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 142.4,
-          "fecha_agotamiento": "2027-05-08T08:58:57",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 142.7,
+          "fecha_agotamiento": "2027-05-08T17:58:03",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2667,30 +2667,30 @@
           "pn": "101R00582",
           "porcentaje_actual": 71.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 594.6,
-          "fecha_agotamiento": "2028-08-02T14:56:15",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 596.1,
+          "fecha_agotamiento": "2028-08-04T02:52:39",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 142.4
+      "autonomia_minima_dias": 142.7
     },
     "3399952378": {
       "serie": "3399952378",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-16T23:59:51",
+      "fecha_lectura": "2026-12-17T00:29:46",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 42.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 351.7,
-          "fecha_agotamiento": "2027-12-03T17:57:45",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 352.6,
+          "fecha_agotamiento": "2027-12-04T15:24:10",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2700,18 +2700,18 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 351.7
+      "autonomia_minima_dias": 352.6
     },
     "3394991545": {
       "serie": "3394991545",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:55",
+      "fecha_lectura": "2026-12-17T00:29:50",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -2720,8 +2720,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -2731,8 +2731,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -2742,28 +2742,28 @@
       "serie": "3358981312",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-16T23:59:52",
+      "fecha_lectura": "2026-12-17T00:29:47",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 36.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 150.7,
-          "fecha_agotamiento": "2027-05-16T17:58:40",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 151.1,
+          "fecha_agotamiento": "2027-05-17T03:27:05",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Toner Yellow",
           "pn": "106R03537",
           "porcentaje_actual": 75.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 314.1,
-          "fecha_agotamiento": "2027-10-27T01:27:22",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 314.8,
+          "fecha_agotamiento": "2027-10-27T20:39:09.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2773,8 +2773,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -2782,10 +2782,10 @@
           "pn": "106R03538",
           "porcentaje_actual": 78.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 653.2,
-          "fecha_agotamiento": "2028-09-30T05:54:40",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 654.9,
+          "fecha_agotamiento": "2028-10-01T21:18:05",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2795,28 +2795,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 150.7
+      "autonomia_minima_dias": 151.1
     },
     "3940618222": {
       "serie": "3940618222",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:56",
+      "fecha_lectura": "2026-12-17T00:29:53",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 39.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 326.6,
-          "fecha_agotamiento": "2027-11-08T14:56:02",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 327.4,
+          "fecha_agotamiento": "2027-11-09T10:54:02",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2826,12 +2826,12 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 326.6
+      "autonomia_minima_dias": 327.4
     },
     "3714669752": {
       "serie": "3714669752",
@@ -2868,48 +2868,48 @@
       "serie": "3394991685",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:58",
+      "fecha_lectura": "2026-12-17T00:29:54",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 53.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 88.8,
-          "fecha_agotamiento": "2027-03-15T18:34:54.400000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 89.0,
+          "fecha_agotamiento": "2027-03-16T00:22:08",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 33.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 138.2,
-          "fecha_agotamiento": "2027-05-04T04:28:19",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 138.5,
+          "fecha_agotamiento": "2027-05-04T13:12:09",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 88.8
+      "autonomia_minima_dias": 89.0
     },
     "3940616505": {
       "serie": "3940616505",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:59",
+      "fecha_lectura": "2026-12-17T00:29:56",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 9.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 75.4,
-          "fecha_agotamiento": "2027-03-02T08:58:56",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 75.6,
+          "fecha_agotamiento": "2027-03-02T13:58:26",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2919,28 +2919,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 75.4
+      "autonomia_minima_dias": 75.6
     },
     "3940616491": {
       "serie": "3940616491",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:01",
+      "fecha_lectura": "2026-12-17T00:29:57",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 96.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 804.0,
-          "fecha_agotamiento": "2029-02-27T23:48:49",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 806.0,
+          "fecha_agotamiento": "2029-03-02T00:12:21",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -2948,61 +2948,61 @@
           "pn": "101R00582",
           "porcentaje_actual": 38.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 318.2,
-          "fecha_agotamiento": "2027-10-31T05:55:35",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 319.0,
+          "fecha_agotamiento": "2027-11-01T01:22:59",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 318.2
+      "autonomia_minima_dias": 319.0
     },
     "3940616548": {
       "serie": "3940616548",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:04",
+      "fecha_lectura": "2026-12-17T00:30:01",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 71.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 198.2,
-          "fecha_agotamiento": "2027-07-03T04:56:31",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 198.7,
+          "fecha_agotamiento": "2027-07-03T17:15:17",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 33.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 138.2,
-          "fecha_agotamiento": "2027-05-04T04:27:35.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 138.5,
+          "fecha_agotamiento": "2027-05-04T13:11:43",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 138.2
+      "autonomia_minima_dias": 138.5
     },
     "3399944995": {
       "serie": "3399944995",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:03",
+      "fecha_lectura": "2026-12-17T00:29:59",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 71.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 594.6,
-          "fecha_agotamiento": "2028-08-02T14:51:46",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 596.1,
+          "fecha_agotamiento": "2028-08-04T02:46:58",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3012,48 +3012,48 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 594.6
+      "autonomia_minima_dias": 596.1
     },
     "3940618842": {
       "serie": "3940618842",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:07",
+      "fecha_lectura": "2026-12-17T00:30:07",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 30.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 83.7,
-          "fecha_agotamiento": "2027-03-10T17:58:37",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 84.0,
+          "fecha_agotamiento": "2027-03-10T23:28:37",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 83.7
+      "autonomia_minima_dias": 84.0
     },
     "3399945436": {
       "serie": "3399945436",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:05",
+      "fecha_lectura": "2026-12-17T00:30:03",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 85.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 355.9,
-          "fecha_agotamiento": "2027-12-07T22:23:00",
-          "lecturas_utilizadas": 70,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 356.8,
+          "fecha_agotamiento": "2027-12-08T20:06:33",
+          "lecturas_utilizadas": 71,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3063,28 +3063,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 70,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 71,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 355.9
+      "autonomia_minima_dias": 356.8
     },
     "3940616998": {
       "serie": "3940616998",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:08",
+      "fecha_lectura": "2026-12-17T00:30:09",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 10.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 83.7,
-          "fecha_agotamiento": "2027-03-10T17:58:28",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 84.0,
+          "fecha_agotamiento": "2027-03-10T23:28:39",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3092,30 +3092,30 @@
           "pn": "101R00582",
           "porcentaje_actual": 3.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 25.1,
-          "fecha_agotamiento": "2027-01-11T02:59:38",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 25.2,
+          "fecha_agotamiento": "2027-01-11T04:59:42",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 25.1
+      "autonomia_minima_dias": 25.2
     },
     "3940618834": {
       "serie": "3940618834",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:10",
+      "fecha_lectura": "2026-12-17T00:30:10",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 33.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 276.4,
-          "fecha_agotamiento": "2027-09-19T08:55:13",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 277.1,
+          "fecha_agotamiento": "2027-09-20T01:55:13",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3123,76 +3123,76 @@
           "pn": "101R00582",
           "porcentaje_actual": 66.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 552.7,
-          "fecha_agotamiento": "2028-06-21T17:50:16",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 554.1,
+          "fecha_agotamiento": "2028-06-23T03:20:16",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 276.4
+      "autonomia_minima_dias": 277.1
     },
     "3394992100": {
       "serie": "3394992100",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:12",
+      "fecha_lectura": "2026-12-17T00:30:11",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 49.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 410.4,
-          "fecha_agotamiento": "2028-01-31T08:53:40",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 411.4,
+          "fecha_agotamiento": "2028-02-01T09:52:50",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 70.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 293.1,
-          "fecha_agotamiento": "2027-10-06T02:55:32",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 293.9,
+          "fecha_agotamiento": "2027-10-06T20:54:56",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 293.1
+      "autonomia_minima_dias": 293.9
     },
     "3399945975": {
       "serie": "3399945975",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:14",
+      "fecha_lectura": "2026-12-17T00:30:13",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 16.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 26.8,
-          "fecha_agotamiento": "2027-01-12T19:11:48.400000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 26.9,
+          "fecha_agotamiento": "2027-01-12T21:17:44.200000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 82.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 343.4,
-          "fecha_agotamiento": "2027-11-25T08:54:46",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 344.2,
+          "fecha_agotamiento": "2027-11-26T05:54:04",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 26.8
+      "autonomia_minima_dias": 26.9
     },
     "3669690826": {
       "serie": "3669690826",
@@ -3218,17 +3218,17 @@
       "serie": "3399946181",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:16",
+      "fecha_lectura": "2026-12-17T00:30:15",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 93.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 389.4,
-          "fecha_agotamiento": "2028-01-10T10:24:50.500000",
-          "lecturas_utilizadas": 76,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 390.4,
+          "fecha_agotamiento": "2028-01-11T10:09:03",
+          "lecturas_utilizadas": 77,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3236,41 +3236,41 @@
           "pn": "113R00779",
           "porcentaje_actual": 85.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 711.9,
-          "fecha_agotamiento": "2028-11-27T20:50:21",
-          "lecturas_utilizadas": 76,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 713.6,
+          "fecha_agotamiento": "2028-11-29T15:48:55",
+          "lecturas_utilizadas": 77,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 389.4
+      "autonomia_minima_dias": 390.4
     },
     "3399951738": {
       "serie": "3399951738",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:25",
+      "fecha_lectura": "2026-12-17T00:30:23",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 65.0,
-          "consumo_diario": 1.672,
-          "duracion_estimada_dias": 38.9,
-          "fecha_agotamiento": "2027-01-24T21:12:57.857143",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 1.668,
+          "duracion_estimada_dias": 39.0,
+          "fecha_agotamiento": "2027-01-25T00:02:03.714286",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 2.0,
-          "consumo_diario": 1.433,
+          "consumo_diario": 1.429,
           "duracion_estimada_dias": 1.4,
-          "fecha_agotamiento": "2026-12-18T09:30:24.333333",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-18T10:05:22",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -3280,17 +3280,17 @@
       "serie": "3399952017",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:27",
+      "fecha_lectura": "2026-12-17T00:30:26",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 10.0,
           "consumo_diario": 0.094,
-          "duracion_estimada_dias": 106.5,
-          "fecha_agotamiento": "2027-04-02T11:01:17",
-          "lecturas_utilizadas": 50,
-          "dias_analizados": 10.65,
+          "duracion_estimada_dias": 106.7,
+          "fecha_agotamiento": "2027-04-02T16:31:06",
+          "lecturas_utilizadas": 51,
+          "dias_analizados": 10.67,
           "estado": "Estimación disponible"
         },
         {
@@ -3300,28 +3300,28 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 50,
-          "dias_analizados": 10.65,
+          "lecturas_utilizadas": 51,
+          "dias_analizados": 10.67,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 106.5
+      "autonomia_minima_dias": 106.7
     },
     "3399946262": {
       "serie": "3399946262",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:29",
+      "fecha_lectura": "2026-12-17T00:30:27",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 73.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 305.7,
-          "fecha_agotamiento": "2027-10-18T16:29:16",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 306.4,
+          "fecha_agotamiento": "2027-10-19T11:13:01",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3331,39 +3331,39 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 305.7
+      "autonomia_minima_dias": 306.4
     },
     "3940616270": {
       "serie": "3940616270",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:30",
+      "fecha_lectura": "2026-12-17T00:30:29",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 63.0,
-          "consumo_diario": 2.03,
-          "duracion_estimada_dias": 31.0,
-          "fecha_agotamiento": "2027-01-17T00:53:19.058824",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 2.025,
+          "duracion_estimada_dias": 31.1,
+          "fecha_agotamiento": "2027-01-17T03:14:24.941176",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 15.0,
-          "consumo_diario": 1.075,
+          "consumo_diario": 1.072,
           "duracion_estimada_dias": 14.0,
-          "fecha_agotamiento": "2026-12-30T23:00:26.666667",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-31T00:20:24",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -3373,7 +3373,7 @@
       "serie": "3353215298",
       "proyecto": "IM-UAH",
       "modelo": "Xerox WorkCentre 3655X v1",
-      "fecha_lectura": "2026-12-17T00:00:31",
+      "fecha_lectura": "2026-12-17T00:30:32",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3382,8 +3382,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3393,28 +3393,28 @@
       "serie": "3940617021",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:34",
+      "fecha_lectura": "2026-12-17T00:30:34",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 87.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 242.9,
-          "fecha_agotamiento": "2027-08-16T20:59:07",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 243.5,
+          "fecha_agotamiento": "2027-08-17T11:59:07",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 3.0,
-          "consumo_diario": 0.239,
+          "consumo_diario": 0.238,
           "duracion_estimada_dias": 12.6,
-          "fecha_agotamiento": "2026-12-29T13:30:29.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-29T14:45:29.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -3424,7 +3424,7 @@
       "serie": "3399952459",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:33",
+      "fecha_lectura": "2026-12-17T00:30:33",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3433,8 +3433,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3444,8 +3444,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3455,48 +3455,48 @@
       "serie": "3399951533",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:35",
+      "fecha_lectura": "2026-12-17T00:30:36",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 41.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 68.7,
-          "fecha_agotamiento": "2027-02-23T16:12:02.200000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 68.8,
+          "fecha_agotamiento": "2027-02-23T20:48:11.400000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 84.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 351.7,
-          "fecha_agotamiento": "2027-12-03T17:57:47",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 352.6,
+          "fecha_agotamiento": "2027-12-04T15:28:30",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 68.7
+      "autonomia_minima_dias": 68.8
     },
     "3940618249": {
       "serie": "3940618249",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:39",
+      "fecha_lectura": "2026-12-17T00:30:40",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 67.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 561.1,
-          "fecha_agotamiento": "2028-06-30T02:57:18",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 562.5,
+          "fecha_agotamiento": "2028-07-01T12:58:26",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3504,30 +3504,30 @@
           "pn": "101R00582",
           "porcentaje_actual": 23.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 192.6,
-          "fecha_agotamiento": "2027-06-27T14:59:30",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 193.1,
+          "fecha_agotamiento": "2027-06-28T02:59:54",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 192.6
+      "autonomia_minima_dias": 193.1
     },
     "3940619229": {
       "serie": "3940619229",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:37",
+      "fecha_lectura": "2026-12-17T00:30:38",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 28.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 234.5,
-          "fecha_agotamiento": "2027-08-08T11:59:13",
-          "lecturas_utilizadas": 77,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 235.1,
+          "fecha_agotamiento": "2027-08-09T02:29:42",
+          "lecturas_utilizadas": 78,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3537,49 +3537,49 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 77,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 78,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 234.5
+      "autonomia_minima_dias": 235.1
     },
     "3399943565": {
       "serie": "3399943565",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:41",
+      "fecha_lectura": "2026-12-17T00:30:42",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 97.0,
-          "consumo_diario": 0.408,
-          "duracion_estimada_dias": 237.8,
-          "fecha_agotamiento": "2027-08-11T18:38:17.333333",
-          "lecturas_utilizadas": 58,
-          "dias_analizados": 7.35,
+          "consumo_diario": 0.407,
+          "duracion_estimada_dias": 238.5,
+          "fecha_agotamiento": "2027-08-12T11:18:50.666667",
+          "lecturas_utilizadas": 59,
+          "dias_analizados": 7.37,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 17.0,
-          "consumo_diario": 0.224,
-          "duracion_estimada_dias": 76.0,
-          "fecha_agotamiento": "2027-03-02T23:16:40.500000",
-          "lecturas_utilizadas": 59,
-          "dias_analizados": 8.94,
+          "consumo_diario": 0.223,
+          "duracion_estimada_dias": 76.1,
+          "fecha_agotamiento": "2027-03-03T04:01:50",
+          "lecturas_utilizadas": 60,
+          "dias_analizados": 8.96,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 76.0
+      "autonomia_minima_dias": 76.1
     },
     "3399952335": {
       "serie": "3399952335",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:45",
+      "fecha_lectura": "2026-12-17T00:30:45",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3587,9 +3587,9 @@
           "porcentaje_actual": 2.0,
           "consumo_diario": 0.119,
           "duracion_estimada_dias": 16.8,
-          "fecha_agotamiento": "2027-01-02T18:00:45",
-          "lecturas_utilizadas": 85,
-          "dias_analizados": 8.38,
+          "fecha_agotamiento": "2027-01-02T19:30:45",
+          "lecturas_utilizadas": 86,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3597,10 +3597,10 @@
           "pn": "113R00779",
           "porcentaje_actual": 3.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 25.1,
-          "fecha_agotamiento": "2027-01-11T03:00:45",
-          "lecturas_utilizadas": 85,
-          "dias_analizados": 8.38,
+          "duracion_estimada_dias": 25.2,
+          "fecha_agotamiento": "2027-01-11T05:00:45",
+          "lecturas_utilizadas": 86,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -3610,7 +3610,7 @@
       "serie": "3940616696",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:46",
+      "fecha_lectura": "2026-12-17T00:30:47",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3619,8 +3619,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3630,8 +3630,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3641,7 +3641,7 @@
       "serie": "3940616432",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:42",
+      "fecha_lectura": "2026-12-17T00:30:43",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3650,8 +3650,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3661,8 +3661,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3672,38 +3672,38 @@
       "serie": "3399945398",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:48",
+      "fecha_lectura": "2026-12-17T00:30:49",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 39.0,
-          "consumo_diario": 1.313,
-          "duracion_estimada_dias": 29.7,
-          "fecha_agotamiento": "2027-01-15T16:38:55.363636",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 1.31,
+          "duracion_estimada_dias": 29.8,
+          "fecha_agotamiento": "2027-01-15T18:55:21.727273",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 42.0,
-          "consumo_diario": 0.597,
-          "duracion_estimada_dias": 70.3,
-          "fecha_agotamiento": "2027-02-25T08:24:39.600000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.596,
+          "duracion_estimada_dias": 70.5,
+          "fecha_agotamiento": "2027-02-25T13:06:49",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 29.7
+      "autonomia_minima_dias": 29.8
     },
     "3940616190": {
       "serie": "3940616190",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:50",
+      "fecha_lectura": "2026-12-17T00:30:50",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3712,8 +3712,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 83,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 84,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3723,8 +3723,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 83,
-          "dias_analizados": 8.38,
+          "lecturas_utilizadas": 84,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3734,7 +3734,7 @@
       "serie": "3399946009",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:51",
+      "fecha_lectura": "2026-12-17T00:30:52",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3743,8 +3743,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3754,8 +3754,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3765,17 +3765,17 @@
       "serie": "3940616416",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:55",
+      "fecha_lectura": "2026-12-17T00:30:56",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 85.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 711.9,
-          "fecha_agotamiento": "2028-11-27T20:56:40",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 713.6,
+          "fecha_agotamiento": "2028-11-29T15:58:06",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3785,12 +3785,12 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 711.9
+      "autonomia_minima_dias": 713.6
     },
     "3384970868": {
       "serie": "3384970868",
@@ -3827,7 +3827,7 @@
       "serie": "3356010522",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:00:52",
+      "fecha_lectura": "2026-12-17T00:30:53",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -3836,8 +3836,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3847,8 +3847,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3858,8 +3858,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3869,8 +3869,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         },
         {
@@ -3880,8 +3880,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -3891,17 +3891,17 @@
       "serie": "3399950731",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:00:56",
+      "fecha_lectura": "2026-12-17T00:30:57",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 69.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 288.9,
-          "fecha_agotamiento": "2027-10-01T22:28:03.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 289.7,
+          "fecha_agotamiento": "2027-10-02T16:13:39",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
@@ -3909,41 +3909,41 @@
           "pn": "113R00779",
           "porcentaje_actual": 58.0,
           "consumo_diario": 0.119,
-          "duracion_estimada_dias": 485.7,
-          "fecha_agotamiento": "2028-04-15T17:56:06",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "duracion_estimada_dias": 487.0,
+          "fecha_agotamiento": "2028-04-16T23:27:05",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 288.9
+      "autonomia_minima_dias": 289.7
     },
     "3940619199": {
       "serie": "3940619199",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:01:00",
+      "fecha_lectura": "2026-12-17T00:31:02",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 45.0,
-          "consumo_diario": 1.433,
-          "duracion_estimada_dias": 31.4,
-          "fecha_agotamiento": "2027-01-17T09:45:41.250000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 1.429,
+          "duracion_estimada_dias": 31.5,
+          "fecha_agotamiento": "2027-01-17T12:08:20.750000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 3.0,
-          "consumo_diario": 0.597,
+          "consumo_diario": 0.596,
           "duracion_estimada_dias": 5.0,
-          "fecha_agotamiento": "2026-12-22T00:36:57",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-22T01:25:00.200000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -3953,59 +3953,59 @@
       "serie": "3940616513",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:58",
+      "fecha_lectura": "2026-12-17T00:31:00",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 35.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 48.9,
-          "fecha_agotamiento": "2027-02-03T20:30:28.833333",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 49.0,
+          "fecha_agotamiento": "2027-02-03T23:55:42.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 79.0,
-          "consumo_diario": 0.239,
-          "duracion_estimada_dias": 330.8,
-          "fecha_agotamiento": "2027-11-12T19:27:40.500000",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.238,
+          "duracion_estimada_dias": 331.6,
+          "fecha_agotamiento": "2027-11-13T15:44:01.500000",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 48.9
+      "autonomia_minima_dias": 49.0
     },
     "3942939786": {
       "serie": "3942939786",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:01:03",
+      "fecha_lectura": "2026-12-17T00:31:06",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 24.0,
-          "consumo_diario": 6.328,
+          "consumo_diario": 6.313,
           "duracion_estimada_dias": 3.8,
-          "fecha_agotamiento": "2026-12-20T19:02:08.660377",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-20T19:45:48.113208",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 40.0,
-          "consumo_diario": 3.224,
+          "consumo_diario": 3.216,
           "duracion_estimada_dias": 12.4,
-          "fecha_agotamiento": "2026-12-29T09:47:35.592593",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-29T11:02:09.703704",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -4015,32 +4015,32 @@
       "serie": "3942937600",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B7030",
-      "fecha_lectura": "2026-12-17T00:01:01",
+      "fecha_lectura": "2026-12-17T00:31:04",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03392",
           "porcentaje_actual": 58.0,
-          "consumo_diario": 0.716,
-          "duracion_estimada_dias": 81.0,
-          "fecha_agotamiento": "2027-03-07T23:00:12.666667",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.715,
+          "duracion_estimada_dias": 81.2,
+          "fecha_agotamiento": "2027-03-08T04:20:44.666667",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "113R00779",
           "porcentaje_actual": 7.0,
-          "consumo_diario": 0.358,
-          "duracion_estimada_dias": 19.5,
-          "fecha_agotamiento": "2027-01-05T13:00:49.333333",
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "consumo_diario": 0.357,
+          "duracion_estimada_dias": 19.6,
+          "fecha_agotamiento": "2027-01-05T14:40:59.333333",
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
-      "autonomia_minima_dias": 19.5
+      "autonomia_minima_dias": 19.6
     },
     "3351674686": {
       "serie": "3351674686",
@@ -4066,7 +4066,7 @@
       "serie": "3353169172",
       "proyecto": "IM-UAH",
       "modelo": "Xerox WorkCentre 3655X v1",
-      "fecha_lectura": "2026-12-17T00:01:08",
+      "fecha_lectura": "2026-12-17T00:31:10",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -4075,8 +4075,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -4086,7 +4086,7 @@
       "serie": "3384970779",
       "proyecto": "IM-UAH",
       "modelo": "Xerox Phaser 3330",
-      "fecha_lectura": "2026-12-17T00:01:07",
+      "fecha_lectura": "2026-12-17T00:31:08",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -4095,8 +4095,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 34,
-          "dias_analizados": 5.48,
+          "lecturas_utilizadas": 35,
+          "dias_analizados": 5.5,
           "estado": "Consumo insuficiente"
         },
         {
@@ -4106,8 +4106,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 89,
-          "dias_analizados": 8.37,
+          "lecturas_utilizadas": 90,
+          "dias_analizados": 8.4,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -4117,28 +4117,28 @@
       "serie": "3940617030",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:27",
+      "fecha_lectura": "2026-12-17T00:29:25",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 80.0,
-          "consumo_diario": 2.832,
+          "consumo_diario": 2.824,
           "duracion_estimada_dias": 28.3,
-          "fecha_agotamiento": "2027-01-14T05:59:31",
-          "lecturas_utilizadas": 64,
-          "dias_analizados": 7.06,
+          "fecha_agotamiento": "2027-01-14T08:29:21",
+          "lecturas_utilizadas": 65,
+          "dias_analizados": 7.08,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 88.0,
-          "consumo_diario": 1.699,
-          "duracion_estimada_dias": 51.8,
-          "fecha_agotamiento": "2027-02-06T18:59:34.333333",
-          "lecturas_utilizadas": 64,
-          "dias_analizados": 7.06,
+          "consumo_diario": 1.694,
+          "duracion_estimada_dias": 51.9,
+          "fecha_agotamiento": "2027-02-06T23:09:17.666667",
+          "lecturas_utilizadas": 65,
+          "dias_analizados": 7.08,
           "estado": "Estimación disponible"
         }
       ],
@@ -4179,28 +4179,28 @@
       "serie": "3940605341",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-16T23:59:23",
+      "fecha_lectura": "2026-12-17T00:29:20",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 62.0,
-          "consumo_diario": 5.095,
+          "consumo_diario": 5.081,
           "duracion_estimada_dias": 12.2,
-          "fecha_agotamiento": "2026-12-29T04:02:01.473684",
-          "lecturas_utilizadas": 65,
-          "dias_analizados": 7.46,
+          "fecha_agotamiento": "2026-12-29T05:20:50.421053",
+          "lecturas_utilizadas": 66,
+          "dias_analizados": 7.48,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 4.0,
-          "consumo_diario": 2.866,
+          "consumo_diario": 2.859,
           "duracion_estimada_dias": 1.4,
-          "fecha_agotamiento": "2026-12-18T09:29:22",
-          "lecturas_utilizadas": 88,
-          "dias_analizados": 8.37,
+          "fecha_agotamiento": "2026-12-18T10:04:18.500000",
+          "lecturas_utilizadas": 89,
+          "dias_analizados": 8.4,
           "estado": "Estimación disponible"
         }
       ],
@@ -4210,28 +4210,28 @@
       "serie": "3394178631",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B600",
-      "fecha_lectura": "2026-12-16T23:59:30",
+      "fecha_lectura": "2026-12-17T00:29:29",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 41.0,
-          "consumo_diario": 8.354,
+          "consumo_diario": 8.329,
           "duracion_estimada_dias": 4.9,
-          "fecha_agotamiento": "2026-12-21T21:46:47.288136",
-          "lecturas_utilizadas": 64,
-          "dias_analizados": 7.06,
+          "fecha_agotamiento": "2026-12-21T22:37:36.440678",
+          "lecturas_utilizadas": 65,
+          "dias_analizados": 7.08,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 67.0,
-          "consumo_diario": 4.351,
+          "consumo_diario": 4.339,
           "duracion_estimada_dias": 15.4,
-          "fecha_agotamiento": "2027-01-01T09:32:16.656250",
-          "lecturas_utilizadas": 65,
-          "dias_analizados": 7.35,
+          "fecha_agotamiento": "2027-01-01T11:05:02.312500",
+          "lecturas_utilizadas": 66,
+          "dias_analizados": 7.37,
           "estado": "Estimación disponible"
         }
       ],
@@ -4241,17 +4241,17 @@
       "serie": "3997880110",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink C405",
-      "fecha_lectura": "2026-12-17T00:03:06",
+      "fecha_lectura": "2026-12-17T00:33:00",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03536",
           "porcentaje_actual": 59.0,
-          "consumo_diario": 0.134,
-          "duracion_estimada_dias": 441.3,
-          "fecha_agotamiento": "2028-03-02T06:53:45",
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 7.48,
+          "consumo_diario": 0.133,
+          "duracion_estimada_dias": 442.5,
+          "fecha_agotamiento": "2028-03-03T12:47:45",
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 7.5,
           "estado": "Estimación disponible"
         },
         {
@@ -4261,19 +4261,19 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 7.48,
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 7.5,
           "estado": "Consumo insuficiente"
         },
         {
           "nombre": "Toner Magenta",
           "pn": "106R03539",
           "porcentaje_actual": 92.0,
-          "consumo_diario": 0.134,
-          "duracion_estimada_dias": 688.1,
-          "fecha_agotamiento": "2028-11-04T02:35:18",
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 7.48,
+          "consumo_diario": 0.133,
+          "duracion_estimada_dias": 690.0,
+          "fecha_agotamiento": "2028-11-06T00:56:00",
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 7.5,
           "estado": "Estimación disponible"
         },
         {
@@ -4283,8 +4283,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 7.48,
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 7.5,
           "estado": "Consumo insuficiente"
         },
         {
@@ -4294,18 +4294,18 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 68,
-          "dias_analizados": 7.48,
+          "lecturas_utilizadas": 69,
+          "dias_analizados": 7.5,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 441.3
+      "autonomia_minima_dias": 442.5
     },
     "3393647999": {
       "serie": "3393647999",
       "proyecto": "IM-PDR",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:02:26",
+      "fecha_lectura": "2026-12-17T00:32:22",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -4314,8 +4314,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 67,
-          "dias_analizados": 7.46,
+          "lecturas_utilizadas": 68,
+          "dias_analizados": 7.48,
           "estado": "Consumo insuficiente"
         },
         {
@@ -4325,8 +4325,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 67,
-          "dias_analizados": 7.46,
+          "lecturas_utilizadas": 68,
+          "dias_analizados": 7.48,
           "estado": "Consumo insuficiente"
         }
       ],
@@ -4336,28 +4336,28 @@
       "serie": "3940636271",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:01:05",
+      "fecha_lectura": "2026-12-17T00:31:07",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 41.0,
-          "consumo_diario": 8.212,
+          "consumo_diario": 8.188,
           "duracion_estimada_dias": 5.0,
-          "fecha_agotamiento": "2026-12-21T23:50:15.396552",
-          "lecturas_utilizadas": 64,
-          "dias_analizados": 7.06,
+          "fecha_agotamiento": "2026-12-22T00:41:31.224138",
+          "lecturas_utilizadas": 65,
+          "dias_analizados": 7.08,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 66.0,
-          "consumo_diario": 4.673,
-          "duracion_estimada_dias": 14.1,
-          "fecha_agotamiento": "2026-12-31T03:01:11",
-          "lecturas_utilizadas": 64,
-          "dias_analizados": 7.06,
+          "consumo_diario": 4.659,
+          "duracion_estimada_dias": 14.2,
+          "fecha_agotamiento": "2026-12-31T04:31:17",
+          "lecturas_utilizadas": 65,
+          "dias_analizados": 7.08,
           "estado": "Estimación disponible"
         }
       ],
@@ -4367,28 +4367,28 @@
       "serie": "3940636654",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-17T00:00:23",
+      "fecha_lectura": "2026-12-17T00:30:22",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 89.0,
-          "consumo_diario": 1.993,
-          "duracion_estimada_dias": 44.7,
-          "fecha_agotamiento": "2027-01-30T16:01:29.545455",
-          "lecturas_utilizadas": 35,
-          "dias_analizados": 5.52,
+          "consumo_diario": 1.985,
+          "duracion_estimada_dias": 44.8,
+          "fecha_agotamiento": "2027-01-30T20:34:04.090909",
+          "lecturas_utilizadas": 36,
+          "dias_analizados": 5.54,
           "estado": "Estimación disponible"
         },
         {
           "nombre": "Drum Black",
           "pn": "101R00582",
           "porcentaje_actual": 21.0,
-          "consumo_diario": 2.641,
+          "consumo_diario": 2.632,
           "duracion_estimada_dias": 8.0,
-          "fecha_agotamiento": "2026-12-24T22:51:26.176471",
-          "lecturas_utilizadas": 53,
-          "dias_analizados": 6.44,
+          "fecha_agotamiento": "2026-12-24T23:58:27.470588",
+          "lecturas_utilizadas": 54,
+          "dias_analizados": 6.46,
           "estado": "Estimación disponible"
         }
       ],
@@ -4398,7 +4398,7 @@
       "serie": "3384970809",
       "proyecto": "IM-UAH",
       "modelo": "Xerox Phaser 3330",
-      "fecha_lectura": "2026-12-17T00:01:11",
+      "fecha_lectura": "2026-12-17T00:31:13",
       "consumibles": [
         {
           "nombre": "Toner Black",
@@ -4407,8 +4407,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 35,
-          "dias_analizados": 5.52,
+          "lecturas_utilizadas": 36,
+          "dias_analizados": 5.54,
           "estado": "Consumo insuficiente"
         },
         {
@@ -4418,8 +4418,8 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 35,
-          "dias_analizados": 5.52,
+          "lecturas_utilizadas": 36,
+          "dias_analizados": 5.54,
           "estado": "Consumo insuficiente"
         }
       ],
