@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-17T17:00:26.110356",
+  "fecha_generacion": "2026-12-17T18:00:28.104081",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 190,
+  "total_registros": 191,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0076",
+      "proyecto": "IM-PDR",
+      "id": "INS_0076",
+      "serie": "3719931412",
+      "equipo": "PCO-ADMIN-BN",
+      "modelo": "Xerox VersaLink B405",
+      "consumible": "Toner Black",
+      "pn": "106R03585",
+      "antes": 0.0,
+      "despues": 95.0,
+      "incremento": 95.0,
+      "fecha": "2026-12-17T17:33:01"
+    },
     {
       "clave": "FORUS-CD:INS_0002",
       "proyecto": "FORUS-CD",
