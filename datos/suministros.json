@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-18T11:00:31.883595",
+  "fecha_generacion": "2026-12-18T12:00:30.462262",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 191,
+  "total_registros": 192,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0077",
+      "proyecto": "IM-PDR",
+      "id": "INS_0077",
+      "serie": "3593608289",
+      "equipo": "SUECIA_P10_OPERACIONES",
+      "modelo": "Xerox VersaLink C415 Color",
+      "consumible": "Toner Black",
+      "pn": "006R04693",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-18T11:32:48"
+    },
     {
       "clave": "IM-PDR:INS_0076",
       "proyecto": "IM-PDR",
