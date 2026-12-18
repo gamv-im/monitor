@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-18T13:00:48.632875",
+  "fecha_generacion": "2026-12-18T14:00:27.518514",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 192,
+  "total_registros": 193,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0078",
+      "proyecto": "IM-PDR",
+      "id": "INS_0078",
+      "serie": "3997881043",
+      "equipo": "Ala-p2-Asesores",
+      "modelo": "Xerox VersaLink C405",
+      "consumible": "Toner Black",
+      "pn": "106R03536",
+      "antes": 0.0,
+      "despues": 98.0,
+      "incremento": 98.0,
+      "fecha": "2026-12-18T13:32:54"
+    },
     {
       "clave": "IM-PDR:INS_0077",
       "proyecto": "IM-PDR",
