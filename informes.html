@@ -39,6 +39,7 @@ content="width=device-width, initial-scale=1.0">
     border-radius: 8px;
     font-size: 14px;
     width: 100%;
+    box-sizing: border-box;
 }
 
 .acciones {
@@ -60,6 +61,11 @@ content="width=device-width, initial-scale=1.0">
 
 .boton:hover {
     background: #1d4ed8;
+}
+
+.boton:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 .boton-secundario {
@@ -98,10 +104,11 @@ content="width=device-width, initial-scale=1.0">
 
 .tabla-contenedor {
     overflow-x: auto;
+    max-width: 100%;
 }
 
 #tablaInformes {
-    min-width: 1500px;
+    min-width: 2050px;
 }
 
 #tablaInformes td {
@@ -111,6 +118,19 @@ content="width=device-width, initial-scale=1.0">
 #tablaInformes th {
     cursor: pointer;
     white-space: nowrap;
+    user-select: none;
+}
+
+#tablaInformes th:hover {
+    background: #dbeafe;
+}
+
+#tablaInformes th[data-orden="asc"] {
+    color: #2563eb;
+}
+
+#tablaInformes th[data-orden="desc"] {
+    color: #2563eb;
 }
 
 .mensaje {
@@ -154,6 +174,7 @@ content="width=device-width, initial-scale=1.0">
 }
 
 @media(max-width: 1100px) {
+
     .filtros {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -164,6 +185,7 @@ content="width=device-width, initial-scale=1.0">
 }
 
 @media(max-width: 700px) {
+
     .filtros,
     .resumen {
         grid-template-columns: 1fr;
@@ -218,26 +240,26 @@ content="width=device-width, initial-scale=1.0">
 <div class="filtros">
 
 <div class="campo">
-<label>Proyecto</label>
+<label for="proyecto">Proyecto</label>
 <select id="proyecto">
 <option value="">Todos los proyectos</option><option value="FORUS-CD">FORUS CD</option><option value="IM-PDR">IM PDR</option><option value="IM-UAH">IM UAH</option>
 </select>
 </div>
 
 <div class="campo">
-<label>Impresora</label>
+<label for="serie">Impresora</label>
 <select id="serie">
 <option value="">Todas las impresoras</option>
 </select>
 </div>
 
 <div class="campo">
-<label>Fecha inicial</label>
+<label for="fechaInicio">Fecha inicial</label>
 <input type="date" id="fechaInicio">
 </div>
 
 <div class="campo">
-<label>Fecha final</label>
+<label for="fechaFin">Fecha final</label>
 <input type="date" id="fechaFin">
 </div>
 
@@ -245,18 +267,22 @@ content="width=device-width, initial-scale=1.0">
 
 <div class="acciones">
 
-<button class="boton" id="consultar">
+<button class="boton" id="consultar" type="button">
 Consultar
 </button>
 
-<button class="boton boton-secundario"
-        id="exportar" disabled>
+<button
+    class="boton boton-secundario"
+    id="exportar"
+    type="button"
+    disabled
+>
 Exportar CSV
 </button>
 
 </div>
 
-<div id="mensaje" class="mensaje">
+<div id="mensaje" class="mensaje" aria-live="polite">
 Cargando información histórica...
 </div>
 
@@ -314,6 +340,14 @@ Cargando información histórica...
 
 <p class="nota">
 Los cálculos se realizan individualmente por número de serie.
+Los contadores iniciales y finales corresponden a las lecturas
+extremas disponibles dentro del período seleccionado.
+
+Los valores B/N y Color del período representan las diferencias
+entre sus respectivos contadores acumulados.
+
+Los valores no disponibles se muestran como "-".
+
 Las fechas de primera y última lectura muestran el intervalo
 real utilizado. Los resultados parciales no representan
 necesariamente todo el período solicitado.
@@ -325,18 +359,31 @@ necesariamente todo el período solicitado.
 
 <thead>
 <tr>
+
 <th data-columna="proyecto">Proyecto ↕</th>
 <th data-columna="serie">Serie ↕</th>
 <th data-columna="nombre">Equipo ↕</th>
-<th data-columna="inicial">Contador inicial ↕</th>
-<th data-columna="final">Contador final ↕</th>
-<th data-columna="bn">B/N ↕</th>
-<th data-columna="color">Color ↕</th>
+
+<th data-columna="inicial">Total inicial ↕</th>
+<th data-columna="final">Total final ↕</th>
+
+<th data-columna="bnInicial">B/N inicial ↕</th>
+<th data-columna="bnFinal">B/N final ↕</th>
+
+<th data-columna="colorInicial">Color inicial ↕</th>
+<th data-columna="colorFinal">Color final ↕</th>
+
+<th data-columna="bn">B/N período ↕</th>
+<th data-columna="color">Color período ↕</th>
+
 <th data-columna="total">Total período ↕</th>
 <th data-columna="promedio">Promedio diario ↕</th>
+
 <th data-columna="fechaInicial">Primera lectura ↕</th>
 <th data-columna="fechaFinal">Última lectura ↕</th>
+
 <th data-columna="estado">Cobertura ↕</th>
+
 </tr>
 </thead>
 
@@ -359,11 +406,16 @@ Generado por GAMV Monitor Central
 
 <script>
 
+// ==========================================
+// VARIABLES GENERALES
+// ==========================================
+
 let datos = null;
 let resultadosActuales = [];
 
 const proyecto = document.getElementById("proyecto");
 const serie = document.getElementById("serie");
+
 const fechaInicio = document.getElementById("fechaInicio");
 const fechaFin = document.getElementById("fechaFin");
 
@@ -379,9 +431,17 @@ const formatoDecimal = new Intl.NumberFormat("es-CL", {
 });
 
 
+// ==========================================
+// FORMATO NUMERICO
+// ==========================================
+
 function numero(valor, decimal = false) {
 
-    if (valor === null || valor === undefined) {
+    if (
+        valor === null ||
+        valor === undefined ||
+        !Number.isFinite(valor)
+    ) {
         return "-";
     }
 
@@ -391,15 +451,28 @@ function numero(valor, decimal = false) {
 }
 
 
+// ==========================================
+// FECHAS
+// ==========================================
+
 function fechaLocal(fecha) {
 
     const anio = fecha.getFullYear();
-    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-    const dia = String(fecha.getDate()).padStart(2, "0");
+    const mes = String(
+        fecha.getMonth() + 1
+    ).padStart(2, "0");
+
+    const dia = String(
+        fecha.getDate()
+    ).padStart(2, "0");
 
     return anio + "-" + mes + "-" + dia;
 }
 
+
+// ==========================================
+// MENSAJES
+// ==========================================
 
 function mostrarMensaje(texto, tipo = "") {
 
@@ -408,13 +481,19 @@ function mostrarMensaje(texto, tipo = "") {
 }
 
 
+// ==========================================
+// CARGAR IMPRESORAS
+// ==========================================
+
 function cargarSeries() {
 
     serie.replaceChildren();
 
     const todas = document.createElement("option");
+
     todas.value = "";
     todas.textContent = "Todas las impresoras";
+
     serie.appendChild(todas);
 
     if (!datos) return;
@@ -422,6 +501,7 @@ function cargarSeries() {
     const seleccion = proyecto.value;
 
     Object.values(datos.impresoras)
+
         .filter(equipo =>
             !seleccion ||
             equipo.proyecto === seleccion ||
@@ -429,6 +509,7 @@ function cargarSeries() {
                 lectura => lectura.proyecto === seleccion
             )
         )
+
         .sort((a, b) =>
             a.serie.localeCompare(
                 b.serie,
@@ -436,11 +517,13 @@ function cargarSeries() {
                 {numeric: true}
             )
         )
+
         .forEach(equipo => {
 
             const opcion = document.createElement("option");
 
             opcion.value = equipo.serie;
+
             opcion.textContent =
                 equipo.serie + " | " + equipo.nombre;
 
@@ -448,6 +531,10 @@ function cargarSeries() {
         });
 }
 
+
+// ==========================================
+// DIFERENCIA DE CONTADORES
+// ==========================================
 
 function diferencia(inicial, final) {
 
@@ -464,33 +551,72 @@ function diferencia(inicial, final) {
 }
 
 
-function analizarEquipo(equipo, inicio, fin, proyectoSeleccionado) {
+// ==========================================
+// NORMALIZAR CONTADORES
+// ==========================================
+
+function contadorValido(valor) {
+
+    return Number.isFinite(valor) && valor >= 0
+        ? valor
+        : null;
+}
+
+
+// ==========================================
+// ANALIZAR IMPRESORA
+// ==========================================
+
+function analizarEquipo(
+    equipo,
+    inicio,
+    fin,
+    proyectoSeleccionado
+) {
 
     const inicioISO = inicio + "T00:00:00";
     const finISO = fin + "T23:59:59.999";
 
     const lecturas = equipo.lecturas
+
         .filter(lectura =>
             lectura.fecha &&
             lectura.fecha >= inicioISO &&
             lectura.fecha <= finISO &&
-            (!proyectoSeleccionado ||
-             lectura.proyecto === proyectoSeleccionado)
+            (
+                !proyectoSeleccionado ||
+                lectura.proyecto === proyectoSeleccionado
+            )
         )
-        .sort((a, b) => a.fecha.localeCompare(b.fecha));
+
+        .sort((a, b) =>
+            a.fecha.localeCompare(b.fecha)
+        );
 
     const resultado = {
+
         proyecto: proyectoSeleccionado || equipo.proyecto,
         serie: equipo.serie,
         nombre: equipo.nombre,
+
         inicial: null,
         final: null,
+
+        bnInicial: null,
+        bnFinal: null,
+
+        colorInicial: null,
+        colorFinal: null,
+
         bn: null,
         color: null,
+
         total: null,
         promedio: null,
+
         fechaInicial: null,
         fechaFinal: null,
+
         estado: "Sin datos suficientes",
         valido: false
     };
@@ -499,7 +625,10 @@ function analizarEquipo(equipo, inicio, fin, proyectoSeleccionado) {
         return resultado;
     }
 
-    // No atravesar disminuciones de contador.
+    // ======================================
+    // VERIFICAR DISMINUCIONES
+    // ======================================
+
     const campos = [
         "contador_total",
         "contador_bn",
@@ -518,59 +647,118 @@ function analizarEquipo(equipo, inicio, fin, proyectoSeleccionado) {
                 Number.isFinite(actual) &&
                 actual < anterior
             ) {
+
                 resultado.estado = "Revisar contador";
                 return resultado;
             }
         }
     }
 
+    // ======================================
+    // LECTURAS EXTREMAS
+    // ======================================
+
     const primera = lecturas[0];
     const ultima = lecturas[lecturas.length - 1];
 
-    const total = diferencia(
-        primera.contador_total,
+    // Total acumulado
+
+    resultado.inicial = contadorValido(
+        primera.contador_total
+    );
+
+    resultado.final = contadorValido(
         ultima.contador_total
     );
 
-    const bn = diferencia(
-        primera.contador_bn,
+    // B/N acumulado
+
+    resultado.bnInicial = contadorValido(
+        primera.contador_bn
+    );
+
+    resultado.bnFinal = contadorValido(
         ultima.contador_bn
     );
 
-    const color = diferencia(
-        primera.contador_color,
+    // Color acumulado
+
+    resultado.colorInicial = contadorValido(
+        primera.contador_color
+    );
+
+    resultado.colorFinal = contadorValido(
         ultima.contador_color
     );
 
-    const tiempoInicial = new Date(primera.fecha).getTime();
-    const tiempoFinal = new Date(ultima.fecha).getTime();
+    // ======================================
+    // DIFERENCIAS DEL PERIODO
+    // ======================================
+
+    const total = diferencia(
+        resultado.inicial,
+        resultado.final
+    );
+
+    const bn = diferencia(
+        resultado.bnInicial,
+        resultado.bnFinal
+    );
+
+    const color = diferencia(
+        resultado.colorInicial,
+        resultado.colorFinal
+    );
+
+    // ======================================
+    // FECHAS
+    // ======================================
+
+    const tiempoInicial = new Date(
+        primera.fecha
+    ).getTime();
+
+    const tiempoFinal = new Date(
+        ultima.fecha
+    ).getTime();
 
     const dias = (
         tiempoFinal - tiempoInicial
     ) / 86400000;
 
-    resultado.inicial = primera.contador_total;
-    resultado.final = ultima.contador_total;
     resultado.fechaInicial = primera.fecha;
     resultado.fechaFinal = ultima.fecha;
+
+    // ======================================
+    // VALIDACION
+    // ======================================
 
     if (
         total === null ||
         !Number.isFinite(dias) ||
         dias <= 0
     ) {
+
         resultado.estado = "Datos inválidos";
         return resultado;
     }
 
+    // ======================================
+    // RESULTADOS
+    // ======================================
+
     resultado.bn = bn;
     resultado.color = color;
+
     resultado.total = total;
     resultado.promedio = total / dias;
+
     resultado.valido = true;
 
-    // Comprobar cobertura del período solicitado.
-    // Tolerancia de 24 horas en cada extremo.
+    // ======================================
+    // COBERTURA DEL PERIODO
+    // ======================================
+
     const limiteInicio = new Date(
         inicio + "T00:00:00"
     ).getTime();
@@ -596,10 +784,19 @@ function analizarEquipo(equipo, inicio, fin, proyectoSeleccionado) {
 }
 
 
+// ==========================================
+// CALCULAR INFORME
+// ==========================================
+
 function calcular() {
 
     if (!datos) {
-        mostrarMensaje("No hay datos disponibles.", "error");
+
+        mostrarMensaje(
+            "No hay datos disponibles.",
+            "error"
+        );
+
         return;
     }
 
@@ -607,10 +804,12 @@ function calcular() {
     const fin = fechaFin.value;
 
     if (!inicio || !fin || inicio > fin) {
+
         mostrarMensaje(
             "Seleccione un período de fechas válido.",
             "error"
         );
+
         return;
     }
 
@@ -618,15 +817,20 @@ function calcular() {
     const serieSeleccionada = serie.value;
 
     const equipos = Object.values(datos.impresoras)
+
         .filter(equipo =>
-            (!serieSeleccionada ||
-             equipo.serie === serieSeleccionada) &&
-            (!proyectoSeleccionado ||
-             equipo.proyecto === proyectoSeleccionado ||
-             equipo.lecturas.some(
-                lectura =>
-                    lectura.proyecto === proyectoSeleccionado
-             ))
+            (
+                !serieSeleccionada ||
+                equipo.serie === serieSeleccionada
+            ) &&
+            (
+                !proyectoSeleccionado ||
+                equipo.proyecto === proyectoSeleccionado ||
+                equipo.lecturas.some(
+                    lectura =>
+                        lectura.proyecto === proyectoSeleccionado
+                )
+            )
         );
 
     resultadosActuales = equipos.map(equipo =>
@@ -642,7 +846,9 @@ function calcular() {
     dibujarTabla();
 
     panelResultados.hidden = false;
-    botonExportar.disabled = resultadosActuales.length === 0;
+
+    botonExportar.disabled =
+        resultadosActuales.length === 0;
 
     mostrarMensaje(
         "Consulta realizada. Se analizaron " +
@@ -651,6 +857,10 @@ function calcular() {
     );
 }
 
+
+// ==========================================
+// RESUMEN
+// ==========================================
 
 function actualizarResumen(inicio, fin) {
 
@@ -662,9 +872,11 @@ function actualizarResumen(inicio, fin) {
         validos.reduce(
             (acumulado, equipo) =>
                 acumulado +
-                (Number.isFinite(equipo[campo])
-                    ? equipo[campo]
-                    : 0),
+                (
+                    Number.isFinite(equipo[campo])
+                        ? equipo[campo]
+                        : 0
+                ),
             0
         );
 
@@ -679,35 +891,67 @@ function actualizarResumen(inicio, fin) {
             ) / 86400000
         ) + 1;
 
-    document.getElementById("totalMaquinas").textContent =
-        numero(resultadosActuales.length);
+    document.getElementById(
+        "totalMaquinas"
+    ).textContent = numero(
+        resultadosActuales.length
+    );
 
-    document.getElementById("maquinasValidas").textContent =
-        numero(validos.length);
+    document.getElementById(
+        "maquinasValidas"
+    ).textContent = numero(
+        validos.length
+    );
 
-    document.getElementById("maquinasSinDatos").textContent =
-        numero(sinDatos);
+    document.getElementById(
+        "maquinasSinDatos"
+    ).textContent = numero(
+        sinDatos
+    );
 
-    document.getElementById("totalBN").textContent =
-        numero(sumar("bn"));
+    document.getElementById(
+        "totalBN"
+    ).textContent = numero(
+        sumar("bn")
+    );
 
-    document.getElementById("totalColor").textContent =
-        numero(sumar("color"));
+    document.getElementById(
+        "totalColor"
+    ).textContent = numero(
+        sumar("color")
+    );
 
-    document.getElementById("totalImpresiones").textContent =
-        numero(sumar("total"));
+    document.getElementById(
+        "totalImpresiones"
+    ).textContent = numero(
+        sumar("total")
+    );
 
-    document.getElementById("promedioGlobal").textContent =
-        numero(sumar("promedio"), true);
+    document.getElementById(
+        "promedioGlobal"
+    ).textContent = numero(
+        sumar("promedio"),
+        true
+    );
 
-    document.getElementById("diasPeriodo").textContent =
-        numero(diasSolicitados);
+    document.getElementById(
+        "diasPeriodo"
+    ).textContent = numero(
+        diasSolicitados
+    );
 }
 
 
+// ==========================================
+// DIBUJAR TABLA
+// ==========================================
+
 function dibujarTabla() {
 
-    const cuerpo = document.getElementById("cuerpoInformes");
+    const cuerpo = document.getElementById(
+        "cuerpoInformes"
+    );
+
     cuerpo.replaceChildren();
 
     resultadosActuales.forEach(equipo => {
@@ -715,30 +959,47 @@ function dibujarTabla() {
         const fila = document.createElement("tr");
 
         const valores = [
+
             equipo.proyecto,
             equipo.serie,
             equipo.nombre,
+
             numero(equipo.inicial),
             numero(equipo.final),
+
+            numero(equipo.bnInicial),
+            numero(equipo.bnFinal),
+
+            numero(equipo.colorInicial),
+            numero(equipo.colorFinal),
+
             numero(equipo.bn),
             numero(equipo.color),
+
             numero(equipo.total),
             numero(equipo.promedio, true),
+
             equipo.fechaInicial
                 ? equipo.fechaInicial.replace("T", " ")
                 : "-",
+
             equipo.fechaFinal
                 ? equipo.fechaFinal.replace("T", " ")
                 : "-",
+
             equipo.estado
         ];
 
         valores.forEach((valor, indice) => {
 
             const celda = document.createElement("td");
+
             celda.textContent = valor;
 
-            if (indice === 11) {
+            // Columna 15 = Cobertura
+
+            if (indice === 15) {
+
                 celda.className =
                     equipo.valido
                         ? equipo.estado === "Período parcial"
@@ -754,6 +1015,10 @@ function dibujarTabla() {
     });
 }
 
+
+// ==========================================
+// ORDENAMIENTO
+// ==========================================
 
 function ordenarResultados(columna) {
 
@@ -779,76 +1044,136 @@ function ordenarResultados(columna) {
         const av = a[columna];
         const bv = b[columna];
 
-        if (av === null || av === undefined) return 1;
-        if (bv === null || bv === undefined) return -1;
+        // Sin datos siempre al final
+
+        const sinA = av === null || av === undefined;
+        const sinB = bv === null || bv === undefined;
+
+        if (sinA && sinB) return 0;
+        if (sinA) return 1;
+        if (sinB) return -1;
 
         let comparacion;
 
         if (camposTexto.has(columna)) {
+
             comparacion = String(av).localeCompare(
                 String(bv),
-                undefined,
+                "es",
                 {numeric: true}
             );
+
         } else {
+
             comparacion = av - bv;
         }
 
-        return ascendente ? comparacion : -comparacion;
+        return ascendente
+            ? comparacion
+            : -comparacion;
+    });
+
+    document.querySelectorAll(
+        "#tablaInformes th[data-columna]"
+    ).forEach(cabecera => {
+
+        cabecera.removeAttribute("data-orden");
+
+        if (cabecera.dataset.columna === columna) {
+
+            cabecera.setAttribute(
+                "data-orden",
+                ascendente ? "asc" : "desc"
+            );
+        }
     });
 
     dibujarTabla();
 }
 
 
+// ==========================================
+// EXPORTAR CSV
+// ==========================================
+
 function exportarCSV() {
 
     if (!resultadosActuales.length) return;
 
     const encabezados = [
+
         "Proyecto",
         "Serie",
         "Equipo",
-        "Contador inicial",
-        "Contador final",
+
+        "Total inicial",
+        "Total final",
+
+        "BN inicial",
+        "BN final",
+
+        "Color inicial",
+        "Color final",
+
         "Impresiones BN",
         "Impresiones color",
         "Impresiones total",
+
         "Promedio diario",
+
         "Primera lectura",
         "Ultima lectura",
+
         "Cobertura"
     ];
 
     const filas = resultadosActuales.map(equipo => [
+
         equipo.proyecto,
         equipo.serie,
         equipo.nombre,
+
         equipo.inicial,
         equipo.final,
+
+        equipo.bnInicial,
+        equipo.bnFinal,
+
+        equipo.colorInicial,
+        equipo.colorFinal,
+
         equipo.bn,
         equipo.color,
+
         equipo.total,
         equipo.promedio,
+
         equipo.fechaInicial,
         equipo.fechaFinal,
+
         equipo.estado
     ]);
 
     function celdaCSV(valor) {
 
-        if (valor === null || valor === undefined) {
+        if (
+            valor === null ||
+            valor === undefined
+        ) {
             return "";
         }
 
         let texto = String(valor);
 
-        // Evitar que Excel interprete texto como fórmula.
-        if (/^[=+@\-\t\r]/.test(texto)) {
+        // Evitar formulas al abrir CSV en Excel.
+
+        if (/^[\s]*[=+@-]/.test(texto) && typeof valor !== "number") {
             texto = "'" + texto;
         }
 
-        return '"' + texto.replace(/"/g, '""') + '"';
+        return '"' +
+            texto.replace(/"/g, '""') +
+            '"';
     }
 
     const contenido = [
@@ -860,12 +1185,17 @@ function exportarCSV() {
 
     const blob = new Blob(
         ["\uFEFF" + contenido],
-        {type: "text/csv;charset=utf-8;"}
+        {
+            type: "text/csv;charset=utf-8;"
+        }
     );
 
     const enlace = document.createElement("a");
 
-    enlace.href = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+
+    enlace.href = url;
+
     enlace.download =
         "GAMV_Informe_" +
         fechaInicio.value +
@@ -873,11 +1203,21 @@ function exportarCSV() {
         fechaFin.value +
         ".csv";
 
+    document.body.appendChild(enlace);
+
     enlace.click();
 
-    URL.revokeObjectURL(enlace.href);
+    enlace.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 1000);
 }
 
+
+// ==========================================
+// INICIAR
+// ==========================================
 
 async function iniciar() {
 
@@ -889,16 +1229,32 @@ async function iniciar() {
         );
 
         if (!respuesta.ok) {
-            throw new Error("HTTP " + respuesta.status);
+
+            throw new Error(
+                "HTTP " + respuesta.status
+            );
         }
 
         datos = await respuesta.json();
+
+        if (
+            !datos ||
+            !datos.impresoras ||
+            typeof datos.impresoras !== "object"
+        ) {
+
+            throw new Error(
+                "Estructura de contadores.json inválida"
+            );
+        }
 
         const parametros = new URLSearchParams(
             window.location.search
         );
 
-        const proyectoInicial = parametros.get("proyecto");
+        const proyectoInicial = parametros.get(
+            "proyecto"
+        );
 
         if (proyectoInicial) {
             proyecto.value = proyectoInicial;
@@ -909,7 +1265,9 @@ async function iniciar() {
         const hoy = new Date();
         const anterior = new Date(hoy);
 
-        anterior.setDate(anterior.getDate() - 30);
+        anterior.setDate(
+            anterior.getDate() - 30
+        );
 
         fechaInicio.value = fechaLocal(anterior);
         fechaFin.value = fechaLocal(hoy);
@@ -930,13 +1288,32 @@ async function iniciar() {
 }
 
 
+// ==========================================
+// EVENTOS
+// ==========================================
+
 proyecto.addEventListener("change", () => {
+
     cargarSeries();
+
     panelResultados.hidden = true;
     botonExportar.disabled = true;
 });
 
 serie.addEventListener("change", () => {
+
+    panelResultados.hidden = true;
+    botonExportar.disabled = true;
+});
+
+fechaInicio.addEventListener("change", () => {
+
+    panelResultados.hidden = true;
+    botonExportar.disabled = true;
+});
+
+fechaFin.addEventListener("change", () => {
+
     panelResultados.hidden = true;
     botonExportar.disabled = true;
 });
@@ -944,16 +1321,27 @@ serie.addEventListener("change", () => {
 document.getElementById("consultar")
     .addEventListener("click", calcular);
 
-botonExportar.addEventListener("click", exportarCSV);
+botonExportar.addEventListener(
+    "click",
+    exportarCSV
+);
 
 document.querySelectorAll(
     "#tablaInformes th[data-columna]"
 ).forEach(cabecera => {
 
     cabecera.addEventListener("click", () => {
-        ordenarResultados(cabecera.dataset.columna);
+
+        ordenarResultados(
+            cabecera.dataset.columna
+        );
     });
 });
+
+
+// ==========================================
+// INICIALIZACION
+// ==========================================
 
 iniciar();
 
