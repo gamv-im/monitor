@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-21T11:47:26.113265",
+  "fecha_generacion": "2026-12-21T12:00:17.662345",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 194,
+  "total_registros": 195,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0079",
+      "proyecto": "IM-PDR",
+      "id": "INS_0079",
+      "serie": "3719433846",
+      "equipo": "OSSA-P6-VENTAS1",
+      "modelo": "Xerox VersaLink B405",
+      "consumible": "Toner Black",
+      "pn": "106R03585",
+      "antes": 0.0,
+      "despues": 20.0,
+      "incremento": 20.0,
+      "fecha": "2026-12-21T11:53:27"
+    },
     {
       "clave": "IM-UAH:INS_0114",
       "proyecto": "IM-UAH",
