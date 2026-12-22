@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-22T14:01:11.047285",
+  "fecha_generacion": "2026-12-22T15:01:05.170036",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 197,
+  "total_registros": 198,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0115",
+      "proyecto": "IM-UAH",
+      "id": "INS_0115",
+      "serie": "3399951738",
+      "equipo": "Derecho - Clinica Juridica",
+      "modelo": "Xerox VersaLink B7030",
+      "consumible": "Drum Black",
+      "pn": "113R00779",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-22T14:31:53"
+    },
     {
       "clave": "IM-PDR:INS_0081",
       "proyecto": "IM-PDR",
