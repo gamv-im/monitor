@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-22T11:01:04.283620",
+  "fecha_generacion": "2026-12-22T12:00:17.592889",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 196,
+  "total_registros": 197,
   "registros": [
+    {
+      "clave": "IM-PDR:INS_0081",
+      "proyecto": "IM-PDR",
+      "id": "INS_0081",
+      "serie": "3719067084",
+      "equipo": "PAV-P1-Velatorios",
+      "modelo": "Xerox VersaLink B405",
+      "consumible": "Toner Black",
+      "pn": "106R03585",
+      "antes": 0.0,
+      "despues": 100.0,
+      "incremento": 100.0,
+      "fecha": "2026-12-22T11:34:22"
+    },
     {
       "clave": "IM-PDR:INS_0080",
       "proyecto": "IM-PDR",
