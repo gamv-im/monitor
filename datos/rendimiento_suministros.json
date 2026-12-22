@@ -1,9 +1,9 @@
 {
-  "fecha_generacion": "2026-12-22T15:01:05.582171",
+  "fecha_generacion": "2026-12-22T20:00:50.398860",
   "tipo": "rendimiento_observado",
   "tolerancia_horas": 24,
-  "periodos_analizados": 117,
-  "periodos_validos": 1,
+  "periodos_analizados": 118,
+  "periodos_validos": 2,
   "periodos_sin_datos": 116,
   "registros": [
     {
@@ -26,6 +26,27 @@
       "paginas_totales": 1662,
       "dias": 7.03,
       "promedio_diario": 236.26
+    },
+    {
+      "proyecto": "IM-PDR",
+      "serie": "3719433846",
+      "equipo": "OSSA-P6-VENTAS1",
+      "modelo": "Xerox VersaLink B405",
+      "pn": "106R03585",
+      "consumible": "Toner Black",
+      "instalacion_inicial": "INS_0079",
+      "instalacion_final": "INS_0082",
+      "fecha_instalacion_inicial": "2026-12-21T11:53:27",
+      "fecha_instalacion_final": "2026-12-22T18:04:08",
+      "fecha_lectura_inicial": "2026-12-21T11:50:00",
+      "fecha_lectura_final": "2026-12-22T19:31:53",
+      "contador_inicial": 142196,
+      "contador_final": 142329,
+      "paginas_bn": 133,
+      "paginas_color": null,
+      "paginas_totales": 133,
+      "dias": 1.26,
+      "promedio_diario": 105.77
     }
   ]
 }
