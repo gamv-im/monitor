@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-23T17:00:18.001894",
+  "fecha_generacion": "2026-12-23T20:00:43.878400",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 200,
+  "total_registros": 201,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0116",
+      "proyecto": "IM-UAH",
+      "id": "INS_0116",
+      "serie": "3770720973",
+      "equipo": "DARA_COLOR",
+      "modelo": "Xerox VersaLink C9000",
+      "consumible": "Toner Black",
+      "pn": "106R04085",
+      "antes": 0.0,
+      "despues": 97.0,
+      "incremento": 97.0,
+      "fecha": "2026-12-23T18:01:39"
+    },
     {
       "clave": "IM-PDR:INS_0083",
       "proyecto": "IM-PDR",
