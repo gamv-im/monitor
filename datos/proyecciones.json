@@ -1,5 +1,5 @@
 {
-  "fecha_generacion": "2026-12-25T11:53:12.829373",
+  "fecha_generacion": "2026-12-25T12:00:57.938357",
   "dias_analisis": 30,
   "impresoras": {
     "3356636529": {
@@ -2806,17 +2806,17 @@
       "serie": "3940618222",
       "proyecto": "IM-UAH",
       "modelo": "Xerox VersaLink B605",
-      "fecha_lectura": "2026-12-25T08:30:04",
+      "fecha_lectura": "2026-12-25T11:30:03",
       "consumibles": [
         {
           "nombre": "Toner Black",
           "pn": "106R03945",
           "porcentaje_actual": 39.0,
-          "consumo_diario": 0.06,
-          "duracion_estimada_dias": 652.4,
-          "fecha_agotamiento": "2028-10-07T19:01:22",
-          "lecturas_utilizadas": 144,
-          "dias_analizados": 16.73,
+          "consumo_diario": 0.059,
+          "duracion_estimada_dias": 657.3,
+          "fecha_agotamiento": "2028-10-12T19:00:42",
+          "lecturas_utilizadas": 145,
+          "dias_analizados": 16.85,
           "estado": "Estimación disponible"
         },
         {
@@ -2826,12 +2826,12 @@
           "consumo_diario": null,
           "duracion_estimada_dias": null,
           "fecha_agotamiento": null,
-          "lecturas_utilizadas": 143,
-          "dias_analizados": 16.73,
+          "lecturas_utilizadas": 144,
+          "dias_analizados": 16.85,
           "estado": "Consumo insuficiente"
         }
       ],
-      "autonomia_minima_dias": 652.4
+      "autonomia_minima_dias": 657.3
     },
     "3714669752": {
       "serie": "3714669752",
