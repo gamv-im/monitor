@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-28T15:00:22.387066",
+  "fecha_generacion": "2026-12-28T16:00:35.585555",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 201,
+  "total_registros": 202,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0117",
+      "proyecto": "IM-UAH",
+      "id": "INS_0117",
+      "serie": "3940618842",
+      "equipo": "FilHum",
+      "modelo": "Xerox VersaLink B605",
+      "consumible": "Drum Black",
+      "pn": "101R00582",
+      "antes": 1.0,
+      "despues": 100.0,
+      "incremento": 99.0,
+      "fecha": "2026-12-28T15:31:54"
+    },
     {
       "clave": "IM-UAH:INS_0116",
       "proyecto": "IM-UAH",
