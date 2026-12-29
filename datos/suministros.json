@@ -1,8 +1,22 @@
 {
-  "fecha_generacion": "2026-12-29T18:01:09.655507",
+  "fecha_generacion": "2026-12-29T19:01:41.759768",
   "tipo": "instalaciones_detectadas",
-  "total_registros": 203,
+  "total_registros": 204,
   "registros": [
+    {
+      "clave": "IM-UAH:INS_0119",
+      "proyecto": "IM-UAH",
+      "id": "INS_0119",
+      "serie": "3391871700",
+      "equipo": "Central de Apuntes",
+      "modelo": "Xerox VersaLink C7025",
+      "consumible": "Toner Cyan",
+      "pn": "106R03736",
+      "antes": 1.0,
+      "despues": 98.0,
+      "incremento": 97.0,
+      "fecha": "2026-12-29T18:01:45"
+    },
     {
       "clave": "IM-UAH:INS_0118",
       "proyecto": "IM-UAH",
